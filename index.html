@@ -834,7 +834,12 @@ body.presentation-mode{background:#141020;color:#f8f4f0;height:100dvh;overflow:h
 .feature-video-bar>span:last-child{color:var(--lime);letter-spacing:.3em}
 .feature-video-frame{aspect-ratio:16/9}
 .feature-video-caption{display:flex;justify-content:space-between;gap:15px;margin:0;padding:14px 22px;border-top:1px solid #ffffff26;color:#f8f3ff;font-size:.8rem;font-weight:750}
-.feature-video-caption span{color:#c6bed3;font-weight:500}
+.video-seek-controls{display:flex;align-items:center;gap:14px;padding:12px 22px;border-top:1px solid #ffffff26;color:#f8f3ff}
+.video-seek-controls label{flex:none;font-size:.76rem;font-weight:800}
+.video-seek-controls input{flex:1;min-width:0;min-height:32px;margin:0;cursor:pointer;accent-color:var(--lime)}
+.video-seek-controls input:disabled{cursor:wait;opacity:.5}
+.video-seek-controls input:focus-visible{outline:3px solid var(--lime);outline-offset:4px;border-radius:4px}
+.video-seek-controls output{flex:none;font:700 .72rem ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;color:#e1d8ed}
 /* Misión navideña: la fotografía acompaña una instrucción clara en tres pasos. */
 .section-christmas{background:#f4eee3}
 .section-christmas .section-intro h2 em{color:#9b314b}
@@ -888,6 +893,7 @@ body.presentation-mode{background:#141020;color:#f8f4f0;height:100dvh;overflow:h
 .presentation-mode .section-video>.container{width:100%;max-width:none;height:100%;margin:0}
 .presentation-mode .section-video .section-intro,
 .presentation-mode .section-video .feature-video-bar,
+.presentation-mode .section-video .video-seek-controls,
 .presentation-mode .section-video .feature-video-caption{display:none}
 .presentation-mode .section-video .feature-video-panel{width:100%;max-width:none;height:100%;margin:0;border:0;border-radius:0;box-shadow:none;background:#000}
 .presentation-mode .section-video .feature-video-frame{width:100%;height:100%;aspect-ratio:auto;background:#000}
@@ -913,7 +919,10 @@ body.presentation-mode{background:#141020;color:#f8f4f0;height:100dvh;overflow:h
   .christmas-steps p{font-size:.9rem}
   .presentation-mode .christmas-photo{min-height:200px;height:225px}
   .feature-video-caption{display:block;font-size:.76rem;padding:13px 17px}
-  .feature-video-caption span{display:block;margin-top:4px}
+  .video-seek-controls{gap:9px;padding:10px 17px;flex-wrap:wrap}
+  .video-seek-controls label{font-size:.71rem}
+  .video-seek-controls input{flex-basis:100%;order:1}
+  .video-seek-controls output{margin-left:auto;font-size:.68rem}
   .feature-video-bar{font-size:.56rem;padding:13px 17px}
   .feature-video-panel{border-radius:20px}
 }
@@ -1434,7 +1443,12 @@ body.presentation-mode{background:#141020;color:#f8f4f0;height:100dvh;overflow:h
             <div class="video-notice" id="closingVideoStatus" role="status" hidden></div>
             <button class="video-play-button" type="button" data-video-play hidden>Reproducir video <span aria-hidden="true">▶</span></button>
           </div>
-          <p class="feature-video-caption">Una pausa para mirar juntos. <span>Activa el sonido si quieres escucharlo.</span></p>
+          <div class="video-seek-controls">
+            <label for="closingVideoSeek">Avance del video</label>
+            <input id="closingVideoSeek" type="range" min="0" max="0" step="0.1" value="0" disabled aria-controls="closingVideo" aria-valuetext="Cargando duración del video">
+            <output id="closingVideoTime" for="closingVideoSeek" aria-live="off">0:00 / —</output>
+          </div>
+          <p class="feature-video-caption">Una pausa para mirar juntos.</p>
         </div>
       </div>
     </section>
@@ -1442,7 +1456,7 @@ body.presentation-mode{background:#141020;color:#f8f4f0;height:100dvh;overflow:h
     <section class="scene section-close" id="cierre" data-slide-title="Hasta diciembre">
       <div class="container">
         <div class="close-panel"><div class="close-orb"></div><p class="overline"><span class="mini-star">✳</span> LA ÚLTIMA DEL MES</p><h2>Seguimos<br><em>haciendo que pase.</em></h2><p>Nos vemos en diciembre, con nuevas historias, señales y razones para celebrar.</p><div class="close-foot"><span>GTD · NOVIEMBRE 2026</span><a href="#inicio">VOLVER AL COMIENZO ↑</a></div><span class="close-smile" aria-hidden="true">:)</span></div>
-        <footer class="page-footer"><p>Hecho para compartir buenas ideas. <strong>Gerencia de Transformación Digital.</strong></p><details class="credits"><summary>Fuentes y créditos de imágenes</summary><p>Imágenes referenciales/promocionales procedentes de <a href="https://kvikmyndir.is/" target="_blank" rel="noopener noreferrer">Kvikmyndir</a>, <a href="https://www.impawards.com/" target="_blank" rel="noopener noreferrer">IMP Awards</a>, <a href="https://www.gameblog.fr/" target="_blank" rel="noopener noreferrer">Gameblog</a>, <a href="https://www.techradar.com/" target="_blank" rel="noopener noreferrer">TechRadar</a>, <a href="https://www.mobygames.com/" target="_blank" rel="noopener noreferrer">MobyGames</a>, <a href="https://tidal.com/" target="_blank" rel="noopener noreferrer">Tidal</a>, <a href="https://audiomack.com/" target="_blank" rel="noopener noreferrer">Audiomack</a>, <a href="https://www.albumoftheyear.org/" target="_blank" rel="noopener noreferrer">Album of the Year</a>, <a href="https://rebelbarbers.com/" target="_blank" rel="noopener noreferrer">Rebel Barbers</a>, <a href="https://www.radionacional.co/" target="_blank" rel="noopener noreferrer">Radio Nacional</a>, <a href="https://www.taxislibres.com.co/" target="_blank" rel="noopener noreferrer">Taxis Libres</a> y <a href="https://www.rockstargames.com/VI/media" target="_blank" rel="noopener noreferrer">Rockstar Games</a>. Imágenes sujetas a disponibilidad y derechos de sus titulares. Noticias: Microsoft, FIDO Alliance, NIST y UNFCCC. Las imágenes de esta edición se incluyen en la carpeta assets/2026/11-noviembre/. Los videos están alojados en SharePoint.</p></details></footer>
+        <footer class="page-footer"><p>Hecho para compartir buenas ideas. <strong>Gerencia de Transformación Digital.</strong></p><details class="credits"><summary>Fuentes y créditos de imágenes</summary><p>Imágenes referenciales/promocionales procedentes de <a href="https://kvikmyndir.is/" target="_blank" rel="noopener noreferrer">Kvikmyndir</a>, <a href="https://www.impawards.com/" target="_blank" rel="noopener noreferrer">IMP Awards</a>, <a href="https://www.gameblog.fr/" target="_blank" rel="noopener noreferrer">Gameblog</a>, <a href="https://www.techradar.com/" target="_blank" rel="noopener noreferrer">TechRadar</a>, <a href="https://www.mobygames.com/" target="_blank" rel="noopener noreferrer">MobyGames</a>, <a href="https://tidal.com/" target="_blank" rel="noopener noreferrer">Tidal</a>, <a href="https://audiomack.com/" target="_blank" rel="noopener noreferrer">Audiomack</a>, <a href="https://www.albumoftheyear.org/" target="_blank" rel="noopener noreferrer">Album of the Year</a>, <a href="https://rebelbarbers.com/" target="_blank" rel="noopener noreferrer">Rebel Barbers</a>, <a href="https://www.radionacional.co/" target="_blank" rel="noopener noreferrer">Radio Nacional</a>, <a href="https://www.taxislibres.com.co/" target="_blank" rel="noopener noreferrer">Taxis Libres</a> y <a href="https://www.rockstargames.com/VI/media" target="_blank" rel="noopener noreferrer">Rockstar Games</a>. Imágenes sujetas a disponibilidad y derechos de sus titulares. Noticias: Microsoft, FIDO Alliance, NIST y UNFCCC. Las imágenes de esta edición se incluyen en la carpeta assets/2026/11-noviembre/. Los videos se incluyen como archivos locales junto a index.html.</p></details></footer>
       </div>
     </section>
   </main>
@@ -1484,10 +1498,10 @@ const NEW_HIRES = [
 // TERCER MEME: imagen de la carpeta memes/ de esta edición.
 // Si no está disponible, se muestra el respaldo SVG incrustado en el HTML.
 const THIRD_MEME_IMAGE = './assets/2026/11-noviembre/memes/Mem3.jpg';
-// VIDEOS: las rutas de SharePoint se configuran aquí, sin modificar el reproductor.
+// VIDEOS: archivos locales ubicados junto a index.html.
 const LOCAL_VIDEOS = {
-  meme: 'https://cuerosvelez.sharepoint.com/sites/Automatizacioninteligente/SiteAssets/Bolet%C3%ADn/Noviembre%202026/Memes/Mem2.mp4',
-  cierre: 'https://cuerosvelez.sharepoint.com/sites/Automatizacioninteligente/SiteAssets/Bolet%C3%ADn/Soluciones%20TI/Sol1.mp4'
+  meme: './Mem2.mp4',
+  cierre: './Sol1.mp4'
 };
 // Tiempo por defecto (15 segundos). Cada escena puede indicar su propia duración.
 // Las escenas con video esperan a su final.
@@ -1958,6 +1972,7 @@ function syncVideoPresentation() {
   clearTimeout(videoControlsTimeout);
   body.classList.toggle('video-immersive', isPresenting && scenes[slideIndex].classList.contains('section-video'));
   body.classList.remove('video-controls-visible');
+  syncClosingVideoSeek();
 }
 function revealVideoControls() {
   if (!isPresenting || !body.classList.contains('video-immersive')) return;
@@ -2083,6 +2098,37 @@ localVideoRecords.forEach(record => {
     }
   });
 });
+
+// En la vista web, la barra permite buscar incluso fuera del tramo ya descargado.
+// El navegador solicita la parte necesaria del archivo y conserva play o pausa.
+const closingVideo = $('#closingVideo');
+const closingVideoSeek = $('#closingVideoSeek');
+const closingVideoTime = $('#closingVideoTime');
+function formatVideoTime(seconds) {
+  const wholeSeconds = Math.max(0, Math.floor(seconds));
+  return `${Math.floor(wholeSeconds / 60)}:${String(wholeSeconds % 60).padStart(2, '0')}`;
+}
+function syncClosingVideoSeek() {
+  const duration = closingVideo.duration;
+  const ready = Number.isFinite(duration) && duration > 0 && !closingVideo.error;
+  closingVideoSeek.disabled = !ready || isPresenting;
+  closingVideoSeek.max = ready ? String(duration) : '0';
+  const current = ready ? Math.min(duration, Math.max(0, closingVideo.currentTime)) : 0;
+  if (!closingVideoSeek.matches(':active')) closingVideoSeek.value = String(current);
+  const time = `${formatVideoTime(current)} / ${ready ? formatVideoTime(duration) : '—'}`;
+  closingVideoTime.textContent = time;
+  closingVideoSeek.setAttribute('aria-valuetext', ready ? time : 'Cargando duración del video');
+}
+closingVideoSeek.addEventListener('input', () => {
+  if (isPresenting || closingVideoSeek.disabled) return;
+  closingVideo.currentTime = Math.min(closingVideo.duration, Math.max(0, Number(closingVideoSeek.value)));
+  syncClosingVideoSeek();
+});
+['loadedmetadata', 'durationchange', 'timeupdate', 'seeked', 'emptied', 'error'].forEach(eventName => {
+  closingVideo.addEventListener(eventName, syncClosingVideoSeek);
+});
+syncClosingVideoSeek();
+
 if ('IntersectionObserver' in window) {
   const videoVisibility = new IntersectionObserver(entries => {
     entries.forEach(entry => {

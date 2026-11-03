@@ -42,5 +42,5 @@ para la misión. La fotografía duplicada de Diana se unificó en
 `cumpleanos/diana-cristina.png`. Los archivos conservaron su contenido original;
 solo se corrigieron las extensiones que no correspondían a su formato.
 
-El HTML carga las imágenes desde estas rutas relativas. Los videos siguen
-configurados mediante sus URL de SharePoint en `LOCAL_VIDEOS`.
+El HTML carga las imágenes desde estas rutas relativas. Los videos `Mem2.mp4` y `Sol1.mp4` se incluyen en la raíz del proyecto y se
+cargan mediante rutas relativas en `LOCAL_VIDEOS`, sin depender de SharePoint.
