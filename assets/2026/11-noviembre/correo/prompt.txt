@@ -1,0 +1,11 @@
+Generado con la herramienta integrada image_gen.
+
+Use case: ads-marketing.
+Asset type: Imagen de portada horizontal para enviar por correo el boletín de noviembre de 2026 de la Gerencia de Transformación Digital.
+Primary request: Crear una pieza editorial elegante y atractiva alusiva al proceso de transformación digital: personas colaborando para conectar ideas, datos y soluciones mediante flujos digitales.
+Style/medium: Ilustración editorial sofisticada con volumen 3D suave, formas geométricas y acabado limpio. No aspecto de plantilla genérica.
+Composition/framing: Formato horizontal 3:2, composición clara y legible al mostrarse a 600 px de ancho en un correo. Texto grande en la mitad izquierda, ilustración en la derecha y una banda inferior discreta para el nombre de la gerencia. Márgenes amplios. Fondo violeta muy oscuro #191427, acentos violeta #8054f8, verde lima #cbf66d, crema #fffdf8 y coral #ff9479, coherentes con el boletín existente.
+Subject: Un recorrido visual de nodos y conexiones fluidas que une tres personas diversas trabajando con un portátil, una idea luminosa, tarjetas de datos y engranajes abstractos; transmite colaboración, innovación y evolución de los procesos. Integrar un sobre abierto del que emerge una pequeña publicación digital como alusión al boletín. Escena unificada, sin exceso de elementos ni párrafos.
+Text (verbatim): arriba pequeño "BOLETÍN · NOVIEMBRE 2026"; título principal grande "Noviembre tiene algo que contarnos"; pie "Gerencia de Transformación Digital".
+Typography: impecable español, tipografía editorial sans serif gruesa, crema con acentos lima, jerarquía clara y excelente contraste. El título debe ser el protagonista y fácil de leer.
+Constraints: No logos inventados, no marcas de agua, no texto adicional, no botones falsos, no URLs. Acabado listo para compartir por correo.
