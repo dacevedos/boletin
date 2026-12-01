@@ -9,7 +9,7 @@ export const decemberBirthdays: readonly {
   name: string; day: number; photo?: string; emoji?: string;
   photoFrame?: { x: number; y: number; zoom: number; ratio: string };
 }[] = [
-  { name: "Damarys Gallo Mesa", day: 2 },
+  { name: "Damarys Gallo Mesa", day: 2, photo: "/assets/2026/12-diciembre/cumpleanos/damarys-gallo.webp", photoFrame: { x: 44, y: 57, zoom: 1.9, ratio: "3 / 4" } },
   { name: "Juan David Salas Castaño", day: 3, photo: "/assets/2026/12-diciembre/cumpleanos/juan-david-salas.webp", photoFrame: { x: 56, y: 44, zoom: 2.7, ratio: "1080 / 1660" } },
   { name: "Laura Osorio Ripe", day: 5, photo: "/assets/2026/12-diciembre/cumpleanos/laura-osorio.webp", photoFrame: { x: 50, y: 33, zoom: 1.8, ratio: "1080 / 1195" } },
   { name: "Mary Luz Perez Perez", day: 9, emoji: "🧑🏻" },

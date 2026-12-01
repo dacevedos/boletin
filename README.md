@@ -248,9 +248,8 @@ entregado por el equipo, con miniatura, controles y transcripción del texto del
 meme. Se pausa al salir de pantalla o al ocultar la pestaña. Cuando la colección
 está vacía, la sección muestra “Próximamente”.
 Los diez cumpleaños de diciembre están registrados por fecha en
-`src/editions/2026/diciembre/data.ts`. Siete tarjetas utilizan fotografías privadas
-con encuadre por CSS; Brayan y Mary Luz tienen los emojis solicitados. Damarys
-conserva sus iniciales hasta recibir su fotografía.
+`src/editions/2026/diciembre/data.ts`. Ocho tarjetas utilizan fotografías privadas
+con encuadre por CSS, incluida Damarys; Brayan y Mary Luz tienen los emojis solicitados.
 
 - Nieve en ciclos infinitos a lo largo de toda la edición, con un control para
   desactivarla y recordar la preferencia en el navegador. Se reduce la cantidad
