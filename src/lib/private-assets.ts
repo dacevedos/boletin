@@ -8,7 +8,7 @@ const mediaTypes: Record<string, string> = {
   ".webp": "image/webp", ".mp4": "video/mp4", ".webm": "video/webm",
 };
 
-/** La misma clave relativa se utiliza en el disco local y en el bucket privado. */
+/** La misma clave relativa se utiliza en el disco local y en los medios del despliegue. */
 export function privateAssetPath(segments: string[]) {
   if (!segments.length || segments.some((part) => !part || part.startsWith(".") || /[\\/%\u0000-\u001f\u007f]/.test(part))) return null;
   const mime = mediaTypes[extname(segments[segments.length - 1]).toLowerCase()];

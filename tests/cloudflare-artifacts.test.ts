@@ -17,6 +17,7 @@ test("el despliegue rechaza secretos incrustados y archivos privados del adaptad
   try {
     await mkdir(join(root, ".open-next/cloudflare"), { recursive: true });
     await mkdir(join(root, ".open-next/server-functions/default"), { recursive: true });
+    await writeFile(join(root, ".open-next/private-assets.json"), JSON.stringify({ version: 1, files: {} }));
     await writeFile(join(root, ".env"), `AUTH_SECRET=${secret}\n`);
     await writeFile(join(root, ".open-next/cloudflare/next-env.mjs"), `export const production = { AUTH_SECRET: '${secret}' };`);
     await writeFile(join(root, ".open-next/server-functions/default/.env"), `AUTH_SECRET=${secret}`);

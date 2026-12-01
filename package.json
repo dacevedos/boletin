@@ -13,13 +13,10 @@
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "test:auth": "node scripts/auth-smoke.mjs",
-    "build:cloudflare": "node scripts/build-cloudflare.mjs",
+    "build:cloudflare": "node --experimental-strip-types scripts/build-cloudflare.mjs",
     "preview:cloudflare": "opennextjs-cloudflare preview",
     "deploy:cloudflare": "node scripts/cloudflare-artifacts.mjs && opennextjs-cloudflare deploy -- --keep-vars",
-    "test:cloudflare": "node scripts/auth-smoke.mjs --cloudflare",
-    "r2:check": "node --experimental-strip-types scripts/upload-r2-assets.mjs --dry-run",
-    "r2:upload": "node --experimental-strip-types scripts/upload-r2-assets.mjs --remote",
-    "r2:upload:local": "node --experimental-strip-types scripts/upload-r2-assets.mjs --local"
+    "test:cloudflare": "node scripts/auth-smoke.mjs --cloudflare"
   },
   "dependencies": {
     "@heroui/react": "3.2.8",

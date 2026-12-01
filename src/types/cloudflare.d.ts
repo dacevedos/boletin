@@ -1,7 +1,7 @@
-import type { PrivateAssetsBucket } from "../lib/r2-assets";
+import type { PrivateAssetsStore } from "../lib/stored-assets";
 
 declare global {
   interface CloudflareEnv {
-    PRIVATE_ASSETS?: PrivateAssetsBucket;
+    PRIVATE_ASSETS?: PrivateAssetsStore;
   }
 }

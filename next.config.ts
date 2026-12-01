@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Las imágenes privadas necesitan la cookie del navegador, no un fetch del optimizador.
   images: { unoptimized: true },
-  // En Workers estos archivos se leen desde R2; nunca forman parte del bundle.
+  // El build de Workers prepara los medios por separado del código JavaScript.
   outputFileTracingExcludes: { "/*": ["./private/**/*", "./reference/**/*", "./Boletin.zip", "./.env*", "./.dev.vars*"] },
 };
 

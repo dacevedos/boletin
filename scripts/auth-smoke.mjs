@@ -47,24 +47,6 @@ async function start(configured) {
     config.vars = { ...config.vars, ...authVariables };
     const configPath = join(workerDirectory, "wrangler.json");
     await writeFile(configPath, JSON.stringify(config));
-    if (configured) {
-      const { getPlatformProxy } = await import("wrangler");
-      const proxy = await getPlatformProxy({ configPath, envFiles: [], remoteBindings: false, persist: { path: join(persistence, "v3") } });
-      try {
-        for (const url of [paths.image, paths.decemberImage, paths.decemberBirthday, paths.damarys, paths.video, paths.decemberVideo]) {
-          let bytes;
-          if (url.endsWith(".mp4")) {
-            const file = await open(`private${url}`);
-            try {
-              bytes = Buffer.alloc(4096);
-              const result = await file.read(bytes, 0, bytes.length, 0);
-              bytes = bytes.subarray(0, result.bytesRead);
-            } finally { await file.close(); }
-          } else bytes = await readFile(`private${url}`);
-          await proxy.env.PRIVATE_ASSETS.put(url.slice("/assets/".length), bytes);
-        }
-      } finally { await proxy.dispose(); }
-    }
     args = ["node_modules/wrangler/bin/wrangler.js", "dev", "--config", configPath, "--local", "--ip", "127.0.0.1", "--port", String(port), "--persist-to", persistence, "--log-level", "warn"];
   }
   const child = spawn(process.execPath, args, {
@@ -72,7 +54,7 @@ async function start(configured) {
     env: {
       ...process.env,
       ...authVariables,
-      PRIVATE_ASSETS_BACKEND: cloudflare ? "r2" : "local",
+      PRIVATE_ASSETS_BACKEND: cloudflare ? "worker-assets" : "local",
       WRANGLER_SEND_METRICS: "false",
     },
     stdio: ["ignore", "pipe", "pipe"],
@@ -134,6 +116,13 @@ try {
     assert.equal((await request("/", { headers: { "x-middleware-subrequest": "src/proxy:src/proxy:src/proxy:src/proxy:src/proxy" } })).status, 307);
     assert.equal((await request(paths.edition, { headers: { RSC: "1", "Next-Router-Prefetch": "1" } })).status, 307);
     assert.equal(await (await request("/api/auth/session")).json(), null);
+    if (cloudflare) {
+      const manifest = JSON.parse(await readFile(".open-next/private-assets.json", "utf8"));
+      const file = Object.values(manifest.files).find((asset) => asset.chunks.length)?.chunks[0].file;
+      for (const prefix of ["/__boletin_private/", "/%5f%5fboletin_private/", "/%255f%255fboletin_private/", "/_next/static/__boletin_private/"]) {
+        assert.equal((await request(prefix + file)).status, 404, prefix);
+      }
+    }
     const staticRoot = cloudflare ? ".open-next/assets/_next/static" : ".next/static";
     const publicFiles = await readdir(staticRoot, { recursive: true });
     for (const file of publicFiles.filter((file) => file.endsWith(".js"))) {
@@ -194,6 +183,18 @@ try {
     assert.equal(video.status, 206);
     assert.match(video.headers.get("content-range"), /^bytes 0-1023\//);
     assert.equal((await video.arrayBuffer()).byteLength, 1024);
+    if (cloudflare) {
+      const start = 24 * 1024 * 1024 - 32, length = 96;
+      const crossChunk = await request(paths.video, { headers: { Cookie: cookie, Range: `bytes=${start}-${start + length - 1}` } });
+      assert.equal(crossChunk.status, 206);
+      const file = await open(`private${paths.video}`);
+      const expected = Buffer.alloc(length);
+      try { await file.read(expected, 0, length, start); } finally { await file.close(); }
+      assert.deepEqual(Buffer.from(await crossChunk.arrayBuffer()), expected, "Un rango que cruza fragmentos debe conservar los bytes originales del video.");
+      const manifest = JSON.parse(await readFile(".open-next/private-assets.json", "utf8"));
+      const internal = Object.values(manifest.files).find((asset) => asset.chunks.length)?.chunks[0].file;
+      assert.equal((await request(`/__boletin_private/${internal}`, { headers: { Cookie: cookie } })).status, 404);
+    }
     const meme = await request(paths.decemberVideo, { headers: { Cookie: cookie, Range: "bytes=0-1023" } });
     assert.equal(meme.status, 206);
     assert.equal(meme.headers.get("content-type"), "video/mp4");

@@ -1,4 +1,4 @@
 import { defineCloudflareConfig } from "@opennextjs/cloudflare";
 
-// Las páginas autenticadas son dinámicas y no necesitan caché incremental en R2.
+// Las páginas autenticadas son dinámicas y no necesitan caché incremental.
 export default defineCloudflareConfig({});

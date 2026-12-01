@@ -5,9 +5,9 @@ El catálogo tiene una identidad minimalista independiente. Cada edición puede
 definir sus propios componentes, colores, tipografía y animaciones.
 Los comandos usan Webpack, compatible con el entorno local de desarrollo.
 
-Para publicar en Cloudflare, sigue la [guía paso a paso de Workers y R2](docs/cloudflare.md).
-El repositorio incluye OpenNext, Wrangler, lectura privada desde R2 y un comando
-para cargar todas las fotos y videos conservando sus carpetas.
+Para publicar en Cloudflare, sigue la [guía paso a paso de Workers](docs/cloudflare.md).
+El repositorio incluye OpenNext y Wrangler. La compilación prepara las fotos y videos
+directamente desde el checkout de GitHub y los incluye en el despliegue sin buckets.
 
 ## Ejecutar
 
@@ -99,11 +99,12 @@ defina el administrador.
   extensiones y peticiones RSC/prefetch. No basta con que exista una cookie.
 - El layout y las páginas protegidas vuelven a comprobar la sesión en servidor.
   Los endpoints nuevos deben reutilizar `getAppSession()` o `requireSession()`.
-- Las fotos y videos se guardan fuera de `public`, en `private/assets` para desarrollo
-  local y en un bucket R2 privado en Workers. Se sirven por `/assets/[...path]` con
-  verificación de sesión, caché privada y sin traversal de archivos. Los videos
-  conservan soporte de rangos HTTP para avanzar. Los archivos privados y `.env`
-  se excluyen del paquete desplegado; R2 se configura con el binding `PRIVATE_ASSETS`.
+- Las fotos y videos se guardan fuera de `public`, en `private/assets`. El build de
+  Workers los incorpora como archivos del despliegue con rutas internas bloqueadas.
+  Se sirven por `/assets/[...path]` con verificación de sesión, caché privada y sin
+  traversal de archivos. Los videos conservan soporte de rangos HTTP para avanzar,
+  incluso cuando se dividen en fragmentos de hasta 24 MiB. El código JavaScript no
+  incorpora los bytes multimedia ni archivos `.env`. No se usa almacenamiento externo.
 - Las imágenes privadas se cargan directamente con la cookie de sesión; se
   desactiva el optimizador público de Next.js.
 - Solo son públicas las rutas de autenticación, el icono y los archivos de
@@ -193,8 +194,8 @@ limpia listeners, temporizadores, observadores, videos y animaciones al salir.
 6. Ejecuta las comprobaciones y vuelve a compilar. La tarjeta aparecerá en `/`
    y su contenido estará en `/boletines/2026/diciembre`.
 
-En Cloudflare, ejecuta también `npm run r2:upload` cuando agregues o reemplaces
-imágenes o videos. Un push despliega el código; los medios se cargan con ese comando.
+En Cloudflare basta con subir los cambios a GitHub: el mismo despliegue incluye
+el código y los medios de `private/assets`. No hay una carga manual adicional.
 
 Los registros con `published: false` quedan fuera del catálogo y de las rutas
 publicadas. Las carpetas vacías no generan ediciones.
@@ -308,7 +309,6 @@ npm run build
 npm run test:auth
 npm run build:cloudflare
 npm run test:cloudflare
-npm run r2:check
 ```
 
 Las pruebas cubren el cambio de día en Colombia, fechas inválidas, cumpleaños

@@ -1,8 +1,8 @@
 import { privateHeaders } from "./auth-policy.ts";
 import { parseByteRange, privateAssetPath } from "./private-assets.ts";
 
-/** Contrato mínimo compatible con R2 y verificable sin contactar a Cloudflare. */
-export interface PrivateAssetsBucket {
+/** Medios privados incluidos en el despliegue y verificables sin servicios externos. */
+export interface PrivateAssetsStore {
   head(key: string): Promise<{ size: number; etag: string } | null>;
   get(key: string, options: {
     range?: { offset: number; length: number };
@@ -10,10 +10,10 @@ export interface PrivateAssetsBucket {
   }): Promise<{ body?: ReadableStream<Uint8Array> } | null>;
 }
 
-export async function serveR2Asset(request: Request, segments: string[], bucket: PrivateAssetsBucket) {
+export async function serveStoredAsset(request: Request, segments: string[], store: PrivateAssetsStore) {
   const path = privateAssetPath(segments);
   if (!path) return new Response(null, { status: 404, headers: privateHeaders });
-  const asset = await bucket.head(path.key);
+  const asset = await store.head(path.key);
   if (!asset) return new Response(null, { status: 404, headers: privateHeaders });
   // La aplicación decide el tipo; los metadatos del objeto no pueden publicar HTML.
   const etag = `"${asset.etag}"`;
@@ -35,7 +35,7 @@ export async function serveR2Asset(request: Request, segments: string[], bucket:
   if (range.partial) headers.set("Content-Range", `bytes ${range.start}-${range.end}/${asset.size}`);
   const status = range.partial ? 206 : 200;
   if (request.method === "HEAD" || !length) return new Response(null, { status, headers });
-  const object = await bucket.get(path.key, {
+  const object = await store.get(path.key, {
     ...(range.partial ? { range: { offset: range.start, length } } : {}),
     // Evita responder con tamaño o rango de una versión reemplazada durante la lectura.
     onlyIf: { etagMatches: asset.etag },

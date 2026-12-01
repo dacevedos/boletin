@@ -3,7 +3,7 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getAppSession } from "@/lib/session";
 import { privateHeaders } from "@/lib/auth-policy";
 import { openPrivateAsset, parseByteRange } from "@/lib/private-assets";
-import { serveR2Asset } from "@/lib/r2-assets";
+import { serveStoredAsset } from "@/lib/stored-assets";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -15,11 +15,11 @@ async function serve(request: Request, context: Context, head: boolean) {
   if (!await getAppSession()) return new Response(null, { status: 401, headers: privateHeaders });
   const { path } = await context.params;
   const backend = process.env.PRIVATE_ASSETS_BACKEND ?? "local";
-  if (backend === "r2") {
+  if (backend === "worker-assets") {
     try {
       const { env } = await getCloudflareContext({ async: true });
       if (!env.PRIVATE_ASSETS) return new Response(null, { status: 503, headers: privateHeaders });
-      return await serveR2Asset(request, path, env.PRIVATE_ASSETS);
+      return await serveStoredAsset(request, path, env.PRIVATE_ASSETS);
     } catch {
       return new Response(null, { status: 503, headers: privateHeaders });
     }
