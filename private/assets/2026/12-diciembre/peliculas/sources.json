@@ -1,0 +1,29 @@
+{
+  "processing": "Carátulas originales descargadas en alta resolución, optimizadas a WebP sin recortar ni alterar su contenido.",
+  "posters": [
+    {
+      "key": "felicidad",
+      "url": "https://content.clara.es/medio/2022/12/16/en-busca-de-la-felicidad-2006_1264066d_1000x1500.jpg",
+      "source": "https://www.clara.es/estilo-de-vida/25-peliculas-inspiradoras-para-ano-nuevo_26622",
+      "output": "felicidad-poster.webp"
+    },
+    {
+      "key": "isla-siniestra",
+      "url": "https://lasttimeisawdotcom.wordpress.com/wp-content/uploads/2014/05/shutter-island-poster.jpg",
+      "source": "https://lasttimeisawdotcom.wordpress.com/2014/05/09/shutterisland2010/",
+      "output": "isla-siniestra-poster.webp"
+    },
+    {
+      "key": "experimento",
+      "url": "https://m.media-amazon.com/images/S/pv-target-images/c53939ad92ae1c0a783e55daa42e5a22b755a6f24c3e9376666f38ae92b9a00e._UR2000%2C3000_.png",
+      "source": "https://www.primevideo.com/detail/El-Experimento-de-Stanford/0TD459YYT823UB3X6GL9RMZRL5",
+      "output": "experimento-poster.webp"
+    },
+    {
+      "key": "busqueda-implacable",
+      "url": "https://m.media-amazon.com/images/M/MV5BNzgwN2YzNjEtZjA2ZC00YTE1LWI4ZjEtZmFlNGU5MmIxNzFjXkEyXkFqcGc%40._V1_.jpg",
+      "source": "https://www.imdb.com/title/tt0936501/mediaviewer/rm1126271233/",
+      "output": "busqueda-implacable-poster.webp"
+    }
+  ]
+}

@@ -1,0 +1,600 @@
+.december-edition {
+  --dec-pine: #113e32;
+  --dec-ink: #203d33;
+  --dec-wine: #822f43;
+  --dec-gold: #d9bb7e;
+  --dec-paper: #f7f7f0;
+  --dec-muted: #5e7067;
+  position: relative;
+  isolation: isolate;
+  color-scheme: light;
+  background: #fcfcf8;
+  color: var(--dec-ink);
+  font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.december-edition *, .december-edition *::before, .december-edition *::after { box-sizing: border-box; }
+.december-edition [hidden] { display: none !important; }
+.december-edition h1, .december-edition h2, .december-edition h3, .december-edition h4, .december-edition p { margin: 0; }
+.december-edition a { color: inherit; text-decoration: none; }
+.december-edition button { font: inherit; cursor: pointer; }
+.december-edition button:disabled { cursor: default; opacity: .35; }
+.december-edition :is(a, button, [tabindex]):focus-visible { outline: 3px solid #bd8b37; outline-offset: 5px; }
+.december-edition h1:focus, .december-edition h2:focus { outline: none; }
+.december-edition ::selection { background: #dcc18a; color: #173e31; }
+.december-edition .dec-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.december-edition .dec-skip { position: fixed; top: 10px; left: 16px; z-index: 200; transform: translateY(-160%); background: #fff; color: var(--dec-pine); padding: 12px 20px; border-radius: 8px; }
+.december-edition .dec-skip:focus { transform: none; }
+.december-edition .dec-container { width: min(100% - 96px, 1200px); margin-inline: auto; }
+.december-edition .dec-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid #ffffff1c; background: #113e32f5; color: #fff; backdrop-filter: blur(16px); }
+.december-edition .dec-header-inner { width: min(100% - 96px, 1320px); min-height: 86px; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+.december-edition .dec-brand { display: flex; align-items: center; gap: 13px; line-height: 1.25; }
+.december-edition .dec-brand > span:first-child { display: grid; place-items: center; width: 45px; height: 45px; border: 1px solid #e0c79366; border-radius: 50%; font-size: 1.35rem; font-weight: 600; letter-spacing: -.09em; color: #f0ddae; }
+.december-edition .dec-brand > span:last-child { font-size: .95rem; font-weight: 600; }
+.december-edition .dec-brand-month { display: block; margin-top: 5px; color: #c4d0bd; font-size: .75rem; font-weight: 400; letter-spacing: .02em; }
+.december-edition .dec-header nav { display: flex; gap: 25px; align-items: center; }
+.december-edition .dec-header nav a { font-size: .875rem; color: #e1e7db; padding-block: 10px; transition: color .2s; }
+.december-edition .dec-header nav a:hover { color: #f0cf8d; }
+.december-edition .dec-snow-toggle { display: flex; align-items: center; gap: 8px; border: 1px solid #e7d8b340; border-radius: 30px; background: transparent; color: #e8eedf; padding: 8px 13px; font-size: .875rem; }
+.december-edition .dec-snow-toggle > span:first-child { font-size: 1.1rem; line-height: 1; }
+.december-edition .dec-slide { scroll-margin-top: 85px; }
+.december-edition .dec-hero { position: relative; overflow: hidden; background: var(--dec-pine); color: #f6f4e8; }
+.december-edition .dec-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .15; background-image: radial-gradient(#dcc18a 1px, transparent 1px); background-size: 47px 47px; mask-image: linear-gradient(130deg, transparent 10%, #000); }
+.december-edition .dec-hero-inner { position: relative; width: min(100% - 96px, 1200px); margin-inline: auto; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 70px; padding: 64px 0 48px; }
+.december-edition .dec-eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: .16em; line-height: 1.6; text-transform: uppercase; }
+.december-edition .dec-hero .dec-eyebrow { color: #e3ca93; display: flex; align-items: center; gap: 12px; }
+.december-edition .dec-hero h1 { margin-top: 25px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3.8rem, 6.6vw, 6.2rem); font-weight: 400; line-height: 1.02; letter-spacing: -.045em; }
+.december-edition .dec-hero h1 em { color: #e5c892; font-weight: 400; }
+.december-edition .dec-hero-description { margin-top: 28px; max-width: 460px; color: #d5dfd0; font-size: 1.05rem; line-height: 1.8; }
+.december-edition .dec-primary-button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; margin-top: 32px; padding: 12px 23px; background: #ead4a5; color: #173d31; border-radius: 4px; font-size: .875rem; font-weight: 600; transition: background .2s, transform .2s; }
+.december-edition .dec-primary-button:hover { background: #f6e7c9; transform: translateY(-2px); }
+.december-edition .dec-hero-signoff { display: flex; gap: 14px; align-items: center; margin-top: 32px; color: #bdcebd; font-size: .8rem; line-height: 1.6; }
+.december-edition .dec-hero-signoff strong { color: #e4e9da; font-weight: 500; }
+.december-edition .dec-mini-star { font-size: 2.4rem; color: #d8bd83; }
+.december-edition .dec-hero-art { position: relative; padding: 19px; background: #e9eddf; border-radius: 48% 48% 6px 6px; transform: rotate(2deg); color: #284a39; box-shadow: 12px 17px 0 #082c2560; }
+.december-edition .dec-tree-art { width: 100%; height: auto; display: block; border-radius: 48% 48% 0 0; }
+.december-edition .dec-art-caption { display: flex; align-items: center; justify-content: center; gap: 10px; position: absolute; top: 35px; left: 0; right: 0; font-size: .6rem; letter-spacing: .15em; padding: 0 40px; text-align: center; z-index: 1; }
+.december-edition .dec-art-foot { padding: 10px 0 4px; text-align: center; }
+.december-edition .dec-art-foot span { display: block; font-size: .6rem; letter-spacing: .18em; }
+.december-edition .dec-art-foot em { font-family: Georgia, serif; font-size: 1.55rem; }
+.december-edition .dec-hero-countdown { position: relative; width: min(100% - 96px, 1200px); margin: 0 auto; padding: 22px 0 26px; border-top: 1px solid #e5d5b030; }
+.december-edition .dec-countdown { display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+.december-edition .dec-countdown-label { color: #b8cbb8; font-size: .8rem; line-height: 1.5; }
+.december-edition .dec-countdown-label strong { color: #f1e8cd; font-weight: 500; }
+.december-edition .dec-countdown-digits { display: flex; gap: 32px; }
+.december-edition .dec-countdown-digits > div { display: flex; flex-direction: column; text-align: center; min-width: 50px; }
+.december-edition .dec-countdown-digits strong { color: #e6cf9f; font: 400 2.2rem/1.1 Georgia, serif; font-variant-numeric: tabular-nums; }
+.december-edition .dec-countdown-digits span { margin-top: 5px; font-size: .75rem; color: #c7d2c1; }
+.december-edition .dec-countdown-end { color: #b8cbb8; font-size: .75rem; text-align: right; }
+.december-edition .dec-christmas-greeting { display: flex; align-items: center; justify-content: center; gap: 16px; color: #ead4a5; font: italic 1.4rem/1.5 Georgia, serif; text-align: center; }
+.december-edition .dec-ribbon { display: flex; justify-content: center; align-items: center; gap: 40px; overflow: hidden; white-space: nowrap; padding: 14px 25px; background: var(--dec-wine); color: #f0dfbf; font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; }
+.december-edition .dec-ribbon span:nth-child(even) { font-size: 1rem; }
+.december-edition .dec-section { padding-block: 88px; }
+.december-edition .dec-section-heading { display: flex; justify-content: space-between; align-items: end; gap: 45px; margin-bottom: 36px; }
+.december-edition .dec-section-heading .dec-eyebrow { color: #8a6841; margin-bottom: 12px; font-size: .75rem; }
+.december-edition .dec-section-heading h2 { max-width: 680px; font: 400 clamp(2rem, 3.4vw, 3.1rem)/1.12 Georgia, "Times New Roman", serif; letter-spacing: -.035em; }
+.december-edition .dec-section-description { max-width: 320px; flex: 0 1 320px; color: var(--dec-muted); font-size: 1rem; line-height: 1.75; }
+.december-edition .dec-news-grid, .december-edition .dec-books-grid, .december-edition .dec-music-grid, .december-edition .dec-places-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+.december-edition .dec-tone-pine { --dec-card-dark: #214c3d; --dec-card-light: #e3ebdf; --dec-card-mid: #7d9d80; }
+.december-edition .dec-tone-wine { --dec-card-dark: #84374b; --dec-card-light: #f0e2df; --dec-card-mid: #bf8b8c; }
+.december-edition .dec-tone-gold { --dec-card-dark: #765d2e; --dec-card-light: #f0e9d6; --dec-card-mid: #b89a62; }
+.december-edition .dec-tone-blue { --dec-card-dark: #344f6d; --dec-card-light: #e3e9ee; --dec-card-mid: #86a1b7; }
+.december-edition .dec-news-card { overflow: hidden; border: 1px solid #203d331c; border-radius: 7px; background: #fff; display: flex; flex-direction: column; }
+.december-edition .dec-news-art { position: relative; display: grid; place-items: center; height: 180px; background: var(--dec-card-light); color: var(--dec-card-dark); overflow: hidden; }
+.december-edition .dec-news-content { padding: 28px; display: flex; flex: 1; flex-direction: column; align-items: start; }
+.december-edition .dec-card-eyebrow { color: #7c603c; font-size: .75rem; letter-spacing: .11em; font-weight: 600; line-height: 1.6; }
+.december-edition .dec-news-content h3 { margin-top: 12px; margin-bottom: 14px; font: 400 1.8rem/1.16 Georgia, serif; letter-spacing: -.025em; }
+.december-edition .dec-news-content > p:not(.dec-card-eyebrow) { color: var(--dec-muted); font-size: 1rem; line-height: 1.75; margin-bottom: 24px; }
+.december-edition .dec-news-content a, .december-edition .dec-place-info a { margin-top: auto; display: inline-block; padding-block: 3px; border-bottom: 1px solid #87957d; color: var(--dec-pine); font-size: .875rem; font-weight: 500; }
+.december-edition .dec-source-note { margin-top: 22px; color: #66746b; font-size: .75rem; }
+.december-edition .dec-agenda-section { background: #f0f3eb; border-block: 1px solid #203d3314; }
+.december-edition .dec-calendar-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; }
+.december-edition .dec-calendar { background: #fffefa; border: 1px solid #cbd6c5; border-radius: 7px; padding: 28px; align-self: start; }
+.december-edition .dec-calendar-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+.december-edition .dec-calendar-heading h3 { font: 400 1.8rem/1.3 Georgia, serif; }
+.december-edition .dec-calendar-heading h3 span { color: #75816f; }
+.december-edition .dec-calendar-heading > span { color: #9a7c48; font-size: 2rem; }
+.december-edition .dec-weekdays, .december-edition .dec-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.december-edition .dec-weekdays { text-align: center; font-size: .75rem; color: #6c7c6d; padding-bottom: 10px; }
+.december-edition .dec-day { position: relative; display: flex; min-height: 52px; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border: 1px solid transparent; background: transparent; border-radius: 5px; color: #36513f; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.december-edition .dec-day:hover { background: #edf0e6; }
+.december-edition .dec-day[aria-current="date"] { border-color: #52745b; }
+.december-edition .dec-special { background: #f4eee1; color: #853b48; }
+.december-edition .dec-day[aria-pressed="true"] { background: var(--dec-pine); color: #fff8e8; border-color: var(--dec-pine); }
+.december-edition .dec-day-mark { display: block; height: 10px; line-height: 10px; font-size: .6rem; color: #b89859; }
+.december-edition .dec-calendar-hint { padding-top: 18px; margin-top: 16px; border-top: 1px solid #dce2d6; font-size: .75rem; color: #66745f; }
+.december-edition .dec-calendar-hint > span { margin-right: 7px; color: #9b7c46; }
+.december-edition .dec-filters { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 20px; }
+.december-edition .dec-filters button { min-height: 38px; padding: 7px 13px; border-radius: 24px; border: 1px solid #bccbb4; background: transparent; font-size: .875rem; color: #466044; }
+.december-edition .dec-filters button[aria-pressed="true"] { background: var(--dec-pine); color: #fff; border-color: var(--dec-pine); }
+.december-edition .dec-agenda-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.december-edition .dec-agenda-heading h3 { font: 400 1.45rem/1.25 Georgia, serif; }
+.december-edition .dec-agenda-heading button { border: none; background: none; padding: 5px 0; color: #466044; font-size: .75rem; text-decoration: underline; text-underline-offset: 3px; }
+.december-edition .dec-event-list { max-height: 365px; min-height: 150px; overflow: auto; padding-right: 12px; scrollbar-width: thin; scrollbar-color: #a5b49b transparent; overscroll-behavior: contain; }
+.december-edition .dec-event { display: flex; gap: 18px; padding: 17px 0; border-bottom: 1px solid #cdd7c3; }
+.december-edition .dec-event:first-child { padding-top: 0; }
+.december-edition .dec-event:last-child { border-bottom: none; }
+.december-edition .dec-event-date { width: 57px; min-width: 57px; display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: start; padding: 10px 3px; background: #e4eada; border-radius: 4px; }
+.december-edition .dec-event-date strong { font: 400 1.3rem/1.2 Georgia, serif; }
+.december-edition .dec-event-date span { margin-top: 3px; font-size: .6rem; letter-spacing: .1em; }
+.december-edition .dec-event-kind { color: #526d49; font-size: .75rem; line-height: 1.4; }
+.december-edition .dec-kind-festivo, .december-edition .dec-kind-tradicion { color: #8b3e4c; }
+.december-edition .dec-event-info h4 { margin-top: 3px; font-size: .95rem; font-weight: 600; line-height: 1.4; }
+.december-edition .dec-event-info p { font-size: .875rem; color: #62705c; line-height: 1.6; margin-top: 3px; }
+.december-edition .dec-event-info a { display: inline-block; font-size: .875rem; color: #345435; border-bottom: 1px solid #839879; margin-top: 7px; }
+.december-edition .dec-agenda-note { font-size: .75rem; color: #65735f; line-height: 1.7; margin-top: 20px; }
+.december-edition .dec-empty { font-size: .875rem; color: #65735f; padding: 30px 0; }
+.december-edition .dec-books-section { background: #fcfbf6; }
+.december-edition .dec-book-card { min-width: 0; }
+.december-edition .dec-book-art { position: relative; display: flex; align-items: center; justify-content: center; height: 340px; border-radius: 7px; background: #ebece1; overflow: hidden; }
+.december-edition .dec-book-card:nth-child(2) .dec-book-art { background: #e9e0d8; }
+.december-edition .dec-book-card:nth-child(3) .dec-book-art { background: #e0e8e0; }
+.december-edition .dec-book-cover { position: relative; z-index: 1; width: auto; max-width: 80%; height: 270px; object-fit: contain; filter: drop-shadow(12px 17px 10px #213c332b); transform: rotate(-4deg); transition: transform .3s; }
+.december-edition .dec-book-card:nth-child(2) .dec-book-cover { transform: rotate(3deg); }
+.december-edition .dec-book-art:hover .dec-book-cover { transform: rotate(0) translateY(-5px); }
+.december-edition .dec-book-shadow { position: absolute; bottom: 35px; width: 180px; height: 7px; background: #203d3338; border-radius: 50%; filter: blur(9px); }
+.december-edition .dec-book-info { padding: 23px 3px 0; }
+.december-edition .dec-book-info h3 { margin-top: 8px; font: 400 1.75rem/1.2 Georgia, serif; letter-spacing: -.025em; }
+.december-edition .dec-book-author { color: #65705f; font-size: .85rem; margin-top: 7px; }
+.december-edition .dec-book-description { color: #62705e; font-size: 1rem; line-height: 1.8; margin-top: 15px; }
+.december-edition .dec-recommender { margin-top: 20px; padding-top: 16px; border-top: 1px solid #203d3324; font-size: .8rem; color: #36563e; line-height: 1.5; }
+.december-edition .dec-recommender > span { display: block; margin-bottom: 5px; font-size: .6rem; font-weight: 600; letter-spacing: .13em; color: #7e6c4e; }
+.december-edition .dec-music-section { background: #183e34; color: #f5f2e5; }
+.december-edition .dec-music-section .dec-section-heading .dec-eyebrow { color: #d8bd88; }
+.december-edition .dec-music-section .dec-section-description { color: #b9cbb9; }
+.december-edition .dec-music-side-b { padding-top: 10px; }
+.december-edition .dec-music-card { border: 1px solid #d8dfcb38; border-radius: 6px; overflow: hidden; background: #f5f3e9; color: #254333; }
+.december-edition .dec-record-art { height: 225px; position: relative; display: grid; place-items: center; overflow: hidden; background: var(--dec-card-light); }
+.december-edition .dec-record-number { position: absolute; top: 18px; left: 20px; font-size: .75rem; color: var(--dec-card-dark); letter-spacing: .12em; }
+.december-edition .dec-track-info { padding: 25px; }
+.december-edition .dec-track-info h3 { font: 400 1.75rem/1.2 Georgia, serif; margin-top: 7px; letter-spacing: -.025em; }
+.december-edition .dec-track-mood { font-size: 1rem; color: #65705f; margin-top: 10px; }
+.december-edition .dec-listen { display: flex; align-items: center; gap: 9px; margin-top: 20px; font-size: .875rem; font-weight: 500; }
+.december-edition .dec-play-icon { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid #8e9b83; border-radius: 50%; font-size: 1.05rem; }
+.december-edition .dec-listen:hover .dec-play-icon { background: #203d33; color: #fff; }
+.december-edition .dec-places-section { background: #fcfcf7; }
+.december-edition .dec-places-side-b { padding-top: 0; }
+.december-edition .dec-place-card { display: flex; flex-direction: column; border: 1px solid #d8ddcf; border-radius: 7px; overflow: hidden; }
+.december-edition .dec-place-art { position: relative; overflow: hidden; display: grid; place-items: center; height: 180px; background: var(--dec-card-light); color: var(--dec-card-dark); }
+.december-edition .dec-place-info { display: flex; flex: 1; flex-direction: column; align-items: start; padding: 26px; }
+.december-edition .dec-place-info h3 { font: 400 1.7rem/1.2 Georgia, serif; margin-top: 10px; letter-spacing: -.02em; }
+.december-edition .dec-place-info > p:not(.dec-card-eyebrow) { font-size: 1rem; line-height: 1.8; margin-top: 14px; margin-bottom: 20px; color: #65715e; }
+.december-edition .dec-closing { position: relative; overflow: hidden; padding-block: 110px; background: var(--dec-wine); color: #f4e9d4; text-align: center; }
+.december-edition .dec-closing .dec-container { position: relative; }
+.december-edition .dec-closing .dec-eyebrow { color: #e3c89a; font-size: .75rem; }
+.december-edition .dec-closing h2 { margin-top: 28px; font: 400 clamp(3rem, 6vw, 5.3rem)/1.08 Georgia, serif; letter-spacing: -.045em; }
+.december-edition .dec-closing h2 em { color: #e7c78f; }
+.december-edition .dec-closing .dec-container > p:not(.dec-eyebrow) { max-width: 535px; margin: 25px auto 0; color: #ead0ca; font-size: 1rem; line-height: 1.8; }
+.december-edition .dec-closing-wish { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 35px; font-family: Georgia, serif; font-size: 1.35rem; }
+.december-edition .dec-closing-wish > span { color: #dcbd81; }
+.december-edition .dec-closing-link { display: inline-block; margin-top: 30px; padding: 10px 22px; border: 1px solid #e6cda76b; border-radius: 4px; font-size: .85rem; }
+.december-edition .dec-closing-link:hover { background: #ffffff10; }
+.december-edition .dec-closing-signature { display: block; margin-top: 34px; font-size: .75rem; color: #e1beb6; }
+.december-edition .dec-closing-stars { position: absolute; inset: 0; pointer-events: none; color: #d9b675; }
+.december-edition .dec-closing-stars > span { position: absolute; font-size: 4rem; left: 12%; top: 20%; transform: rotate(12deg); opacity: .6; }
+.december-edition .dec-closing-stars > span:nth-child(2) { left: auto; right: 10%; top: 47%; font-size: 7rem; opacity: .3; }
+.december-edition .dec-closing-stars > span:nth-child(3) { left: 21%; top: 73%; font-size: 1.5rem; }
+.december-edition .dec-footer { background: #f0f2e9; padding: 27px 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; color: #586d55; font-size: .75rem; }
+.december-edition .dec-footer a { border-bottom: 1px solid #86947a; }
+.december-edition .dec-snow { position: fixed; inset: 0; z-index: 40; pointer-events: none; user-select: none; overflow: hidden; }
+.december-edition .dec-flake { position: absolute; top: -2rem; width: var(--dec-size); height: var(--dec-size); color: #fffdf2; opacity: 0; filter: drop-shadow(0 1px 1px #0c2e3129); animation: december-snowfall var(--dec-duration) var(--dec-delay) linear infinite; will-change: transform; }
+.december-edition .dec-flake svg { width: 100%; height: 100%; display: block; animation: december-sway 7s var(--dec-delay) ease-in-out infinite alternate; }
+.december-edition[data-page-visible="false"] .dec-flake, .december-edition[data-page-visible="false"] .dec-flake svg { animation-play-state: paused; }
+.december-edition .dec-launch { position: fixed; right: 25px; bottom: 24px; z-index: 70; display: flex; align-items: center; gap: 12px; padding: 14px 22px; background: #f0dbaf; border: 1px solid #b79860; color: #173e31; border-radius: 40px; box-shadow: 0 8px 32px #0c2e3130; font-size: .875rem; font-weight: 600; }
+.december-edition .dec-launch > span { font-size: 1.25rem; }
+.december-edition .dec-notice { position: fixed; z-index: 150; bottom: 100px; left: 50%; transform: translateX(-50%); width: min(90vw, 490px); display: flex; align-items: center; gap: 15px; background: #fff9ea; color: #203d33; padding: 16px 20px; border: 1px solid #d0b783; border-radius: 7px; box-shadow: 0 8px 35px #16382e26; font-size: .875rem; }
+.december-edition .dec-notice button { margin-left: auto; border: none; background: none; color: #203d33; font-size: 1.5rem; }
+.december-edition[data-presenting="true"] { position: fixed; inset: 0; z-index: 100; width: 100%; height: 100dvh; overflow: hidden; background: #113e32; }
+.december-edition[data-presenting="true"] .dec-main { height: 100dvh; padding: 68px 0 108px; overflow: hidden; }
+.december-edition[data-presenting="true"] .dec-slide { height: 100%; width: 100%; padding-block: 25px; overflow: auto; overscroll-behavior: contain; display: flex; align-items: center; }
+.december-edition[data-presenting="true"] .dec-slide > .dec-container { margin-block: auto; }
+.december-edition[data-presenting="true"] .dec-container { width: min(100% - 110px, 1200px); }
+.december-edition[data-presenting="true"] .dec-section-heading { margin-bottom: 24px; gap: 25px; }
+.december-edition[data-presenting="true"] .dec-section-heading h2 { font-size: clamp(1.8rem, 3.1vw, 2.8rem); }
+.december-edition[data-presenting="true"] .dec-section-heading .dec-eyebrow { margin-bottom: 8px; }
+.december-edition[data-presenting="true"] .dec-section-description { font-size: 1rem; }
+.december-edition[data-presenting="true"] .dec-news-art, .december-edition[data-presenting="true"] .dec-place-art { height: 120px; }
+.december-edition[data-presenting="true"] .dec-news-content, .december-edition[data-presenting="true"] .dec-place-info, .december-edition[data-presenting="true"] .dec-track-info { padding: 21px; }
+.december-edition[data-presenting="true"] .dec-news-content h3 { font-size: 1.5rem; }
+.december-edition[data-presenting="true"] .dec-news-content > p:not(.dec-card-eyebrow) { font-size: 1rem; margin-bottom: 15px; }
+.december-edition[data-presenting="true"] .dec-book-art { height: 215px; }
+.december-edition[data-presenting="true"] .dec-book-cover { height: 180px; }
+.december-edition[data-presenting="true"] .dec-book-info { padding-top: 17px; }
+.december-edition[data-presenting="true"] .dec-book-info h3 { font-size: 1.5rem; }
+.december-edition[data-presenting="true"] .dec-book-description { margin-top: 10px; }
+.december-edition[data-presenting="true"] .dec-recommender { margin-top: 13px; padding-top: 10px; }
+.december-edition[data-presenting="true"] .dec-record-art { height: 175px; }
+.december-edition[data-presenting="true"] .dec-calendar { padding: 18px 22px; }
+.december-edition[data-presenting="true"] .dec-calendar-heading { margin-bottom: 12px; }
+.december-edition[data-presenting="true"] .dec-day { min-height: 42px; }
+.december-edition[data-presenting="true"] .dec-calendar-hint { padding-top: 12px; margin-top: 12px; }
+.december-edition[data-presenting="true"] .dec-event-list { max-height: 285px; }
+.december-edition[data-presenting="true"] .dec-agenda-note { margin-top: 12px; }
+.december-edition[data-presenting="true"] .dec-filters { margin-bottom: 12px; }
+.december-edition[data-presenting="true"] .dec-hero { padding: 20px 0; }
+.december-edition[data-presenting="true"] .dec-hero-inner { width: min(100% - 110px, 1100px); padding: 0; height: 100%; grid-template-columns: 1.1fr .8fr; gap: 70px; }
+.december-edition[data-presenting="true"] .dec-hero-art { width: 100%; max-width: min(400px, 51dvh); justify-self: center; }
+.december-edition[data-presenting="true"] .dec-hero h1 { font-size: clamp(3rem, 6.3vw, 5.4rem); }
+.december-edition[data-presenting="true"] .dec-hero-description { margin-top: 22px; font-size: 1rem; }
+.december-edition[data-presenting="true"] .dec-hero-signoff { margin-top: 22px; }
+.december-edition[data-presenting="true"] .dec-hero-countdown, .december-edition[data-presenting="true"] .dec-ribbon { display: none; }
+.december-edition[data-presenting="true"] .dec-closing h2 { margin-top: 18px; font-size: clamp(3rem, 5.5vw, 5rem); }
+.december-edition[data-presenting="true"] .dec-closing .dec-container > p:not(.dec-eyebrow) { margin-top: 18px; }
+.december-edition[data-presenting="true"] .dec-closing-wish { margin-top: 22px; }
+.december-edition[data-presenting="true"] .dec-closing-link, .december-edition[data-presenting="true"] .dec-closing-signature { margin-top: 20px; }
+.december-edition .dec-deck { position: absolute; inset: 0; z-index: 60; pointer-events: none; color: #f2eddf; }
+.december-edition .dec-deck-top { position: absolute; inset: 0 0 auto; height: 68px; display: flex; align-items: center; gap: 25px; padding: 0 32px; background: #0b3028; pointer-events: auto; border-bottom: 1px solid #c8cda425; }
+.december-edition .dec-deck-brand { font: 400 1.6rem/1 Georgia, serif; white-space: nowrap; }
+.december-edition .dec-deck-brand > span { font: 400 .65rem/1.4 "Avenir Next", sans-serif; letter-spacing: .08em; color: #cfbd93; margin-left: 15px; }
+.december-edition .dec-deck-top > p { font-size: .85rem; color: #d3dccb; }
+.december-edition .dec-deck-exit { margin-left: auto; color: #e7e8d7; background: transparent; border: 1px solid #b1bf9e5c; padding: 6px 14px; border-radius: 5px; font-size: .85rem; display: flex; gap: 16px; align-items: center; }
+.december-edition .dec-deck-bottom { position: absolute; inset: auto 0 30px; height: 78px; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; background: #0b3028; pointer-events: auto; }
+.december-edition .dec-deck-dots { display: flex; gap: 3px; }
+.december-edition .dec-deck-dots button { width: 26px; height: 35px; padding: 0; display: grid; place-items: center; background: none; border: none; }
+.december-edition .dec-deck-dots button::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #a3b59d; }
+.december-edition .dec-deck-dots button[aria-pressed="true"]::after { width: 18px; border-radius: 5px; background: #e1c78d; }
+.december-edition .dec-deck-controls { display: flex; align-items: center; gap: 8px; }
+.december-edition .dec-deck-controls button { display: grid; place-items: center; width: 40px; height: 40px; color: #f2e5c8; background: #ffffff09; border: 1px solid #b1bf9e38; border-radius: 5px; font-size: 1.4rem; }
+.december-edition .dec-deck-controls button:hover { background: #ffffff18; }
+.december-edition .dec-deck-count { font-size: .875rem; font-variant-numeric: tabular-nums; margin-right: 15px; }
+.december-edition .dec-deck-count > span { color: #9fb39b; }
+.december-edition .dec-deck-progress { position: absolute; bottom: 108px; left: 0; right: 0; height: 3px; background: #d8c29135; }
+.december-edition .dec-deck-progress > span { display: block; height: 100%; background: #dfc086; transform: scaleX(var(--dec-progress, 0)); transform-origin: left; transition: transform 100ms linear; }
+.december-edition .dec-deck-help { position: absolute; inset: auto 0 0; height: 30px; background: #0b3028; color: #b4c3a9; font-size: .75rem; text-align: center; }
+@keyframes december-snowfall { 0% { transform: translate3d(0, -2rem, 0); opacity: 0; } 8%, 90% { opacity: var(--dec-opacity); } 100% { transform: translate3d(var(--dec-drift), calc(100dvh + 4rem), 0); opacity: 0; } }
+@keyframes december-sway { from { transform: translateX(-7px) rotate(0); } to { transform: translateX(7px) rotate(35deg); } }
+@media (min-width: 1600px) and (min-height: 900px) {
+  .december-edition[data-presenting="true"] .dec-container { width: min(100% - 140px, 1440px); }
+  .december-edition[data-presenting="true"] .dec-section-heading h2 { font-size: 3.2rem; }
+  .december-edition[data-presenting="true"] .dec-news-art, .december-edition[data-presenting="true"] .dec-place-art { height: 190px; }
+  .december-edition[data-presenting="true"] .dec-book-art { height: 300px; }
+  .december-edition[data-presenting="true"] .dec-book-cover { height: 250px; }
+  .december-edition[data-presenting="true"] .dec-record-art { height: 240px; }
+}
+@media (max-width: 1000px) {
+  .december-edition .dec-container, .december-edition .dec-hero-inner, .december-edition .dec-hero-countdown { width: calc(100% - 56px); }
+  .december-edition .dec-header-inner { width: calc(100% - 48px); gap: 20px; }
+  .december-edition .dec-header nav { gap: 15px; }
+  .december-edition .dec-snow-toggle > span:last-child { display: none; }
+  .december-edition .dec-hero-inner { gap: 35px; }
+  .december-edition .dec-hero h1 { font-size: clamp(3.5rem, 7vw, 5rem); }
+  .december-edition .dec-section-heading { gap: 25px; }
+  .december-edition .dec-section-description { flex-basis: 260px; }
+  .december-edition .dec-news-grid, .december-edition .dec-books-grid, .december-edition .dec-music-grid, .december-edition .dec-places-grid { gap: 18px; }
+  .december-edition .dec-news-content, .december-edition .dec-place-info, .december-edition .dec-track-info { padding: 21px; }
+  .december-edition .dec-calendar-layout { gap: 25px; }
+  .december-edition .dec-calendar { padding: 20px; }
+  .december-edition .dec-book-art { height: 280px; }
+  .december-edition .dec-book-cover { height: 225px; }
+}
+@media (max-width: 720px) {
+  .december-edition .dec-header-inner { min-height: 76px; flex-wrap: wrap; gap: 0; padding-top: 14px; }
+  .december-edition .dec-brand > span:first-child { width: 37px; height: 37px; font-size: 1.15rem; }
+  .december-edition .dec-header nav { order: 3; width: 100%; overflow-x: auto; justify-content: space-between; gap: 20px; padding-top: 6px; scrollbar-width: none; }
+  .december-edition .dec-header nav::-webkit-scrollbar { display: none; }
+  .december-edition .dec-header nav a { font-size: .8rem; white-space: nowrap; }
+  .december-edition .dec-snow-toggle { margin-left: auto; }
+  .december-edition .dec-slide { scroll-margin-top: 118px; }
+  .december-edition .dec-hero-inner { grid-template-columns: 1fr; padding-top: 42px; gap: 40px; }
+  .december-edition .dec-hero h1 { margin-top: 20px; font-size: clamp(3.5rem, 11.5vw, 5rem); }
+  .december-edition .dec-hero-description { font-size: 1rem; }
+  .december-edition .dec-hero-art { width: min(90%, 420px); justify-self: center; padding: 15px; }
+  .december-edition .dec-art-caption { top: 27px; font-size: .55rem; }
+  .december-edition .dec-hero-signoff { margin-top: 22px; }
+  .december-edition .dec-hero-countdown { padding-top: 22px; }
+  .december-edition .dec-countdown { flex-wrap: wrap; gap: 18px; justify-content: center; }
+  .december-edition .dec-countdown-label { margin-right: auto; }
+  .december-edition .dec-countdown-end { display: none; }
+  .december-edition .dec-countdown-digits { gap: 16px; }
+  .december-edition .dec-countdown-digits > div { min-width: 35px; }
+  .december-edition .dec-countdown-digits strong { font-size: 1.8rem; }
+  .december-edition .dec-ribbon { gap: 25px; justify-content: start; }
+  .december-edition .dec-section { padding-block: 60px; }
+  .december-edition .dec-section-heading { display: block; margin-bottom: 28px; }
+  .december-edition .dec-section-heading h2 { font-size: 2.2rem; }
+  .december-edition .dec-section-description { max-width: 520px; margin-top: 18px; }
+  .december-edition .dec-news-grid, .december-edition .dec-books-grid, .december-edition .dec-music-grid, .december-edition .dec-places-grid { grid-template-columns: 1fr; gap: 28px; }
+  .december-edition .dec-news-art { height: 170px; }
+  .december-edition .dec-news-content, .december-edition .dec-place-info, .december-edition .dec-track-info { padding: 26px; }
+  .december-edition .dec-calendar-layout { grid-template-columns: 1fr; gap: 30px; }
+  .december-edition .dec-calendar { padding: 22px; }
+  .december-edition .dec-event-list { max-height: 420px; }
+  .december-edition .dec-book-art { height: 320px; }
+  .december-edition .dec-book-cover { height: 265px; }
+  .december-edition .dec-book-info { padding: 20px 0 0; }
+  .december-edition .dec-book-info h3 { font-size: 1.9rem; }
+  .december-edition .dec-book-description { font-size: 1rem; }
+  .december-edition .dec-recommender { font-size: .85rem; }
+  .december-edition .dec-record-art { height: 245px; }
+  .december-edition .dec-music-side-b, .december-edition .dec-places-side-b { padding-top: 0; }
+  .december-edition .dec-closing { padding-block: 80px; }
+  .december-edition .dec-closing h2 { font-size: 3rem; }
+  .december-edition .dec-closing-wish { font-size: 1.1rem; gap: 12px; flex-wrap: wrap; }
+  .december-edition .dec-closing-stars > span { font-size: 2rem; left: 4%; top: 10%; }
+  .december-edition .dec-footer { padding: 25px 28px; flex-direction: column; align-items: start; gap: 10px; }
+  .december-edition .dec-flake:nth-child(n+15) { display: none; }
+  .december-edition .dec-launch { right: 16px; bottom: 16px; padding: 12px 18px; }
+  .december-edition[data-presenting="true"] .dec-main { padding-top: 60px; padding-bottom: 75px; }
+  .december-edition[data-presenting="true"] .dec-slide { display: block; padding-block: 28px; }
+  .december-edition[data-presenting="true"] .dec-container, .december-edition[data-presenting="true"] .dec-hero-inner { width: calc(100% - 40px); }
+  .december-edition[data-presenting="true"] .dec-hero-inner { display: flex; flex-direction: column; gap: 32px; height: auto; }
+  .december-edition[data-presenting="true"] .dec-hero-art { width: min(85%, 350px); max-width: none; }
+  .december-edition[data-presenting="true"] .dec-hero h1 { font-size: 3.7rem; }
+  .december-edition[data-presenting="true"] .dec-section-heading h2 { font-size: 2rem; }
+  .december-edition[data-presenting="true"] .dec-event-list { max-height: 360px; }
+  .december-edition .dec-deck-top { height: 60px; padding-inline: 16px; gap: 15px; }
+  .december-edition .dec-deck-brand { font-size: 1.4rem; }
+  .december-edition .dec-deck-brand > span { display: none; }
+  .december-edition .dec-deck-top > p { font-size: .75rem; line-height: 1.3; }
+  .december-edition .dec-deck-exit { padding: 4px 9px; font-size: .75rem; gap: 7px; }
+  .december-edition .dec-deck-bottom { height: 75px; bottom: 0; padding-inline: 14px; justify-content: center; }
+  .december-edition .dec-deck-dots { display: none; }
+  .december-edition .dec-deck-controls { width: 100%; justify-content: center; }
+  .december-edition .dec-deck-count { margin-right: auto; }
+  .december-edition .dec-deck-controls button { width: 37px; height: 39px; }
+  .december-edition .dec-deck-progress { bottom: 75px; }
+  .december-edition .dec-deck-help { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .december-edition .dec-snow { display: none; }
+  .december-edition *, .december-edition *::before, .december-edition *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .december-edition .dec-book-art:hover .dec-book-cover, .december-edition .dec-primary-button:hover { transform: none; }
+}
+@media (prefers-contrast: more) {
+  .december-edition .dec-snow { display: none; }
+  .december-edition .dec-news-card, .december-edition .dec-place-card, .december-edition .dec-music-card, .december-edition .dec-calendar { border-color: currentColor; }
+  .december-edition .dec-card-eyebrow, .december-edition .dec-source-note, .december-edition .dec-agenda-note { color: #374a36; }
+}
+
+/* Fotografías, luz y detalles de la edición navideña. */
+.december-edition .dec-hero { background: radial-gradient(ellipse at 90% 0%, #8e334c55, transparent 50%), radial-gradient(ellipse at 0% 90%, #2b776248, transparent 55%), #103f32; }
+.december-edition .dec-hero-inner { padding-top: 80px; }
+.december-edition .dec-hero h1 em { color: #f0cf8e; text-shadow: 0 0 30px #e7b8691a; }
+.december-edition .dec-hero-art { border: 1px solid #ebc58688; box-shadow: 12px 17px 0 #082c2560, 0 0 65px #caa06e17; animation: december-postcard-float 7s ease-in-out infinite alternate; }
+.december-edition .dec-festive-canopy { position: absolute; inset: 0 0 auto; height: 62px; z-index: 2; pointer-events: none; overflow: hidden; }
+.december-edition .dec-festive-canopy::before { content: ""; position: absolute; top: -32px; left: -5%; width: 110%; height: 65px; border-bottom: 1px solid #d3bc7c66; border-radius: 0 0 50% 50%; }
+.december-edition .dec-festive-canopy > span { position: absolute; top: calc(12px + var(--dec-light-drop)); left: var(--dec-light-left); width: 7px; height: 11px; border-radius: 45%; background: #f6d397; box-shadow: 0 0 12px 3px #edc57970; animation: december-bulb-glow 4s var(--dec-light-delay) ease-in-out infinite alternate; }
+.december-edition .dec-festive-canopy > span::before { content: ""; position: absolute; left: 3px; bottom: 100%; width: 1px; height: 11px; background: #8eaa7e; }
+.december-edition .dec-festive-canopy > span:nth-child(3n) { background: #e08b83; box-shadow: 0 0 12px 3px #d64e4a55; }
+.december-edition .dec-festive-canopy > span:nth-child(4n) { background: #bcd7a3; box-shadow: 0 0 12px 3px #9bbc7255; }
+.december-edition .dec-header nav a { position: relative; border-bottom: 2px solid transparent; }
+.december-edition .dec-header nav a[aria-current="location"] { color: #f2d393; border-color: #dfb86e; }
+.december-edition .dec-news-section { background: radial-gradient(ellipse at 95% 10%, #f0d8a745, transparent 40%), #fffaf1; }
+.december-edition .dec-news-card, .december-edition .dec-music-card, .december-edition .dec-place-card { border-radius: 12px; box-shadow: 0 8px 28px -18px #1a3c334d; transition: transform .3s, box-shadow .3s, border-color .3s; }
+.december-edition .dec-news-card:hover, .december-edition .dec-music-card:hover, .december-edition .dec-place-card:hover { transform: translateY(-6px); box-shadow: 0 18px 36px -20px #173e3266; border-color: #b79a63; }
+.december-edition .dec-photo-frame { position: relative; overflow: hidden; display: block; }
+.december-edition .dec-news-art, .december-edition .dec-place-art { height: 230px; }
+.december-edition .dec-photo-frame::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(transparent 50%, #062b2766); }
+.december-edition .dec-editorial-photo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.3,1); }
+.december-edition .dec-photo-frame:hover .dec-editorial-photo, .december-edition .dec-photo-frame:focus-visible .dec-editorial-photo { transform: scale(1.045); }
+.december-edition .dec-photo-credit { position: absolute; left: 13px; bottom: 13px; z-index: 2; max-width: calc(100% - 72px); color: #fffaf0; background: #0e312aba; border: 1px solid #ffffff25; border-radius: 5px; padding: 4px 8px; font-size: .75rem; line-height: 1.45; }
+.december-edition .dec-photo-emblem { position: absolute; right: 14px; bottom: 14px; z-index: 2; display: grid; place-items: center; width: 43px; height: 43px; border: 1px solid #f7e3ad99; border-radius: 50%; background: #fff7e9ed; color: var(--dec-card-dark); box-shadow: 0 3px 12px #123c3230; }
+.december-edition .dec-photo-emblem svg { width: 26px; height: 26px; }
+.december-edition .dec-news-card:first-child .dec-news-content { background: #164836; color: #fff5dc; }
+.december-edition .dec-news-card:first-child .dec-card-eyebrow { color: #ecc485; }
+.december-edition .dec-news-card:first-child .dec-news-content > p:not(.dec-card-eyebrow) { color: #d7e5d8; }
+.december-edition .dec-news-card:first-child .dec-news-content a { color: #f5d59b; border-color: #a9c498; }
+.december-edition .dec-agenda-section { background: radial-gradient(ellipse at 0% 100%, #d1e5ce88, transparent 50%), #ebf3e6; }
+.december-edition .dec-calendar { box-shadow: 0 14px 35px -25px #183e324d; }
+.december-edition .dec-book-card:first-child .dec-book-art { background: radial-gradient(ellipse at 30% 10%, #fff1cc, #e9dcbf); }
+.december-edition .dec-book-card:nth-child(2) .dec-book-art { background: radial-gradient(ellipse at 70% 10%, #f6e5d8, #e5c4bd); }
+.december-edition .dec-book-card:nth-child(3) .dec-book-art { background: radial-gradient(ellipse at 30% 10%, #e8edce, #c8d9c2); }
+.december-edition .dec-music-section { background: radial-gradient(ellipse at 95% 0%, #91465839, transparent 50%), #153e32; }
+.december-edition .dec-music-card { background: #fff8ea; }
+.december-edition .dec-record-art { height: 240px; }
+.december-edition .dec-record-number { z-index: 2; top: 14px; left: 14px; padding: 5px 9px; border-radius: 5px; background: #f9efdadb; color: #294d38; }
+.december-edition .dec-video-play { position: absolute; top: 50%; left: 50%; z-index: 2; transform: translate(-50%, -50%); display: grid; place-items: center; width: 53px; height: 53px; border: 1px solid #fff5d9cc; border-radius: 50%; background: #103e3299; color: #fff5db; font-size: 1.9rem; line-height: 1; transition: background .25s, box-shadow .25s; }
+.december-edition .dec-record-art:hover .dec-video-play { background: #9a3548e6; box-shadow: 0 0 0 7px #f6dfac24; }
+.december-edition .dec-place-info .dec-image-source { margin-top: 15px; padding: 0; color: #68785e; font-size: .75rem; font-weight: 400; border-bottom-color: #c5cdbb; }
+.december-edition .dec-revealed { animation: december-reveal .65s cubic-bezier(.2,.7,.3,1) backwards; }
+.december-edition .dec-memes-section { background: radial-gradient(ellipse at 10% 10%, #426e493d, transparent 55%), #153f33; color: #fff5df; }
+.december-edition .dec-memes-section .dec-section-heading .dec-eyebrow { color: #e8c180; }
+.december-edition .dec-memes-section .dec-section-description { color: #cbdcca; }
+.december-edition .dec-memes-coming { display: grid; grid-template-columns: .75fr 1.25fr; align-items: center; gap: 40px; padding: 36px 55px; background: #fff6e5; color: #244737; border-radius: 14px; border: 1px solid #ebcb91; box-shadow: 0 12px 40px #062c2530; }
+.december-edition .dec-memes-coming h3 { max-width: 550px; margin-top: 12px; font: 400 2.2rem/1.15 Georgia, serif; letter-spacing: -.03em; }
+.december-edition .dec-memes-coming p:last-child { max-width: 480px; margin-top: 18px; font-size: 1rem; line-height: 1.8; color: #60745a; }
+.december-edition .dec-meme-art { position: relative; height: 215px; }
+.december-edition .dec-smile-bubble { position: absolute; left: 10%; top: 15px; display: grid; place-items: center; width: 170px; height: 150px; border-radius: 35px 35px 6px 35px; background: #e9bb68; color: #214b37; transform: rotate(-9deg); font: 400 5rem/1 Georgia, serif; box-shadow: 10px 12px 0 #ddcba0; }
+.december-edition .dec-laugh-bubble { position: absolute; bottom: 10px; right: 2%; display: grid; place-items: center; width: 125px; height: 80px; border-radius: 22px 22px 22px 4px; background: #9d3d4d; color: #fff3d8; transform: rotate(8deg); font: italic 1.8rem/1 Georgia, serif; box-shadow: 5px 7px 0 #6a27372b; }
+.december-edition .dec-meme-star { position: absolute; right: 13%; top: 0; color: #a87433; font-size: 2rem; }
+.december-edition .dec-memes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.december-edition .dec-meme-card { margin: 0; overflow: hidden; border-radius: 12px; background: #fff8ec; color: #244737; }
+.december-edition .dec-meme-photo { display: block; width: 100%; height: 340px; object-fit: contain; background: #fff; }
+.december-edition .dec-meme-card figcaption { padding: 18px 22px; font-size: 1rem; }
+.december-edition[data-presenting="true"] .dec-revealed { animation: none; }
+.december-edition[data-presenting="true"] .dec-news-art, .december-edition[data-presenting="true"] .dec-place-art { height: 135px; }
+.december-edition[data-presenting="true"] .dec-record-art { height: 175px; }
+.december-edition[data-presenting="true"] .dec-festive-canopy { height: 40px; }
+.december-edition[data-presenting="true"] .dec-hero-inner { padding-top: 0; }
+.december-edition[data-presenting="true"] .dec-memes-coming { padding: 28px 45px; }
+.december-edition[data-presenting="true"] .dec-meme-art { height: 180px; }
+.december-edition[data-presenting="true"] .dec-meme-photo { height: 280px; }
+@keyframes december-postcard-float { from { transform: rotate(2deg) translateY(0); } to { transform: rotate(.5deg) translateY(-8px); } }
+@keyframes december-bulb-glow { from { opacity: .55; } to { opacity: 1; } }
+@keyframes december-reveal { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 720px) {
+  .december-edition .dec-hero-inner { padding-top: 62px; }
+  .december-edition .dec-news-art, .december-edition .dec-place-art { height: 230px; }
+  .december-edition .dec-record-art { height: 245px; }
+  .december-edition .dec-memes-coming { grid-template-columns: 1fr; gap: 25px; padding: 26px; }
+  .december-edition .dec-meme-art { width: min(100%, 280px); justify-self: center; }
+  .december-edition .dec-memes-coming h3 { font-size: 1.9rem; }
+  .december-edition .dec-memes-grid { grid-template-columns: 1fr; }
+  .december-edition[data-presenting="true"] .dec-memes-coming { padding: 24px; }
+  .december-edition[data-presenting="true"] .dec-hero-inner { padding-top: 20px; }
+}
+@media (min-width: 721px) and (max-height: 850px) {
+  .december-edition[data-presenting="true"] .dec-slide { padding-block: 20px; }
+  .december-edition[data-presenting="true"] .dec-section-heading { margin-bottom: 18px; }
+  .december-edition[data-presenting="true"] .dec-news-art,
+  .december-edition[data-presenting="true"] .dec-place-art { height: 120px; }
+  .december-edition[data-presenting="true"] .dec-news-content,
+  .december-edition[data-presenting="true"] .dec-place-info { padding: 18px 20px; }
+  .december-edition[data-presenting="true"] .dec-news-content > p:not(.dec-card-eyebrow),
+  .december-edition[data-presenting="true"] .dec-place-info > p:not(.dec-card-eyebrow),
+  .december-edition[data-presenting="true"] .dec-book-description { line-height: 1.55; }
+  .december-edition[data-presenting="true"] .dec-book-art { height: 175px; }
+  .december-edition[data-presenting="true"] .dec-book-cover { height: 145px; }
+  .december-edition[data-presenting="true"] .dec-book-info { padding-top: 14px; }
+  .december-edition[data-presenting="true"] .dec-book-card .dec-recommender { margin-top: 10px; padding-top: 8px; }
+}
+
+/* Adviento del equipo, cine y una sorpresa entre las luces. */
+.december-edition .dec-header nav { gap: 18px; }
+.december-edition .dec-advent-section { background: radial-gradient(ellipse at 10% 5%, #ead0a85c, transparent 55%), #f8f1e3; }
+.december-edition .dec-advent-interactive { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: center; column-gap: 38px; row-gap: 12px; }
+.december-edition .dec-advent-house { min-width: 0; }
+.december-edition .dec-advent-preview { margin-bottom: 18px; padding: 12px 18px; border: 1px solid #d0a947; border-radius: 7px; background: #f8e5ad; color: #684a25; font-size: .875rem; }
+.december-edition .dec-advent-preview a { text-decoration: underline; text-underline-offset: 3px; }
+.december-edition .dec-advent-roof { position: relative; display: flex; justify-content: center; align-items: end; height: 125px; padding-bottom: 4px; }
+.december-edition .dec-advent-roof::before { content: ""; position: absolute; inset: 12px 8px -1px; background: #287266; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.december-edition .dec-advent-drawers { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; padding: 14px; border: 5px solid #803239; background: #803239; border-radius: 6px; box-shadow: 0 12px 22px -15px #55293170; }
+.december-edition .dec-advent-day { --drawer: #d8978d; position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; min-height: 57px; padding: 9px 3px 5px; border: 1px solid #ffffff33; background: var(--drawer); color: #4c302b; border-radius: 3px; box-shadow: 1px 3px 0 #49252255; font: 400 1.6rem/1.2 Georgia, serif; transition: transform .2s, box-shadow .2s; }
+.december-edition .dec-advent-day:nth-child(4n+2) { --drawer: #edc265; }
+.december-edition .dec-advent-day:nth-child(4n+3) { --drawer: #d77854; }
+.december-edition .dec-advent-day:nth-child(4n) { --drawer: #75a999; }
+.december-edition .dec-advent-day::before { content: ""; position: absolute; top: -1px; left: calc(50% - 7px); width: 14px; height: 7px; border-radius: 0 0 50% 50%; background: #733037; }
+.december-edition .dec-advent-day:not(:disabled):hover { transform: translateY(-3px); box-shadow: 1px 6px 0 #49252255; }
+.december-edition .dec-advent-day:disabled { cursor: not-allowed; opacity: 1; color: #4f393b; background: color-mix(in srgb, var(--drawer) 48%, #d1c3b0); box-shadow: none; }
+.december-edition .dec-advent-day[aria-current="date"] { outline: 2px solid #fcecc2; outline-offset: 2px; }
+.december-edition .dec-advent-day[aria-pressed="true"] { background: #fff3cb; color: #75373c; box-shadow: inset 0 0 0 2px #dfb959; }
+.december-edition .dec-advent-day-symbol { font: 400 .8rem/1 Arial, sans-serif; opacity: .75; }
+.december-edition .dec-advent-star,
+.december-edition .dec-advent-star:disabled,
+.december-edition .dec-advent-star[aria-pressed="true"] { position: relative; width: 112px; height: 112px; min-height: 0; flex: 0 0 112px; padding: 7px 0 0; border: 0; background: transparent; box-shadow: none; color: #fff0b5; font: 500 1.8rem/1 Georgia, serif; filter: drop-shadow(0 3px 2px #123b3c33); }
+.december-edition .dec-advent-star::before,
+.december-edition .dec-advent-star::after { content: ""; position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; clip-path: polygon(50% 1%, 64% 33%, 99% 37%, 73% 61%, 80% 97%, 50% 79%, 20% 97%, 27% 61%, 1% 37%, 36% 33%); background: #49927e; }
+.december-edition .dec-advent-star::after { background: #873747; transform: scale(.77); }
+.december-edition .dec-advent-star > span { position: relative; z-index: 1; padding-top: 13px; }
+.december-edition .dec-advent-star:disabled { color: #e5d5ad; filter: saturate(.65) drop-shadow(0 3px 2px #123b3c33); }
+.december-edition .dec-advent-star:not(:disabled):hover { box-shadow: none; }
+.december-edition .dec-advent-star[aria-pressed="true"]::after { background: #ac4a4c; }
+.december-edition .dec-advent-star[aria-current="date"] { outline-color: #9c7131; outline-offset: 0; border-radius: 15px; }
+.december-edition .dec-advent-gift { position: relative; align-self: center; justify-self: center; width: 30px; height: 25px; border: 1px solid #efd08b99; border-radius: 2px; background: #c29252; }
+.december-edition .dec-advent-gift::before { content: ""; position: absolute; left: calc(50% - 2px); top: -2px; bottom: -1px; width: 4px; background: #f8df9f; }
+.december-edition .dec-advent-gift::after { content: ""; position: absolute; inset: 5px -2px auto; height: 4px; background: #f8df9f; }
+.december-edition .dec-advent-gift > span::before, .december-edition .dec-advent-gift > span::after { content: ""; position: absolute; width: 12px; height: 10px; top: -10px; left: 3px; border: 2px solid #f8df9f; border-radius: 8px 8px 1px 8px; transform: rotate(15deg); }
+.december-edition .dec-advent-gift > span::after { left: 14px; transform: rotate(75deg); }
+.december-edition .dec-advent-detail { min-height: 210px; padding: 25px 28px; border: 1px solid #d8c39f; border-radius: 9px; background: #fffdf5; box-shadow: 0 6px 20px -15px #6e583d66; }
+.december-edition .dec-advent-detail-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.december-edition .dec-advent-detail h3 { margin-top: 10px; font: 400 1.9rem/1.15 Georgia, serif; letter-spacing: -.025em; }
+.december-edition .dec-advent-detail > p:not(.dec-card-eyebrow) { margin-top: 13px; color: #5f705f; font-size: 1rem; line-height: 1.65; }
+.december-edition .dec-advent-detail .dec-advent-time { color: #725433; font-size: .875rem; }
+.december-edition .dec-advent-prize { background: #f1dfa7; color: #6d4923; border: 1px solid #d3b35b; border-radius: 30px; padding: 3px 10px; font-size: .875rem; white-space: nowrap; }
+.december-edition .dec-advent-hint { grid-column: 1 / -1; margin-top: 4px; font-size: .875rem; color: #6b705d; }
+.december-edition .dec-movies-section { background: radial-gradient(ellipse at 70% 0, #98394a33, transparent 60%), #102f2b; color: #fff5df; }
+.december-edition .dec-movies-section .dec-eyebrow { color: #e6c488; }
+.december-edition .dec-movies-section .dec-section-description { color: #c7d6c4; }
+.december-edition .dec-movies-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.december-edition .dec-movie-card { min-width: 0; display: flex; flex-direction: column; border: 1px solid #d7d9ba40; border-radius: 10px; overflow: hidden; background: #fdf8eb; color: #264435; box-shadow: 0 14px 25px -15px #071c2566; }
+.december-edition .dec-movie-poster { display: grid; place-items: center; padding: 18px; background: radial-gradient(ellipse at center, #57736188, #173f34); }
+.december-edition .dec-movie-poster img { display: block; width: auto; max-width: 100%; height: 255px; object-fit: contain; filter: drop-shadow(6px 9px 6px #0005); transition: transform .3s; }
+.december-edition .dec-movie-poster:hover img { transform: translateY(-4px); }
+.december-edition .dec-movie-info { display: flex; flex: 1; flex-direction: column; align-items: start; padding: 23px; }
+.december-edition .dec-movie-info .dec-card-eyebrow { color: #7b5c36; }
+.december-edition .dec-movie-info h3 { margin-top: 10px; font: 400 1.65rem/1.15 Georgia, serif; letter-spacing: -.025em; }
+.december-edition .dec-movie-original { margin-top: 6px; font-size: .875rem; color: #6c7865; }
+.december-edition .dec-movie-description { margin-top: 14px; margin-bottom: 20px; font-size: 1rem; line-height: 1.65; color: #5d6e5d; }
+.december-edition .dec-movie-recommender { margin-bottom: 16px; font-size: .875rem; color: #536446; }
+.december-edition .dec-movie-info > a { margin-top: auto; border-bottom: 1px solid #98a27d; font-size: .875rem; font-weight: 500; }
+.december-edition .dec-shooting-sky { position: fixed; inset: 0; z-index: 80; pointer-events: none; overflow: hidden; }
+.december-edition .dec-shooting-star { position: absolute; inset: 0 auto auto 0; width: 64px; height: 64px; padding: 0; border: 0; visibility: hidden; background: none; color: #fff0b6; pointer-events: auto; transform: translateX(-100px); filter: drop-shadow(0 0 8px #d69b36); }
+.december-edition .dec-shooting-star > span { position: relative; z-index: 1; display: block; font: 400 3.2rem/1 Georgia, serif; text-shadow: 0 0 18px #fff1b2; }
+.december-edition .dec-shooting-star::before { content: ""; position: absolute; right: 50%; top: calc(50% - 2px); width: 150px; height: 4px; border-radius: 50%; background: linear-gradient(90deg, transparent, #e6ae4e66, #fff3bb); pointer-events: none; }
+.december-edition .dec-shooting-star:focus-visible { outline: 2px solid #edc886; border-radius: 50%; }
+.december-edition .dec-star-wish { position: absolute; top: 95px; right: 28px; display: flex; align-items: start; gap: 17px; width: min(540px, calc(100% - 40px)); padding: 24px; border: 1px solid #e7c078; border-radius: 14px; background: #fff9e8; color: #254a37; pointer-events: auto; box-shadow: 0 15px 55px #082d3240; animation: december-reveal .4s ease-out; }
+.december-edition .dec-star-wish > span { font-size: 2.4rem; color: #b27e2d; line-height: 1; }
+.december-edition .dec-star-wish .dec-card-eyebrow { margin-bottom: 10px; }
+.december-edition .dec-star-wish p:last-child { font: 400 1.5rem/1.4 Georgia, serif; }
+.december-edition .dec-star-wish button { display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; padding: 0; border: 1px solid #c4cba8; border-radius: 50%; background: #fffdf6; color: #365237; font-size: 1.4rem; }
+.december-edition[data-presenting="true"] .dec-advent-drawers { padding: 7px; gap: 5px; }
+.december-edition[data-presenting="true"] .dec-advent-roof { height: 95px; }
+.december-edition[data-presenting="true"] .dec-advent-star { width: 88px; height: 88px; flex-basis: 88px; font-size: 1.5rem; }
+.december-edition[data-presenting="true"] .dec-advent-star > span { padding-top: 10px; }
+.december-edition[data-presenting="true"] .dec-advent-day { min-height: 35px; padding: 5px 2px 2px; font-size: 1.25rem; }
+.december-edition[data-presenting="true"] .dec-advent-detail { min-height: 0; margin-top: 12px; padding: 15px 20px; }
+.december-edition[data-presenting="true"] .dec-advent-detail h3 { margin-top: 5px; font-size: 1.5rem; }
+.december-edition[data-presenting="true"] .dec-advent-detail > p:not(.dec-card-eyebrow) { margin-top: 7px; line-height: 1.5; }
+.december-edition[data-presenting="true"] .dec-advent-hint { margin-top: 8px; font-size: .75rem; }
+.december-edition[data-presenting="true"] .dec-movie-poster { padding: 12px; }
+.december-edition[data-presenting="true"] .dec-movie-poster img { height: 170px; }
+.december-edition[data-presenting="true"] .dec-movie-info { padding: 17px; }
+.december-edition[data-presenting="true"] .dec-movie-info h3 { font-size: 1.4rem; }
+.december-edition[data-presenting="true"] .dec-movie-description { line-height: 1.5; margin-top: 9px; margin-bottom: 12px; }
+.december-edition[data-presenting="true"] .dec-movie-recommender { margin-bottom: 12px; }
+@media (max-width: 1100px) {
+  .december-edition .dec-header nav { gap: 12px; }
+  .december-edition .dec-movies-grid { gap: 16px; }
+  .december-edition .dec-movie-info { padding: 18px; }
+}
+.december-edition .dec-birthdays-section { background: radial-gradient(ellipse at 100% 0, #d9bb7e45, transparent 50%), #f2f5e9; }
+.december-edition .dec-birthdays-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.december-edition .dec-birthday-card { position: relative; min-width: 0; display: flex; align-items: center; gap: 18px; padding: 22px; border: 1px solid #c6d0b9; border-radius: 12px; background: #fffdf6; box-shadow: 0 8px 24px -19px #1f493e66; }
+.december-edition .dec-birthday-card::after { content: "✦"; position: absolute; top: 8px; right: 10px; color: #c0a667; font-size: .875rem; opacity: .65; }
+.december-edition .dec-birthday-avatar { position: relative; display: grid; place-items: center; flex: 0 0 70px; width: 70px; height: 70px; overflow: hidden; border-radius: 50%; border: 3px solid #fff9ed; outline: 1px solid #cbbd9a; background: var(--dec-card-light); color: var(--dec-card-dark); font: 400 1.75rem/1 Georgia, serif; }
+.december-edition .dec-birthday-avatar img { position: absolute; top: 50%; left: 50%; display: block; width: var(--dec-photo-width); max-width: none; height: auto; aspect-ratio: var(--dec-photo-ratio); transform: translate(calc(-1 * var(--dec-photo-x)), calc(-1 * var(--dec-photo-y))); }
+.december-edition .dec-birthday-avatar-emoji > span { font: 400 2.5rem/1 "Apple Color Emoji", "Segoe UI Emoji", sans-serif; }
+.december-edition .dec-birthday-card:last-child:nth-child(3n+1) { grid-column: 2; }
+.december-edition .dec-birthday-info { min-width: 0; }
+.december-edition .dec-birthday-date { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; color: #81633a; font-size: .875rem; }
+.december-edition .dec-birthday-date > span { padding: 1px 7px; border-radius: 20px; background: #e9d29c; color: #5d4226; font-weight: 600; }
+.december-edition .dec-birthday-info h3 { font-size: 1.1rem; font-weight: 500; line-height: 1.4; overflow-wrap: break-word; }
+.december-edition .dec-birthday-card[data-birthday-today="true"] { border-color: #b78d3b; box-shadow: 0 0 0 2px #dfc38a55, 0 8px 24px -19px #1f493e66; background: #fff7df; }
+.december-edition[data-presenting="true"] .dec-birthdays-grid { gap: 14px; }
+.december-edition[data-presenting="true"] .dec-birthday-card { gap: 14px; padding: 16px; }
+.december-edition[data-presenting="true"] .dec-birthday-avatar { flex-basis: 56px; width: 56px; height: 56px; font-size: 1.45rem; }
+.december-edition[data-presenting="true"] .dec-birthday-info h3 { font-size: 1rem; }
+@media (max-width: 900px) {
+  .december-edition .dec-birthdays-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .december-edition .dec-birthday-card:last-child:nth-child(3n+1) { grid-column: auto; }
+}
+@media (max-width: 720px) {
+  .december-edition .dec-birthdays-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .december-edition .dec-header-inner { flex-wrap: wrap; gap: 0; padding-top: 12px; }
+  .december-edition .dec-header nav { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; justify-content: space-between; gap: 20px; }
+  .december-edition .dec-header nav::-webkit-scrollbar { display: none; }
+  .december-edition .dec-snow-toggle { margin-left: auto; }
+  .december-edition .dec-slide { scroll-margin-top: 124px; }
+  .december-edition .dec-movies-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+}
+@media (max-width: 720px) {
+  .december-edition .dec-advent-interactive { grid-template-columns: 1fr; row-gap: 24px; }
+  .december-edition .dec-advent-day { min-height: 48px; font-size: 1.5rem; }
+  .december-edition .dec-advent-drawers { gap: 5px; padding: 8px; }
+  .december-edition .dec-advent-day-symbol { display: none; }
+  .december-edition .dec-advent-detail { padding: 22px; }
+  .december-edition .dec-advent-detail h3 { font-size: 1.75rem; }
+  .december-edition .dec-movies-grid { grid-template-columns: 1fr; }
+  .december-edition .dec-movie-poster img { height: 300px; }
+  .december-edition .dec-star-wish { top: 135px; right: 20px; gap: 12px; padding: 20px; }
+  .december-edition .dec-star-wish > span { display: none; }
+  .december-edition .dec-star-wish p:last-child { font-size: 1.3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .december-edition .dec-movie-poster:hover img, .december-edition .dec-advent-day:not(:disabled):hover { transform: none; }
+  .december-edition .dec-shooting-star::before { display: none; }
+}
+@media (min-width: 901px) and (max-height: 850px) {
+  .december-edition[data-presenting="true"] .dec-advent-day { min-height: 31px; }
+  .december-edition[data-presenting="true"] .dec-advent-detail { padding-block: 12px; }
+  .december-edition[data-presenting="true"] .dec-advent-hint { margin-top: 4px; }
+  .december-edition[data-presenting="true"] .dec-movie-poster { padding: 10px; }
+  .december-edition[data-presenting="true"] .dec-movie-poster img { height: 140px; }
+  .december-edition[data-presenting="true"] .dec-movie-info { padding: 16px; }
+}
+.december-edition .dec-memes-grid[data-count="1"] { grid-template-columns: minmax(0, 420px); justify-content: center; }
+.december-edition .dec-meme-video { display: block; width: 100%; aspect-ratio: 9 / 16; max-height: 620px; background: #000; object-fit: contain; }
+.december-edition .dec-meme-card figcaption strong { font-family: Georgia, serif; font-size: 1.5rem; font-weight: 400; line-height: 1.3; }
+.december-edition .dec-meme-card figcaption p { margin-top: 12px; color: #60705d; line-height: 1.6; }
+.december-edition[data-presenting="true"] .dec-advent-preview { padding-block: 7px; margin-bottom: 10px; }
+.december-edition[data-presenting="true"] .dec-memes-grid[data-count="1"] { grid-template-columns: minmax(0, 680px); }
+.december-edition[data-presenting="true"] .dec-meme-card-video { display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: center; }
+.december-edition[data-presenting="true"] .dec-meme-video { width: 100%; height: 360px; aspect-ratio: auto; }
+.december-edition[data-presenting="true"] .dec-meme-card figcaption { padding: 26px; }
+@media (max-width: 720px) {
+  .december-edition[data-presenting="true"] .dec-meme-card-video { grid-template-columns: 1fr; }
+  .december-edition[data-presenting="true"] .dec-meme-video { height: 360px; }
+}

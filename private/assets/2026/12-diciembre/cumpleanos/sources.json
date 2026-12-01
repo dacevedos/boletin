@@ -1,0 +1,48 @@
+{
+  "source": "Fotografías proporcionadas por el usuario.",
+  "processing": "Orientación, reducción de tamaño y conversión a WebP sin metadatos. Los originales no se modifican. Encuadre visual por CSS.",
+  "photos": [
+    {
+      "source": "Humberto Restrepo.png",
+      "file": "humberto-restrepo.webp",
+      "width": 350,
+      "height": 434
+    },
+    {
+      "source": "Jonatan Tirado.jpg",
+      "file": "jonatan-tirado.webp",
+      "width": 700,
+      "height": 1200
+    },
+    {
+      "source": "Juan David Salas.jpg",
+      "file": "juan-david-salas.webp",
+      "width": 781,
+      "height": 1200
+    },
+    {
+      "source": "Laura Osorio.jpg",
+      "file": "laura-osorio.webp",
+      "width": 1080,
+      "height": 1195
+    },
+    {
+      "source": "Ronald Gallego.png",
+      "file": "ronald-gallego.webp",
+      "width": 1159,
+      "height": 869
+    },
+    {
+      "source": "Sergio Suárez.jpg",
+      "file": "sergio-suarez.webp",
+      "width": 657,
+      "height": 1200
+    },
+    {
+      "source": "Andrés Vargas.jpg",
+      "file": "andres-vargas.webp",
+      "width": 900,
+      "height": 1200
+    }
+  ]
+}

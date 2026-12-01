@@ -1,0 +1,936 @@
+
+/* BOLETÍN GTD · NOVIEMBRE 2026
+   Dos modos independientes: web responsive por defecto y .presentation-mode para pantallas.
+   CSS/JS autocontenidos. Sin frameworks ni fuentes obligatorias. */
+.november-edition{
+  --canvas:#f5f2eb;--paper:#fffdf8;--ink:#211c29;--muted:#585260;--line:#d9d2cc;
+  --night:#191427;--violet:#8054f8;--lime:#cbf66d;--coral:#ff9479;--sky:#a5e4ec;
+  --pink:#ffa6d2;--cream:#ffeed7;--r:25px;--w:1400px;
+  --shadow:0 18px 64px rgba(32,24,45,.09)
+}
+.november-edition *,.november-edition *::before,.november-edition *::after{box-sizing:border-box}
+.november-edition{scroll-behavior:smooth;scroll-padding-top:85px}
+.november-edition{margin:0;font-family:Inter,"Avenir Next","Segoe UI",Arial,system-ui,sans-serif;color:var(--ink);background:var(--canvas);line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.november-edition::selection{background:var(--lime);color:var(--night)}
+.november-edition a{color:inherit}.november-edition button{font:inherit;cursor:pointer}.november-edition button,.november-edition a{-webkit-tap-highlight-color:transparent}
+.november-edition button:focus-visible,.november-edition a:focus-visible,.november-edition summary:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
+.november-edition button:disabled{cursor:not-allowed;opacity:.5}
+.november-edition img{display:block;max-width:100%}
+.november-edition [hidden]{display:none!important}
+.november-edition .container{width:min(calc(100% - clamp(32px,6vw,96px)),var(--w));margin-inline:auto}
+.november-edition .skip-link{position:fixed;left:15px;top:-100px;background:var(--lime);color:var(--night);padding:12px;z-index:9999;border-radius:12px}
+.november-edition .skip-link:focus{top:15px}
+.november-edition .read-progress{position:fixed;top:0;left:0;z-index:999;width:0;height:4px;background:linear-gradient(90deg,var(--violet),var(--coral),var(--lime));pointer-events:none;transition:width .12s linear}
+.november-edition .site-header{position:sticky;top:0;z-index:100;background:rgba(245,242,235,.94);backdrop-filter:blur(20px);border-bottom:1px solid rgba(33,28,41,.13)}
+.november-edition .header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.november-edition .site-brand{display:inline-flex;gap:10px;align-items:center;flex:none;text-decoration:none;min-width:0}
+.november-edition .brand-symbol{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-weight:950;font-size:1.65rem;line-height:1;background:var(--night);color:white;letter-spacing:-.12em;transform:rotate(-5deg)}
+.november-edition .brand-symbol span{color:var(--lime)}
+.november-edition .brand-name{display:flex;flex-direction:column;line-height:1.02;font-size:1.1rem;font-weight:900;letter-spacing:-.07em}
+.november-edition .brand-name>span{display:inline;color:var(--violet);font-style:italic}
+.november-edition .brand-name small{font-size:.55rem;color:var(--muted);font-weight:700;letter-spacing:.015em;padding-top:5px}
+.november-edition .site-nav{display:flex;align-items:center;gap:clamp(9px,1vw,16px)}
+.november-edition .site-nav a{font-weight:800;font-size:.76rem;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;padding:8px 0;transition:color .2s,border-color .2s}
+.november-edition .site-nav a:hover,.november-edition .site-nav a.is-current{color:#5e32d1;border-bottom-color:var(--violet)}
+.november-edition .header-tail{display:flex;align-items:center;gap:12px;flex:none}
+.november-edition .edition-pill{font-size:.68rem;font-weight:900;letter-spacing:.06em;border:1px solid var(--ink);border-radius:100px;padding:8px 10px;white-space:nowrap}
+.november-edition .edition-pill span{color:var(--violet);margin-inline:3px}
+.november-edition .mobile-menu{display:none;width:42px;height:42px;flex:none;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.november-edition .mobile-menu span{width:17px;height:2px;background:var(--ink);border-radius:9px;transition:transform .2s}
+.november-edition .mobile-menu[aria-expanded=true] span:first-child{transform:translateY(7px) rotate(45deg)}
+.november-edition .mobile-menu[aria-expanded=true] span:nth-child(2){opacity:0}
+.november-edition .mobile-menu[aria-expanded=true] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.november-edition .scene{position:relative;scroll-margin-top:82px;padding:clamp(60px,7vw,108px) 0}
+.november-edition .scene .container{position:relative;z-index:1}
+.november-edition .overline{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:clamp(.71rem,.9vw,.83rem);font-weight:950;letter-spacing:.12em;text-transform:uppercase;line-height:1.3}
+.november-edition .mini-star{font-size:1.5rem;line-height:.6;color:var(--violet);vertical-align:middle}
+.november-edition .section-intro{display:flex;align-items:end;justify-content:space-between;gap:clamp(20px,4vw,80px);margin-bottom:32px}
+.november-edition .section-intro h2{font-size:clamp(2.45rem,5.8vw,5.8rem);line-height:.98;letter-spacing:-.085em;font-weight:900;margin:0;text-wrap:balance}
+.november-edition .section-intro h2 em{font-family:Georgia,"Times New Roman",serif;font-style:italic;letter-spacing:-.055em;font-weight:600;color:var(--violet)}
+.november-edition .intro-aside{width:min(100%,335px);flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.november-edition .intro-aside p{margin:0;color:var(--muted);font-size:clamp(.95rem,1.12vw,1.08rem);line-height:1.45;font-weight:520}
+.november-edition .aside-symbol{font-family:Georgia,serif;font-size:clamp(2.1rem,4vw,3.8rem);color:var(--violet);line-height:1.1}
+.november-edition .footnote{font-size:.79rem;color:var(--muted);margin:14px 2px 0}
+/* Portada */
+.november-edition .hero-scene{padding:28px 0 35px}
+.november-edition .hero-surface{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-rows:1fr auto;isolation:isolate;position:relative;min-height:630px;overflow:hidden;background:var(--night);color:#fff9ef;border-radius:clamp(22px,3vw,36px);box-shadow:0 29px 80px rgba(32,24,45,.18)}
+.november-edition .hero-surface::before{content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;background-image:radial-gradient(#fff 0.7px,transparent .7px);background-size:20px 20px;mask-image:linear-gradient(90deg,transparent,#000)}
+.november-edition .hero-copy{position:relative;z-index:2;padding:clamp(32px,4.5vw,66px) 0 clamp(30px,3vw,44px) clamp(32px,5vw,70px);display:flex;flex-direction:column;justify-content:center}
+.november-edition .hero-topline{display:flex;align-items:center;gap:14px;font-weight:900;letter-spacing:.15em;font-size:.72rem;color:#e5dbee;white-space:nowrap}
+.november-edition .bright-star{font-size:1.6rem;color:var(--lime);line-height:.65}
+.november-edition .topline-rule{width:35px;height:1px;background:#a5a0b0}
+.november-edition .hero-copy h1{font-size:clamp(3.1rem,5.8vw,6.7rem);font-weight:950;letter-spacing:-.09em;line-height:.97;margin:clamp(32px,4vw,60px) 0 25px;text-wrap:balance}
+.november-edition .hero-copy h1 em{color:var(--lime);font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.065em}
+.november-edition .dot-accent{color:var(--coral)}
+.november-edition .hero-description{max-width:520px;color:#e3deeb;margin:0 0 30px;font-size:clamp(.99rem,1.35vw,1.19rem);line-height:1.6}
+.november-edition .hero-cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.november-edition .solid-button{background:var(--lime);color:var(--night);border:1px solid var(--lime);border-radius:100px;text-decoration:none;font-weight:900;padding:12px 20px;display:inline-flex;align-items:center;gap:20px;transition:transform .2s,background .2s}
+.november-edition .solid-button:hover{transform:translateY(-3px);background:#e2ffa6}
+.november-edition .solid-button span{font-size:1.1rem}
+.november-edition .quiet-button{background:transparent;border:0;color:#ece5f9;font-size:.84rem;font-weight:800;padding:10px 5px}
+.november-edition .quiet-button:hover{text-decoration:underline}
+.november-edition .hero-visual{position:relative;min-height:520px;display:grid;place-items:center;overflow:hidden}
+.november-edition .hero-visual::before{content:"";position:absolute;width:110%;height:110%;top:-10%;left:0;background:radial-gradient(circle at 55% 45%,rgba(128,84,248,.85),rgba(128,84,248,.07) 50%,transparent 62%)}
+.november-edition .hero-sun{position:absolute;width:min(58%,380px);aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#ffd787,#fa9276 56%,#e45d9c);box-shadow:0 0 90px rgba(255,146,122,.28);top:4%;right:-4%}
+.november-edition .orbit{position:absolute;border:1px solid rgba(255,255,255,.32);width:88%;aspect-ratio:1;border-radius:50%;transform:rotate(23deg)}
+.november-edition .orbit-1{right:-10%;top:-15%}.november-edition .orbit-2{right:10%;top:-25%;border-style:dashed;opacity:.5}
+.november-edition .orbit-star{position:absolute;color:var(--lime);font-size:2.1rem}.november-edition .star-a{top:15%;left:15%}.november-edition .star-b{top:34%;right:9%;color:#fff}.november-edition .star-c{bottom:23%;right:6%;font-size:2.8rem;color:var(--coral)}
+.november-edition .number-sheet{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;background:#f8f1df;color:#2a1745;border:1px solid rgba(0,0,0,.1);box-shadow:22px 26px 0 rgba(18,15,34,.36),0 24px 80px #0005;transform:rotate(7deg) translate(2%,10%);width:clamp(220px,24vw,365px);aspect-ratio:.8;padding:24px 26px;border-radius:8px 8px 42px 8px}
+.november-edition .number-sheet::after{content:"";position:absolute;right:0;bottom:0;width:50px;height:50px;background:linear-gradient(135deg,transparent 49%,#d6cfbf 50%);clip-path:polygon(0 100%,100% 0,100% 100%)}
+.november-edition .sheet-top{font-size:.83rem;font-weight:900;letter-spacing:.14em;border-bottom:2px solid var(--night);padding-bottom:13px}
+.november-edition .number-sheet strong{font-size:clamp(7rem,15vw,14rem);font-weight:950;letter-spacing:-.12em;line-height:.9;text-align:center}
+.november-edition .sheet-bottom{display:flex;justify-content:space-between;font-size:1.1rem;font-weight:900;border-top:2px solid var(--night);padding-top:12px}
+.november-edition .hero-curved{position:absolute;bottom:12%;right:-5%;font-weight:900;letter-spacing:.16em;transform:rotate(-19deg);opacity:.6;font-size:.67rem;white-space:nowrap}
+.november-edition .hero-sticker{position:absolute;z-index:3;left:4%;bottom:15%;background:var(--lime);color:var(--night);width:153px;height:153px;clip-path:polygon(50% 0,61% 10%,75% 4%,83% 19%,98% 22%,95% 38%,100% 50%,91% 61%,97% 76%,81% 81%,77% 97%,60% 91%,50% 100%,38% 91%,22% 97%,18% 81%,3% 76%,10% 60%,0 50%,9% 38%,3% 23%,20% 18%,24% 4%,39% 10%);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-14deg);text-align:center;font-size:.85rem;line-height:1.2}
+.november-edition .hero-sticker>span:first-child{font-size:1.5rem;font-weight:950;letter-spacing:-.09em}.november-edition .hero-sticker strong{font-size:.78rem}.november-edition .sticker-star{position:absolute;bottom:15px;font-size:1rem}
+.november-edition .hero-bottom{grid-column:1/-1;position:relative;z-index:4;display:flex;justify-content:space-between;gap:14px;border-top:1px solid rgba(255,255,255,.23);padding:15px clamp(28px,5vw,70px);font-size:.66rem;font-weight:900;letter-spacing:.16em;color:#b8b0c4}
+.november-edition .hero-bottom b{color:var(--lime);font-size:1rem;margin-left:12px}
+.november-edition .quick-ticker{margin-top:16px;display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;color:#514958;font-size:.8rem;font-weight:700}
+.november-edition .quick-ticker b{color:#6b43d8;font-size:1.05rem;margin-right:5px}.november-edition .quick-ticker i{width:5px;height:5px;border-radius:50%;background:#b5a5cf}
+/* Fechas globales */
+.november-edition .section-world{background:#fff9ed}
+.november-edition .world-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.november-edition .world-event{display:flex;flex-direction:column;align-items:flex-start;position:relative;background:#fffdf9;border:1px solid #ddd4c8;border-radius:21px;padding:21px 22px 18px;min-height:226px;transition:transform .2s,box-shadow .2s}
+.november-edition .world-event:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.november-edition .world-event.event-special{background:var(--night);color:#fff;border-color:var(--night)}
+.november-edition .event-upper{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;font-size:.78rem;font-weight:950;letter-spacing:.09em}
+.november-edition .event-upper span:last-child{font-family:Georgia,serif;font-size:2rem;color:#7f56df;font-weight:400;line-height:1}
+.november-edition .event-special .event-upper span:last-child{color:var(--lime)}
+.november-edition .world-event h3{font-size:clamp(1.5rem,2.1vw,2.15rem);letter-spacing:-.07em;line-height:1.08;margin:15px 0 5px;font-weight:900}
+.november-edition .world-event p{font-size:.91rem;color:var(--muted);line-height:1.35;margin:0 0 18px}
+.november-edition .world-event.event-special p{color:#e7e0ec}
+.november-edition .event-bottom{font-size:.64rem;font-weight:950;letter-spacing:.13em;opacity:.64;margin-top:auto}
+/* Tendencias */
+.november-edition .section-trends{background:#ede7fc}
+.november-edition .trends-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.november-edition .trend-card{min-height:285px;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(20px,2.4vw,32px);border-radius:26px;position:relative;overflow:hidden;border:1px solid rgba(22,19,34,.16);isolation:isolate}
+.november-edition .trend-one{background:#271b44;color:white}.november-edition .trend-two{background:#c9f16f;color:var(--ink)}.november-edition .trend-three{background:#fffaf4;color:var(--ink)}.november-edition .trend-four{background:#ffb09d;color:var(--ink)}
+.november-edition .trend-card::before{content:"";position:absolute;width:250px;height:250px;border:1px solid currentColor;opacity:.1;border-radius:50%;right:-95px;top:-135px;box-shadow:0 0 0 45px transparent,0 0 0 70px rgba(255,255,255,.07)}
+.november-edition .trend-top{width:100%;display:flex;justify-content:space-between;align-items:start;gap:15px;font-size:.68rem;font-weight:950;letter-spacing:.12em}
+.november-edition .trend-symbol{font-family:Georgia,serif;font-size:3rem;font-weight:400;line-height:1;opacity:.75}
+.november-edition .trend-card h3{font-size:clamp(1.45rem,2.5vw,2.55rem);font-weight:900;letter-spacing:-.06em;line-height:1.06;margin:23px 0 10px;max-width:570px;text-wrap:balance}
+.november-edition .trend-card h3 em{font-family:Georgia,serif;font-weight:500}
+.november-edition .trend-card p{font-size:.95rem;max-width:540px;margin:0 0 18px;line-height:1.45;opacity:.87}
+.november-edition .trend-card a{margin-top:auto;font-weight:900;font-size:.75rem;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
+.november-edition .trend-card a:hover{opacity:.7}
+/* Noticias */
+.november-edition .section-news{background:#fffdf9}
+.november-edition .news-stack{border:1px solid #d2c9bf;border-radius:28px;overflow:hidden}
+.november-edition .news-item{display:grid;grid-template-columns:75px minmax(0,1fr) 64px;align-items:center;gap:20px;padding:24px 30px;border-bottom:1px solid #d6cfca;background:#fffdf8}
+.november-edition .news-item:last-child{border:0}.november-edition .news-item:nth-child(2){background:#f3f0ec}
+.november-edition .news-number{font-size:2.25rem;font-weight:950;letter-spacing:-.085em;color:var(--violet);align-self:start;line-height:1.1}
+.november-edition .news-date{color:#5a36a4;font-weight:900;letter-spacing:.12em;font-size:.67rem;margin:0 0 7px}
+.november-edition .news-copy h3{font-size:clamp(1.12rem,1.95vw,1.8rem);line-height:1.14;letter-spacing:-.045em;margin:0 0 5px;font-weight:880}
+.november-edition .news-copy>p:last-child{color:var(--muted);margin:0;font-size:.93rem;line-height:1.44}
+.november-edition .news-arrow{width:49px;height:49px;display:grid;place-items:center;text-decoration:none;border:1px solid var(--ink);border-radius:50%;font-size:1.4rem;transition:transform .2s,background .2s}
+.november-edition .news-arrow:hover{transform:rotate(45deg);background:var(--lime)}
+/* Gente nueva */
+.november-edition .section-hires{background:#e5f2ea}
+.november-edition .welcome-panel{min-height:390px;position:relative;overflow:hidden;background:#1f493d;color:#fff;border-radius:30px;padding:clamp(28px,4vw,60px);isolation:isolate;display:flex;flex-direction:column;justify-content:center}
+.november-edition .welcome-panel::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.15;background-image:repeating-linear-gradient(0deg,transparent 0 14px,#fff 15px 16px);transform:rotate(-20deg) scale(1.6);transform-origin:50% 50%;mask-image:linear-gradient(90deg,transparent,#000)}
+.november-edition .welcome-ornament{position:absolute;font-family:Georgia,serif;font-size:28rem;color:var(--lime);opacity:.18;right:1%;top:-10%;line-height:1;pointer-events:none}
+.november-edition .welcome-stamp{position:relative;font-size:.74rem;letter-spacing:.12em;font-weight:900;color:var(--lime);margin:0 0 22px}
+.november-edition .new-hires-empty{position:relative;z-index:1;max-width:680px}
+.november-edition .new-hires-empty strong{display:block;font-size:clamp(2.25rem,4.9vw,4.9rem);line-height:1;letter-spacing:-.07em}
+.november-edition .new-hires-empty p{font-size:clamp(1rem,1.3vw,1.15rem);color:#ecf5ec;line-height:1.5;max-width:580px;margin:16px 0 23px}
+.november-edition .new-hires-empty span{font-weight:900;letter-spacing:.12em;font-size:.75rem;color:var(--lime)}
+.november-edition .welcome-scribble{position:absolute;bottom:50px;right:clamp(30px,9vw,140px);font-family:Georgia,serif;line-height:.85;font-size:clamp(2.5rem,6vw,5.2rem);font-style:italic;transform:rotate(-13deg);color:#c1fac8;z-index:0;opacity:.75}
+.november-edition .welcome-scribble b{display:block;font-family:Arial,sans-serif;font-size:3rem;margin-left:60px}
+.november-edition .new-hires{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.november-edition .new-hire{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);border-radius:20px;padding:22px 20px;min-height:126px}
+.november-edition .new-hire .hi{font-family:Georgia,serif;font-size:2rem;color:var(--lime)}
+.november-edition .new-hire strong{display:block;font-size:1.4rem;line-height:1.15;letter-spacing:-.04em}
+.november-edition .new-hire small{color:#dbefdf}
+/* Recomendaciones editoriales: las cuatro categorías son siempre visibles */
+.november-edition .scene-recommend{background:#f7f3eb}
+.november-edition .scene-juegos{background:#eee8fe}.november-edition .scene-musica{background:#e7f3f3}.november-edition .scene-medellin{background:#fff0df}
+.november-edition .recommend-intro{align-items:end}
+.november-edition .recommend-intro h2{font-size:clamp(2.45rem,5.4vw,5.8rem)}
+.november-edition .scene-juegos .recommend-intro h2 em{color:#7c50ec}.november-edition .scene-musica .recommend-intro h2 em{color:#147d78}.november-edition .scene-medellin .recommend-intro h2 em{color:#ca552d}
+.november-edition .seq{opacity:.5;margin-left:5px}.november-edition .category-jumps{margin-top:20px;display:flex;gap:6px;flex-wrap:wrap}
+.november-edition .category-jumps a{font-size:.72rem;text-decoration:none;font-weight:900;border:1px solid #aaa1a5;border-radius:100px;padding:6px 12px;white-space:nowrap}
+.november-edition .category-jumps a[aria-current]{color:white;background:var(--night);border-color:var(--night)}
+.november-edition .category-jumps a:hover{background:var(--lime);color:var(--night);border-color:var(--lime)}
+.november-edition .recommend-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.november-edition .pick-card{background:var(--paper);border:1px solid #d5cfc8;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:transform .2s,box-shadow .2s}
+.november-edition .pick-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.november-edition .pick-art{position:relative;width:100%;height:clamp(190px,19vw,285px);overflow:hidden;background:#2d253b;isolation:isolate;flex:none}
+.november-edition .pick-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;z-index:2;transition:transform .6s ease}
+.november-edition .pick-card:hover .pick-art>img{transform:scale(1.065)}
+/* Sombreado sobre la fotografía solo en el número, no detrás de los textos */
+.november-edition .pick-art::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.27),transparent 33%,transparent 68%,rgba(0,0,0,.17))}
+.november-edition .fallback-art{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;background:radial-gradient(circle at 70% 25%,rgba(255,255,255,.34),transparent 25%),radial-gradient(circle at 15% 80%,rgba(0,0,0,.3),transparent 55%),#664b8a}
+.november-edition .fallback-art::before,.november-edition .fallback-art::after{content:"";position:absolute;border:2px solid rgba(255,255,255,.2);border-radius:50%;width:70%;aspect-ratio:1;top:-39%;right:-16%}
+.november-edition .fallback-art::after{width:45%;right:auto;left:-13%;top:auto;bottom:-31%;border-style:dashed}
+.november-edition .fallback-glyph{position:relative;z-index:1;font-size:clamp(5rem,9vw,9rem);line-height:1;color:#fff;filter:drop-shadow(0 15px 15px #0003)}
+.november-edition .fallback-number{font-size:1.15rem;font-weight:950;letter-spacing:.3em;position:relative;z-index:1;color:#fff9ef;margin-top:18px}
+.november-edition .film-a .fallback-art{background-color:#263c40}.november-edition .film-b .fallback-art{background-color:#e8a33d}.november-edition .film-c .fallback-art{background-color:#3a4a69}
+.november-edition .game-a .fallback-art{background-color:#574166}.november-edition .game-b .fallback-art{background-color:#275c57}.november-edition .game-c .fallback-art{background-color:#bd8252}
+.november-edition .music-a .fallback-art{background-color:#945957}.november-edition .music-b .fallback-art{background-color:#9f9e56}.november-edition .music-c .fallback-art{background-color:#cc3345}
+.november-edition .city-a .fallback-art{background-color:#2a7256}.november-edition .city-b .fallback-art{background-color:#83898a}.november-edition .city-c .fallback-art{background-color:#536d86}
+.november-edition .art-counter{position:absolute;z-index:4;top:17px;left:19px;background:rgba(25,20,39,.78);color:white;border:1px solid rgba(255,255,255,.4);border-radius:100px;font-size:.66rem;font-weight:900;letter-spacing:.09em;padding:6px 10px;backdrop-filter:blur(9px)}
+.november-edition .pick-content{display:flex;flex-direction:column;flex:1;padding:21px 23px 24px;background:var(--paper);color:var(--ink)}
+.november-edition .pick-meta{font-size:.72rem;letter-spacing:.1em;font-weight:900;text-transform:uppercase;color:#6a438f;margin:0 0 10px}
+.november-edition .pick-title-line{display:flex;align-items:start;justify-content:space-between;gap:8px}
+.november-edition .pick-title-line h3{font-size:clamp(1.5rem,2.1vw,2.15rem);font-weight:900;letter-spacing:-.06em;line-height:1.05;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+.november-edition .pick-link{display:grid;place-items:center;flex:none;width:34px;height:34px;background:#e9e5ef;border-radius:50%;text-decoration:none;font-size:1.1rem;transition:background .2s,transform .2s}
+.november-edition .pick-link:hover{background:var(--lime);transform:rotate(45deg)}
+.november-edition .pick-desc{font-size:clamp(.88rem,1.08vw,1rem);line-height:1.43;color:#524c58;margin:13px 0 0}
+/* Cumpleaños */
+.november-edition .section-birthdays{background:#ffdfeb}
+.november-edition .section-birthdays .section-intro h2 em{color:#b53376}
+.november-edition .birthday-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.november-edition .birthday-card{display:flex;align-items:stretch;gap:14px;min-width:0;min-height:168px;border-radius:23px;background:#fff9f5;color:var(--ink);border:1px solid rgba(110,44,77,.17);padding:13px;transition:transform .2s}
+.november-edition .birthday-card:hover{transform:translateY(-3px)}
+.november-edition .birthday-picture{position:relative;flex:0 0 clamp(102px,9.5vw,141px);min-height:142px;border-radius:16px;overflow:hidden;display:grid;place-items:center;isolation:isolate}
+.november-edition .birthday-picture::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 60% 40%,rgba(255,255,255,.5),transparent 43%),repeating-conic-gradient(from 20deg,rgba(255,255,255,.18) 0deg 14deg,transparent 14deg 28deg)}
+.november-edition .birthday-picture::after{content:"";position:absolute;inset:10px;border:1px dashed rgba(33,28,41,.24);border-radius:12px;pointer-events:none}
+.november-edition .birthday-picture img{position:absolute;z-index:2;inset:0;height:100%;width:100%;object-fit:cover;display:none}
+.november-edition .birthday-picture.has-photo img{display:block}
+.november-edition .birthday-picture.has-photo::after{display:none}
+.november-edition .birthday-initials{position:relative;z-index:1;font-size:clamp(1.75rem,3vw,2.8rem);line-height:1;font-weight:950;letter-spacing:-.065em;color:#2e234a}
+.november-edition .color-lilac{background:#ad9bf7}.november-edition .color-orange{background:#ffbd93}.november-edition .color-blue{background:#95c8ef}.november-edition .color-pink{background:#feb4c7}.november-edition .color-green{background:#a9e4b6}.november-edition .color-yellow{background:#f5d27a}
+.november-edition .birthday-info{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;min-width:0;flex:1;padding:4px 3px 4px 0}
+.november-edition .birthday-date{margin:0;color:#7f3672;font-size:clamp(.61rem,.75vw,.75rem);font-weight:950;letter-spacing:.095em}
+.november-edition .birthday-info h3{font-size:clamp(.99rem,1.4vw,1.42rem);letter-spacing:-.045em;font-weight:900;line-height:1.13;margin:0;overflow-wrap:anywhere}
+.november-edition .birthday-action{border:0;background:transparent;color:#7a3ec2;padding:1px 0;font-size:.75rem;font-weight:900;text-align:left}
+.november-edition .birthday-action:hover{text-decoration:underline}
+.november-edition .birthday-endnote{font-size:.84rem;color:#7d4770;margin:18px 2px 0}
+/* Memes */
+.november-edition .section-memes{background:#ecf1ff}
+.november-edition .section-memes .section-intro h2 em{color:#5242af}
+.november-edition .memes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.november-edition .meme-card{background:#fffdf9;border-radius:27px;overflow:hidden;border:1px solid #cbcdd8;min-width:0}
+.november-edition .meme-art{height:clamp(305px,30vw,410px);overflow:hidden;position:relative;padding:clamp(16px,2.6vw,38px)}
+.november-edition .terminal-art{background:radial-gradient(circle at 80% 95%,#82559c,#282139 68%)}
+.november-edition .fake-window{width:100%;height:100%;background:#171620;border-radius:19px 19px 12px 12px;box-shadow:13px 13px 0 #0002;overflow:hidden;transform:rotate(-2deg)}
+.november-edition .fake-bar{height:35px;background:#353141;display:flex;align-items:center;gap:6px;padding-inline:14px}
+.november-edition .fake-bar span{width:9px;height:9px;background:#fa796e;border-radius:50%}.november-edition .fake-bar span:nth-child(2){background:#f2cb70}.november-edition .fake-bar span:nth-child(3){background:#a8dc86}
+.november-edition .fake-bar small{color:#b5acbf;font-size:.65rem;font-family:ui-monospace,monospace;margin-left:auto}
+.november-edition .terminal-body{padding:23px 22px;font:clamp(.71rem,1.15vw,1.02rem)/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#dedbe7}
+.november-edition .terminal-body p{margin:0 0 5px}.november-edition .terminal-body b{color:#c5fa6a}.november-edition .terminal-body .green{color:#b6efa3}.november-edition .terminal-body .red{color:#ff8f96}
+.november-edition .blinking-cursor{color:var(--lime);animation:november-blink 1s steps(1) infinite}@keyframes november-blink{50%{opacity:0}}
+.november-edition .terminal-sticker{position:absolute;right:14px;bottom:17px;background:#cbf66d;padding:11px 17px;color:#24182c;text-align:center;font-size:1.07rem;line-height:1.18;font-weight:900;border-radius:10px;transform:rotate(8deg)}
+.november-edition .chat-art{background:#d5e3ff;padding:clamp(18px,2.5vw,33px);display:flex;flex-direction:column}
+.november-edition .chat-header{display:flex;align-items:center;gap:11px;padding:0 0 14px;border-bottom:1px solid rgba(36,30,62,.16)}
+.november-edition .chat-avatar{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#634ad4;color:white;font-size:.85rem;font-weight:900}
+.november-edition .chat-header div{display:flex;flex-direction:column;line-height:1.25}.november-edition .chat-header strong{font-size:.87rem}.november-edition .chat-header small{font-size:.7rem;color:#5c5a77}
+.november-edition .chat-header>span:last-child{margin-left:auto;letter-spacing:2px;color:#534a6a}
+.november-edition .chat-bubbles{display:flex;flex-direction:column;gap:10px;padding-top:20px;max-height:calc(100% - 45px);overflow:auto;scrollbar-width:thin}
+.november-edition .chat-bubbles>div{padding:11px 15px;border-radius:16px;max-width:81%;font-size:clamp(.8rem,1vw,.97rem);font-weight:700;line-height:1.35}
+.november-edition .chat-left{align-self:flex-start;background:#fff;color:#292238;border-bottom-left-radius:3px!important}
+.november-edition .chat-right{align-self:flex-end;background:#5d49ba;color:white;border-bottom-right-radius:3px!important}
+.november-edition .chat-emoji{position:absolute;right:12px;bottom:12px;font-size:2rem;transform:rotate(-8deg)}
+.november-edition .meme-desc{padding:22px 25px 26px}.november-edition .meme-desc strong{display:block;font-size:1.35rem;letter-spacing:-.04em;line-height:1.15;margin:0 0 8px}.november-edition .meme-desc p{margin:0;color:var(--muted);font-size:.92rem}
+/* Cierre */
+.november-edition .section-close{padding:70px 0 24px;background:#f5f2eb}
+.november-edition .close-panel{background:var(--night);color:white;min-height:480px;position:relative;overflow:hidden;border-radius:35px;padding:clamp(35px,6vw,82px);isolation:isolate}
+.november-edition .close-panel>.overline{color:var(--lime);position:relative;z-index:2}.november-edition .close-panel .mini-star{color:var(--lime)}
+.november-edition .close-panel h2{font-size:clamp(3.25rem,7.4vw,8rem);line-height:.96;letter-spacing:-.09em;font-weight:950;position:relative;z-index:2;margin:24px 0}
+.november-edition .close-panel h2 em{font-family:Georgia,serif;color:var(--lime);font-weight:500;letter-spacing:-.07em}
+.november-edition .close-panel>p:not(.overline){font-size:1.15rem;max-width:600px;color:#e2dbe9;position:relative;z-index:2}
+.november-edition .close-orb{position:absolute;width:min(55%,650px);aspect-ratio:1;border-radius:50%;right:-9%;top:-33%;background:radial-gradient(circle at 38% 30%,#fff0a5,#ff8d9e 50%,#874fd2);box-shadow:0 0 150px #b361b54d;opacity:.92}
+.november-edition .close-smile{position:absolute;font-size:9rem;color:rgba(255,255,255,.13);font-weight:900;right:28%;bottom:3%;transform:rotate(-14deg)}
+.november-edition .close-foot{border-top:1px solid rgba(255,255,255,.24);margin-top:55px;display:flex;gap:20px;align-items:center;justify-content:space-between;padding-top:16px;position:relative;z-index:3;font-size:.76rem;letter-spacing:.11em;font-weight:900}
+.november-edition .close-foot a{text-decoration:none}.november-edition .close-foot a:hover{color:var(--lime)}
+.november-edition .page-footer{padding:24px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:30px;color:#605968;font-size:.83rem}
+.november-edition .page-footer>p{margin:0}.november-edition .page-footer strong{color:#393040}
+.november-edition .credits{max-width:690px;font-size:.78rem}.november-edition .credits summary{font-weight:800;cursor:pointer;color:#56468b;text-align:right}.november-edition .credits p{font-size:.77rem;line-height:1.55;text-align:left}.november-edition .credits a{color:#603bc5}
+/* Easter egg + toast + confeti */
+.november-edition .mode-launch{position:fixed;right:clamp(16px,3vw,50px);bottom:clamp(15px,3vw,35px);z-index:290;background:var(--lime);color:#191326;border:2px solid #191326;border-radius:999px;box-shadow:0 12px 0 #191326,0 20px 35px #120e183a;padding:14px 21px;display:flex;align-items:center;gap:12px;font-weight:950;font-size:.86rem;animation:november-floatUp .3s both}
+.november-edition .mode-launch:hover{transform:translateY(-3px);box-shadow:0 15px 0 #191326,0 25px 35px #120e183a}
+.november-edition .launch-dot{background:#663ad4;width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 4px #a8db66}
+@keyframes november-floatUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.november-edition .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,25px);opacity:0;pointer-events:none;background:#211a2f;color:white;padding:11px 20px;border-radius:100px;font-size:.86rem;font-weight:800;box-shadow:0 12px 30px #0003;z-index:10000;transition:opacity .25s,transform .25s;max-width:calc(100vw - 28px);text-align:center}
+.november-edition .toast.visible{opacity:1;transform:translate(-50%,0)}
+.november-edition .confetti{position:fixed;top:-15px;z-index:10001;width:9px;height:15px;pointer-events:none;animation:november-confettiFall var(--t,2200ms) linear forwards}
+@keyframes november-confettiFall{to{transform:translate3d(var(--x,40px),105vh,0) rotate(600deg);opacity:.65}}
+/* Responsive para sitio web */
+@media(max-width:1230px){
+  .november-edition .brand-name small{display:none}
+  .november-edition .site-nav{gap:12px}.november-edition .site-nav a{font-size:.7rem}
+  .november-edition .birthday-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .november-edition .birthday-info h3{font-size:1.2rem}
+}
+@media(max-width:980px){
+  .november-edition .section-intro h2{font-size:clamp(2.5rem,6vw,4.5rem)}
+  .november-edition .site-nav{position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:18px max(20px,5vw) 23px;box-shadow:0 22px 35px #0002;display:none;flex-wrap:wrap;gap:8px;border-bottom:1px solid #d4ced1}
+  .november-edition .site-nav.open{display:flex}.november-edition .site-nav a{font-size:.88rem;padding:10px 13px;background:#f2eef6;border:0;border-radius:999px}
+  .november-edition .mobile-menu{display:flex}
+  .november-edition .hero-surface{grid-template-columns:1fr .85fr;min-height:575px}.november-edition .hero-copy h1{font-size:clamp(2.9rem,6vw,5rem)}
+  .november-edition .hero-sticker{width:118px;height:118px;bottom:11%}.november-edition .hero-sticker>span:first-child{font-size:1.25rem}.november-edition .hero-sticker strong{font-size:.66rem}
+  .november-edition .world-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .november-edition .recommend-grid{gap:10px}.november-edition .pick-content{padding:17px}.november-edition .pick-title-line h3{font-size:1.55rem}
+  .november-edition .birthday-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:710px){
+  .november-edition{scroll-padding-top:70px}
+  .november-edition .scene{padding:65px 0}
+  .november-edition .container{width:calc(100% - 34px)}
+  .november-edition .header-inner{min-height:66px}
+  .november-edition .brand-symbol{width:38px;height:38px;font-size:1.4rem}
+  .november-edition .brand-name{font-size:1rem}.november-edition .edition-pill{font-size:.61rem;padding:7px 8px}
+  .november-edition .hero-scene{padding-top:16px;padding-bottom:20px}
+  .november-edition .hero-surface{grid-template-columns:1fr;grid-template-rows:auto minmax(210px,270px) auto;border-radius:23px;min-height:auto}
+  .november-edition .hero-copy{padding:36px 25px 10px}.november-edition .hero-topline{font-size:.62rem;gap:9px;letter-spacing:.1em}.november-edition .topline-rule{width:20px}
+  .november-edition .hero-copy h1{font-size:clamp(2.75rem,10.7vw,4.9rem);margin:29px 0 16px}
+  .november-edition .hero-description{font-size:.98rem;margin-bottom:18px}.november-edition .hero-cta{gap:8px}.november-edition .solid-button{padding:10px 15px;font-size:.84rem}.november-edition .quiet-button{font-size:.8rem}
+  .november-edition .hero-visual{min-height:230px;height:260px;overflow:hidden}
+  .november-edition .hero-sun{width:205px;right:6%;top:-27%}
+  .november-edition .number-sheet{width:145px;aspect-ratio:.85;transform:rotate(7deg) translate(13%,0);padding:13px;border-radius:6px 6px 24px 6px;box-shadow:9px 12px 0 #0004}
+  .november-edition .number-sheet strong{font-size:6.2rem}.november-edition .sheet-top,.november-edition .sheet-bottom{font-size:.6rem;padding-block:5px}.november-edition .sheet-bottom{font-size:.7rem}
+  .november-edition .hero-sticker{left:15%;bottom:18%;width:96px;height:96px}.november-edition .hero-sticker>span:first-child{font-size:1rem}.november-edition .hero-sticker strong{font-size:.56rem}.november-edition .sticker-star{bottom:10px}
+  .november-edition .hero-curved{display:none}.november-edition .orbit{width:66%}
+  .november-edition .hero-bottom{font-size:.5rem;padding:10px 18px;letter-spacing:.07em}
+  .november-edition .quick-ticker{font-size:.72rem;gap:8px 11px;justify-content:flex-start;margin:17px 3px 0}.november-edition .quick-ticker b{font-size:.9rem}
+  .november-edition .section-intro{display:block;margin-bottom:22px}.november-edition .section-intro h2,.november-edition .recommend-intro h2{font-size:clamp(2.5rem,10vw,4rem);letter-spacing:-.074em}
+  .november-edition .intro-aside{width:100%;margin-top:13px;max-width:530px;flex-direction:row;gap:13px;align-items:start}.november-edition .intro-aside p{font-size:.94rem}.november-edition .aside-symbol{font-size:2rem}
+  .november-edition .world-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .november-edition .world-event{min-height:212px;padding:16px 14px;border-radius:16px}.november-edition .world-event h3{font-size:1.55rem;margin-top:22px}.november-edition .world-event p{font-size:.8rem}.november-edition .event-upper{font-size:.64rem}.november-edition .event-upper span:last-child{font-size:1.55rem}.november-edition .event-bottom{font-size:.55rem}
+  .november-edition .trends-grid{grid-template-columns:1fr;gap:10px}.november-edition .trend-card{min-height:0;padding:24px}.november-edition .trend-card h3{font-size:clamp(1.65rem,6.2vw,2.3rem)}
+  .november-edition .news-item{grid-template-columns:35px minmax(0,1fr) 34px;padding:19px 14px;gap:10px}.november-edition .news-number{font-size:1.45rem}.november-edition .news-copy h3{font-size:1.12rem}.november-edition .news-copy>p:last-child{font-size:.82rem}.november-edition .news-arrow{width:30px;height:30px;font-size:1rem}.november-edition .news-date{font-size:.58rem}
+  .november-edition .welcome-panel{min-height:355px;padding:29px 24px}.november-edition .welcome-ornament{font-size:20rem}.november-edition .welcome-scribble{display:none}.november-edition .new-hires{grid-template-columns:1fr}
+  .november-edition .recommend-grid{grid-template-columns:1fr;gap:16px}.november-edition .pick-art{height:clamp(205px,58vw,340px)}.november-edition .pick-content{padding:20px}.november-edition .pick-title-line h3{font-size:1.7rem}.november-edition .category-jumps{margin-top:13px}
+  .november-edition .birthday-grid{grid-template-columns:1fr;gap:9px}.november-edition .birthday-card{min-height:125px;gap:11px}.november-edition .birthday-picture{flex-basis:100px;min-height:107px}.november-edition .birthday-info h3{font-size:clamp(1.06rem,4.3vw,1.38rem)}.november-edition .birthday-date{font-size:.67rem}
+  .november-edition .memes-grid{grid-template-columns:1fr;gap:14px}.november-edition .meme-art{height:310px}.november-edition .meme-desc{padding:20px}.november-edition .meme-desc strong{font-size:1.13rem}
+  .november-edition .close-panel{min-height:455px;padding:30px 23px}.november-edition .close-panel h2{font-size:clamp(2.9rem,10vw,4.9rem)}.november-edition .close-orb{width:350px;right:-54%;top:-20%;opacity:.5}.november-edition .close-foot{font-size:.56rem;margin-top:54px}.november-edition .page-footer{display:block}.november-edition .credits{margin-top:15px}.november-edition .credits summary{text-align:left}
+  .november-edition .mode-launch{font-size:.78rem;right:18px;bottom:20px;padding:12px 15px}
+}
+@media(max-width:375px){
+  .november-edition .brand-name{font-size:.85rem}.november-edition .edition-pill{display:none}.november-edition .hero-copy h1{font-size:2.7rem}
+  .november-edition .hero-bottom span:first-child{display:none}.november-edition .hero-bottom{justify-content:flex-end}
+  .november-edition .world-grid{grid-template-columns:1fr}.november-edition .world-event{min-height:168px}.november-edition .world-event h3{margin-top:12px}
+  .november-edition .birthday-picture{flex-basis:88px}.november-edition .birthday-card{padding:10px}.november-edition .birthday-info h3{font-size:1.06rem}
+  .november-edition .terminal-body{padding:20px 14px;font-size:.7rem}.november-edition .chat-bubbles>div{max-width:91%}
+}
+/* ────────────────── MODO PRESENTACIÓN (solo al escribir Alejo y pulsar botón) ────────────────── */
+.november-edition.presentation-mode{background:#141020;color:#f8f4f0;height:100dvh;overflow:hidden}
+.november-edition.presentation-mode .site-header,.november-edition.presentation-mode .read-progress,.november-edition.presentation-mode .mode-launch,.november-edition.presentation-mode .skip-link{display:none!important}
+.november-edition.presentation-mode main{position:fixed;inset:0;width:100%;height:100dvh;overflow:hidden;isolation:isolate}
+.november-edition.presentation-mode main>.scene{position:absolute;inset:0;width:100%;height:100dvh;min-height:0;max-height:100dvh;visibility:hidden;opacity:0;transform:translateX(3vw);pointer-events:none;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff50 transparent;padding:clamp(16px,3vh,40px) clamp(20px,5vw,100px) clamp(106px,13vh,145px);display:flex;align-items:center;transition:opacity .65s ease,transform .65s ease,visibility .65s;scroll-margin-top:0}
+.november-edition.presentation-mode main>.scene.is-active{visibility:visible;opacity:1;transform:none;pointer-events:auto;z-index:2}
+.november-edition.presentation-mode .scene>.container{width:min(100%,1520px);margin:auto;max-width:none;flex:none}
+.november-edition.presentation-mode .section-intro{margin-bottom:clamp(15px,2.4vh,27px)}
+.november-edition.presentation-mode .section-intro h2{font-size:clamp(2.5rem,4.4vw,5.3rem);line-height:.96}
+.november-edition.presentation-mode .intro-aside{width:min(25vw,350px)}
+.november-edition.presentation-mode .intro-aside p{font-size:clamp(.86rem,1.13vw,1.17rem)}
+.november-edition.presentation-mode .overline{font-size:clamp(.7rem,.9vw,.85rem);margin-bottom:11px}
+.november-edition.presentation-mode .hero-scene{background:radial-gradient(circle at 80% 20%,#433068,#141020 67%)}
+.november-edition.presentation-mode .hero-surface{min-height:0;height:min(70vh,740px);grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.november-edition.presentation-mode .hero-copy h1{font-size:clamp(3.6rem,6.25vw,8.6rem);margin:clamp(16px,2vw,32px) 0 19px}
+.november-edition.presentation-mode .hero-visual{min-height:0}.november-edition.presentation-mode .number-sheet{width:clamp(190px,18vw,320px)}.november-edition.presentation-mode .number-sheet strong{font-size:clamp(6rem,12vw,12rem)}
+.november-edition.presentation-mode .hero-sticker{width:clamp(105px,10vw,155px);height:clamp(105px,10vw,155px)}
+.november-edition.presentation-mode .hero-description{font-size:clamp(.93rem,1.18vw,1.1rem);margin-bottom:20px}
+.november-edition.presentation-mode .quick-ticker{display:none}
+.november-edition.presentation-mode .section-world{background:radial-gradient(circle at 92% 15%,#484069,#1e1b32 60%);color:#fff}
+.november-edition.presentation-mode .section-world .section-intro h2 em{color:var(--lime)}
+.november-edition.presentation-mode .section-world .intro-aside p{color:#dfd8e9}.november-edition.presentation-mode .section-world .aside-symbol{color:var(--lime)}
+.november-edition.presentation-mode .world-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.november-edition.presentation-mode .world-event{background:#ffffff12;color:white;border:1px solid #ffffff35;min-height:clamp(150px,20vh,205px);padding:clamp(12px,1.4vw,20px)}
+.november-edition.presentation-mode .world-event.event-special{background:var(--lime);color:#191427}
+.november-edition.presentation-mode .world-event p{font-size:clamp(.79rem,.9vw,.97rem);color:#e6e0eb}.november-edition.presentation-mode .world-event.event-special p{color:#403e36}
+.november-edition.presentation-mode .event-upper span:last-child{color:var(--lime)}.november-edition.presentation-mode .event-special .event-upper span:last-child{color:#423355}
+.november-edition.presentation-mode .world-event h3{font-size:clamp(1.4rem,1.85vw,2.1rem);margin:10px 0 7px}
+.november-edition.presentation-mode .world-event .event-bottom{margin-top:auto}
+.november-edition.presentation-mode .section-world .footnote{color:#cfc4db;margin:9px 0 0}
+.november-edition.presentation-mode .section-trends{background:#dcd1ff;color:#241832}
+.november-edition.presentation-mode .section-trends .intro-aside p{color:#423951}
+.november-edition.presentation-mode .trend-card{min-height:clamp(175px,23vh,240px);padding:clamp(15px,1.7vw,24px)}
+.november-edition.presentation-mode .trend-card h3{font-size:clamp(1.38rem,2.08vw,2.5rem);margin:5px 0 9px}
+.november-edition.presentation-mode .trend-card p{font-size:clamp(.77rem,.94vw,1rem);margin:0 0 9px}
+.november-edition.presentation-mode .trend-symbol{font-size:2rem}
+.november-edition.presentation-mode .section-news{background:#171929;color:#fff}
+.november-edition.presentation-mode .section-news .section-intro h2 em{color:var(--sky)}
+.november-edition.presentation-mode .section-news .intro-aside p{color:#d8d8e4}.november-edition.presentation-mode .section-news .aside-symbol{color:var(--sky)}
+.november-edition.presentation-mode .news-stack{border-color:#ffffff4c}
+.november-edition.presentation-mode .news-item{background:#ffffff0c;border-color:#ffffff33;color:white;padding:clamp(15px,2.05vh,24px) clamp(18px,2.4vw,34px)}
+.november-edition.presentation-mode .news-item:nth-child(2){background:#ffffff19}
+.november-edition.presentation-mode .news-date,.november-edition.presentation-mode .news-number{color:var(--lime)}
+.november-edition.presentation-mode .news-copy>p:last-child{color:#d2ccdc}
+.november-edition.presentation-mode .news-arrow{border-color:#fff}
+.november-edition.presentation-mode .section-hires{background:#174c41;color:white}
+.november-edition.presentation-mode .section-hires .section-intro h2 em{color:var(--lime)}
+.november-edition.presentation-mode .section-hires .intro-aside p{color:#e0f0e8}
+.november-edition.presentation-mode .welcome-panel{min-height:clamp(300px,45vh,440px);border:1px solid #ffffff4c;background:#123b31}
+.november-edition.presentation-mode .scene-cine{background:#261b3a;color:white}
+.november-edition.presentation-mode .scene-juegos{background:#1b2240;color:white}
+.november-edition.presentation-mode .scene-musica{background:#153a3a;color:white}
+.november-edition.presentation-mode .scene-medellin{background:#3c281f;color:white}
+.november-edition.presentation-mode .scene-recommend .recommend-intro h2 em{color:var(--lime)}
+.november-edition.presentation-mode .scene-recommend .intro-aside p{color:#e7e0ec}
+.november-edition.presentation-mode .scene-recommend .mini-star{color:var(--lime)}
+.november-edition.presentation-mode .category-jumps a{color:#f6f1ff;border-color:#ffffff61}
+.november-edition.presentation-mode .category-jumps a[aria-current]{background:var(--lime);color:#1b1724;border-color:var(--lime)}
+.november-edition.presentation-mode .recommend-grid{gap:clamp(10px,1.4vw,22px)}
+.november-edition.presentation-mode .pick-card{border-color:#ffffff26;background:#fff}
+.november-edition.presentation-mode .pick-art{height:clamp(150px,22vh,255px)}
+.november-edition.presentation-mode .pick-content{padding:clamp(13px,1.5vw,23px)}
+.november-edition.presentation-mode .pick-title-line h3{font-size:clamp(1.31rem,1.85vw,2.2rem)}
+.november-edition.presentation-mode .pick-meta{font-size:clamp(.62rem,.75vw,.76rem);margin-bottom:6px}
+.november-edition.presentation-mode .pick-desc{font-size:clamp(.76rem,.95vw,1rem);margin-top:9px}
+.november-edition.presentation-mode .section-birthdays{background:#422039;color:white}
+.november-edition.presentation-mode .section-birthdays .section-intro h2 em{color:#ffafc6}
+.november-edition.presentation-mode .section-birthdays .intro-aside p{color:#f3e0e9}
+.november-edition.presentation-mode .section-birthdays .aside-symbol{font-size:2.8rem}
+.november-edition.presentation-mode .birthday-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.november-edition.presentation-mode .birthday-card{min-height:clamp(132px,18vh,185px);padding:clamp(9px,1vw,15px)}
+.november-edition.presentation-mode .birthday-picture{flex-basis:clamp(88px,8vw,150px);min-height:115px}
+.november-edition.presentation-mode .birthday-info h3{font-size:clamp(.98rem,1.28vw,1.52rem)}
+.november-edition.presentation-mode .birthday-endnote{color:#f3c3d8;font-size:.77rem}
+.november-edition.presentation-mode .section-memes{background:#292343;color:white}
+.november-edition.presentation-mode .section-memes .section-intro h2 em{color:var(--lime)}
+.november-edition.presentation-mode .section-memes .intro-aside p{color:#ddd5ef}
+.november-edition.presentation-mode .section-memes .aside-symbol{color:var(--lime)}
+.november-edition.presentation-mode .meme-art{height:clamp(235px,32vh,350px)}
+.november-edition.presentation-mode .meme-desc{color:var(--ink);padding:clamp(12px,1.4vw,23px)}
+.november-edition.presentation-mode .meme-desc strong{font-size:clamp(1.1rem,1.5vw,1.4rem)}
+.november-edition.presentation-mode .meme-desc p{font-size:clamp(.8rem,.9vw,.95rem)}
+.november-edition.presentation-mode .section-close{background:#171124}
+.november-edition.presentation-mode .close-panel{min-height:0;height:min(71vh,710px);display:flex;flex-direction:column;justify-content:center}
+.november-edition.presentation-mode .close-panel h2{font-size:clamp(3.5rem,7.2vw,8.5rem);margin:10px 0}
+.november-edition.presentation-mode .close-foot{margin-top:clamp(25px,4vh,60px)}
+.november-edition.presentation-mode .page-footer{display:none}
+.november-edition .deck-ui{position:fixed;bottom:clamp(10px,2vh,22px);left:clamp(12px,3vw,48px);right:clamp(12px,3vw,48px);z-index:200;background:rgba(20,17,33,.97);border:1px solid rgba(255,255,255,.26);border-radius:17px;box-shadow:0 22px 65px rgba(0,0,0,.48);color:#fff;overflow:hidden;backdrop-filter:blur(14px)}
+.november-edition .deck-row{min-height:59px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 16px 11px}
+.november-edition .deck-status{display:flex;gap:13px;align-items:center;min-width:0}
+.november-edition .live-signal{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 5px #cbf66d23;flex:none}
+.november-edition .deck-logo{font-size:.78rem;font-weight:950;letter-spacing:.045em;white-space:nowrap}.november-edition .deck-logo span{color:#c3bcd1}
+.november-edition .deck-status strong{font-size:.81rem;font-weight:780;color:#f5f2f7;border-left:1px solid #665b75;padding-left:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.november-edition .deck-buttons{display:flex;align-items:center;gap:8px;flex:none}
+.november-edition .deck-count{font:800 .77rem ui-monospace,Consolas,monospace;color:#e0d8ed;margin-right:9px;white-space:nowrap}
+.november-edition .deck-control{height:39px;min-width:39px;border:1px solid #564d66;background:#ffffff10;color:#fff;border-radius:10px;font-size:1.25rem;display:grid;place-items:center;transition:background .2s,color .2s}
+.november-edition .deck-control:hover{background:var(--lime);color:#191427;border-color:var(--lime)}
+.november-edition .deck-control.play-control{background:var(--lime);color:#20172e;border-color:var(--lime);font-size:1rem;font-weight:900}
+.november-edition .deck-exit{display:flex;align-items:center;gap:10px;border:1px solid #70677e;background:transparent;color:white;border-radius:10px;padding:8px 12px;font-weight:800;font-size:.8rem;height:39px}
+.november-edition .deck-exit:hover{background:#ffffff27}.november-edition .deck-exit span{color:var(--coral)}
+.november-edition .deck-progress{width:100%;height:4px;background:#ffffff2f}
+.november-edition .deck-progress span{display:block;background:linear-gradient(90deg,var(--lime),var(--coral));height:100%;width:0%;transition:width .1s linear}
+.november-edition .slide-dots{position:fixed;left:50%;bottom:clamp(94px,12vh,120px);transform:translateX(-50%);display:flex;gap:7px;z-index:190;background:rgba(16,13,28,.65);padding:7px 11px;border-radius:100px}
+.november-edition .slide-dots button{width:7px;height:7px;padding:0;border:0;background:#ffffff6b;border-radius:10px;transition:width .25s,background .25s}
+.november-edition .slide-dots button.active{width:25px;background:var(--lime)}
+/* Pantalla 1366×768 y proyectores de baja altura: comprimimos sin cortar el contenido. */
+@media(min-width:901px) and (max-height:820px){
+  .november-edition.presentation-mode main>.scene{padding-top:15px;padding-bottom:89px}
+  .november-edition.presentation-mode .section-intro{margin-bottom:14px}
+  .november-edition.presentation-mode .section-intro h2{font-size:clamp(2.25rem,3.8vw,4.3rem)}
+  .november-edition.presentation-mode .overline{margin-bottom:7px}
+  .november-edition.presentation-mode .hero-surface{height:78vh}
+  .november-edition.presentation-mode .world-event{min-height:132px;padding:12px}.november-edition.presentation-mode .world-event h3{margin:7px 0 5px}.november-edition.presentation-mode .world-event p{font-size:.76rem;margin-bottom:9px}
+  .november-edition.presentation-mode .trend-card{min-height:155px;padding:13px 19px}.november-edition.presentation-mode .trend-card h3{font-size:clamp(1.23rem,1.75vw,2rem);margin:5px 0 6px}.november-edition.presentation-mode .trend-card p{font-size:.77rem;margin-bottom:5px}.november-edition.presentation-mode .trend-card a{font-size:.7rem}
+  .november-edition.presentation-mode .news-item{padding:13px 18px}
+  .november-edition.presentation-mode .pick-art{height:clamp(135px,21vh,210px)}
+  .november-edition.presentation-mode .pick-desc{font-size:.84rem}
+  .november-edition.presentation-mode .birthday-picture{min-height:106px}.november-edition.presentation-mode .birthday-card{min-height:129px}
+  .november-edition.presentation-mode .meme-art{height:clamp(200px,31vh,290px)}
+  .november-edition .deck-row{min-height:53px;padding-block:6px}.november-edition .deck-control,.november-edition .deck-exit{height:35px;min-width:35px}
+  .november-edition .slide-dots{bottom:90px}
+}
+@media(max-width:900px){
+  .november-edition.presentation-mode main>.scene{padding:16px 22px 118px;align-items:flex-start}
+  .november-edition.presentation-mode .scene>.container{margin:auto}
+  .november-edition.presentation-mode .section-intro{display:block}
+  .november-edition.presentation-mode .section-intro h2{font-size:clamp(2.5rem,6.1vw,4.5rem)}
+  .november-edition.presentation-mode .intro-aside{margin-top:13px;width:100%;max-width:560px}
+  .november-edition.presentation-mode .world-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .november-edition.presentation-mode .world-event{min-height:170px}
+  .november-edition.presentation-mode .trend-card{min-height:250px}
+  .november-edition.presentation-mode .recommend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .november-edition.presentation-mode .pick-art{height:190px}
+  .november-edition.presentation-mode .pick-card:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.november-edition.presentation-mode .pick-card:last-child .pick-art{height:100%;min-height:180px}
+  .november-edition.presentation-mode .birthday-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .november-edition.presentation-mode .hero-surface{height:auto;min-height:590px}
+}
+@media(max-width:610px){
+  .november-edition.presentation-mode main>.scene{padding:18px 15px 122px}
+  .november-edition.presentation-mode .section-intro h2{font-size:clamp(2.1rem,8.2vw,3.4rem)}
+  .november-edition.presentation-mode .intro-aside p{font-size:.85rem}
+  .november-edition.presentation-mode .hero-surface{display:grid;grid-template-columns:1fr;grid-template-rows:auto 235px auto;height:auto;min-height:0}
+  .november-edition.presentation-mode .hero-copy{padding:25px 22px 8px}.november-edition.presentation-mode .hero-copy h1{font-size:clamp(2.55rem,9.5vw,4rem);margin:22px 0 14px}
+  .november-edition.presentation-mode .hero-visual{min-height:225px}.november-edition.presentation-mode .number-sheet{width:155px}.november-edition.presentation-mode .number-sheet strong{font-size:6.4rem}
+  .november-edition.presentation-mode .hero-description{font-size:.9rem}.november-edition.presentation-mode .hero-sticker{width:85px;height:85px}
+  .november-edition.presentation-mode .hero-sticker strong{font-size:.52rem}
+  .november-edition.presentation-mode .world-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .november-edition.presentation-mode .world-event{min-height:170px;padding:12px}
+  .november-edition.presentation-mode .world-event h3{font-size:1.3rem}.november-edition.presentation-mode .world-event p{font-size:.73rem}.november-edition.presentation-mode .event-upper{font-size:.6rem}
+  .november-edition.presentation-mode .trends-grid{grid-template-columns:1fr}.november-edition.presentation-mode .trend-card{min-height:180px}
+  .november-edition.presentation-mode .news-item{grid-template-columns:30px minmax(0,1fr) 30px;gap:7px;padding:14px 12px}
+  .november-edition.presentation-mode .recommend-grid{grid-template-columns:1fr;gap:10px}
+  .november-edition.presentation-mode .pick-card,.november-edition.presentation-mode .pick-card:last-child{display:grid;grid-template-columns:110px minmax(0,1fr);min-height:150px}
+  .november-edition.presentation-mode .pick-art,.november-edition.presentation-mode .pick-card:last-child .pick-art{height:100%;min-height:150px}
+  .november-edition.presentation-mode .pick-content{padding:12px}.november-edition.presentation-mode .pick-meta{font-size:.57rem}
+  .november-edition.presentation-mode .pick-title-line h3{font-size:1.13rem}.november-edition.presentation-mode .pick-desc{font-size:.71rem;margin-top:6px}.november-edition.presentation-mode .pick-link{width:24px;height:24px;font-size:.85rem}
+  .november-edition.presentation-mode .fallback-glyph{font-size:3.5rem}.november-edition.presentation-mode .art-counter{font-size:.52rem;top:8px;left:7px}
+  .november-edition.presentation-mode .birthday-grid{grid-template-columns:1fr;gap:8px}
+  .november-edition.presentation-mode .birthday-card{min-height:98px;padding:8px;gap:12px}.november-edition.presentation-mode .birthday-picture{min-height:82px;flex-basis:80px}
+  .november-edition.presentation-mode .birthday-info h3{font-size:1rem}.november-edition.presentation-mode .birthday-date{font-size:.61rem}.november-edition.presentation-mode .birthday-action{font-size:.65rem}
+  .november-edition.presentation-mode .memes-grid{grid-template-columns:1fr}.november-edition.presentation-mode .meme-art{height:250px}
+  .november-edition.presentation-mode .close-panel{height:auto;min-height:500px;padding:28px 24px}.november-edition.presentation-mode .close-panel h2{font-size:clamp(2.5rem,9vw,4rem)}
+  .november-edition .deck-row{gap:3px;padding:7px 10px}.november-edition .deck-status strong{display:none}.november-edition .deck-logo{font-size:.7rem}.november-edition .deck-count{font-size:.67rem;margin-right:1px}
+  .november-edition .deck-buttons{gap:4px}.november-edition .deck-control{height:34px;min-width:33px;font-size:1.05rem}.november-edition .deck-exit{height:34px;font-size:0;padding:6px 9px}.november-edition .deck-exit span{font-size:.85rem}.november-edition .deck-full{display:none}
+  .november-edition .slide-dots{bottom:93px;padding:6px 9px;gap:5px}.november-edition .slide-dots button{width:5px;height:5px}.november-edition .slide-dots button.active{width:13px}
+}
+@media(prefers-reduced-motion:reduce){.november-edition{scroll-behavior:auto}.november-edition *,.november-edition *::before,.november-edition *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* ─── GTA VI: episodio especial entre videojuegos y música ─── */
+.november-edition .section-gta{color:#fff;background:radial-gradient(ellipse at 94% 2%,#893e68 0%,transparent 44%),radial-gradient(ellipse at 2% 90%,#285d70 0%,transparent 50%),#21192e;isolation:isolate}
+.november-edition .section-gta::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:30px 30px;mask-image:linear-gradient(to bottom,#000,transparent 80%);pointer-events:none}
+.november-edition .gta-heading{display:flex;align-items:end;justify-content:space-between;gap:22px;margin-bottom:clamp(18px,2.5vw,33px)}
+.november-edition .gta-heading .overline{color:#dfffa6}
+.november-edition .gta-spark{color:#ffae96;font-size:1.4rem;line-height:1}
+.november-edition .gta-heading h2{font-size:clamp(2.65rem,5.3vw,6.3rem);font-weight:950;line-height:.94;letter-spacing:-.064em;margin:0;text-wrap:balance}
+.november-edition .gta-heading h2 em{font-family:Georgia,serif;color:#ffaf9c;letter-spacing:-.07em;font-weight:500}
+.november-edition .gta-heading h2>span{color:#f1e9f4}
+.november-edition .gta-launch-box{border:1px solid #eac3d473;background:#ffd0b415;border-radius:22px;padding:16px 19px 14px;display:flex;flex-direction:column;gap:2px;flex:none;min-width:238px;transform:rotate(2deg)}
+.november-edition .gta-label{font-size:.65rem;font-weight:900;letter-spacing:.1em;color:#f5d3e2}
+.november-edition .gta-launch-date{display:block;color:#d8fd89;font-size:clamp(1.8rem,2.7vw,3rem);font-weight:950;line-height:1.1;letter-spacing:-.065em;text-decoration:underline;text-decoration-color:#ffb098;text-underline-offset:7px;text-decoration-thickness:3px;white-space:nowrap}
+.november-edition .gta-launch-date span{color:#fff;font-size:.58em;letter-spacing:0}
+.november-edition .gta-now-tag{font-size:.64rem;color:#1e162c;background:#cbf66d;border-radius:999px;padding:3px 6px;margin-left:5px}
+.november-edition .gta-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(12px,2vw,24px);align-items:stretch}
+.november-edition .gta-showcase{border:1px solid #ffffff45;border-radius:25px;background:#b65080;overflow:hidden;min-width:0;display:flex;flex-direction:column;position:relative}
+.november-edition .gta-poster{flex:1;position:relative;min-height:330px;overflow:hidden;background:radial-gradient(circle at 50% 70%,#fdbf89 0%,#c15c91 38%,#633b8b 80%);isolation:isolate}
+.november-edition .gta-poster>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 47%;z-index:2}
+.november-edition .gta-poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 65%,#2016289e 100%);z-index:3;pointer-events:none}
+.november-edition .gta-image-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12%;text-shadow:4px 7px #291b4466;font-size:clamp(2.6rem,5vw,5rem);font-weight:950;letter-spacing:-.085em;line-height:.95}
+.november-edition .gta-image-fallback b{font-style:italic;font-size:clamp(7rem,10vw,12rem);color:#ffe6b1;line-height:1}
+.november-edition .gta-poster-ribbon{position:absolute;bottom:18px;left:20px;z-index:4;color:#fff;font-size:.68rem;letter-spacing:.16em;font-weight:950;text-shadow:0 2px 5px #0009}
+.november-edition .gta-poster-caption{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 18px;min-height:46px;color:#fef7fb;background:#341c3a;font-size:clamp(.56rem,.8vw,.74rem);font-weight:900;letter-spacing:.12em}
+.november-edition .gta-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.november-edition .gta-factline{display:grid;grid-template-columns:.86fr 1fr 1fr;gap:9px}
+.november-edition .gta-count-box,.november-edition .gta-fact{background:#ffffff17;border:1px solid #ffffff38;border-radius:18px;min-width:0;min-height:128px;padding:16px 13px;display:flex;flex-direction:column;justify-content:center}
+.november-edition .gta-count-box{background:#cefa7a;color:#291c3e;align-items:center;text-align:center}
+.november-edition .gta-count-box strong{font-size:clamp(2.2rem,4vw,4.3rem);letter-spacing:-.09em;line-height:.94;font-weight:950;font-variant-numeric:tabular-nums}
+.november-edition .gta-count-box>span{font-size:.64rem;line-height:1.2;letter-spacing:.045em;font-weight:900;margin-top:10px}
+.november-edition .gta-fact>span{font-size:.58rem;font-weight:950;letter-spacing:.11em;color:#c9fa90;margin-bottom:8px}
+.november-edition .gta-fact strong{font-size:clamp(.97rem,1.45vw,1.55rem);line-height:1.05;letter-spacing:-.04em}
+.november-edition .gta-fact small{font-size:clamp(.68rem,.82vw,.79rem);line-height:1.25;color:#f1dceb;margin-top:6px}
+.november-edition .gta-memes-header{display:flex;align-items:center;gap:10px;margin:2px 0 0;min-width:0}
+.november-edition .gta-small-star{color:#cefa7a;font-size:1.7rem;line-height:1}
+.november-edition .gta-memes-header h3{font-size:clamp(1.23rem,1.8vw,1.7rem);line-height:1.1;letter-spacing:-.06em;margin:0;white-space:nowrap}
+.november-edition .gta-memes-header>span:last-child{font-size:.54rem;letter-spacing:.07em;color:#efcfde;font-weight:900;margin-left:auto;text-align:right}
+.november-edition .gta-meme-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;flex:1}
+.november-edition .gta-meme{min-width:0;position:relative;border-radius:16px;padding:17px 12px 14px;background:#f6e2ea;color:#241b2c;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:7px;transition:transform .2s}
+.november-edition .gta-meme:nth-child(2){background:#e0f4c8}.november-edition .gta-meme:nth-child(3){background:#dce9fd}
+.november-edition .gta-meme:hover{transform:translateY(-3px)}
+.november-edition .gta-meme-icon{font-size:1.7rem;line-height:1;margin-bottom:1px}
+.november-edition .gta-meme-tag{color:#714066;font-size:clamp(.55rem,.69vw,.68rem);line-height:1.24;letter-spacing:.065em;font-weight:950;margin:0}
+.november-edition .gta-meme strong{font-size:clamp(.92rem,1.2vw,1.14rem);line-height:1.14;letter-spacing:-.045em;font-weight:900}
+.november-edition .gta-meme>p:last-child{font-size:clamp(.75rem,.86vw,.86rem);line-height:1.3;margin:auto 0 0;color:#3d3545}
+.november-edition .gta-meme>p:last-child b{color:#743b86}
+.november-edition .gta-bottom{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.november-edition .gta-bottom p{margin:0;max-width:550px;font-size:clamp(.76rem,.95vw,.9rem);color:#e9dce8;line-height:1.4}
+.november-edition .gta-bottom a{flex:none;text-decoration:none;color:#271a31;background:#cefa7a;border-radius:999px;padding:10px 13px;font-size:.67rem;font-weight:950;letter-spacing:.05em;white-space:nowrap}
+.november-edition .gta-bottom a:hover{background:#fff1ce}
+.november-edition .gta-bottom a span{font-size:1rem;margin-left:8px}
+.november-edition .gta-disclaimer{color:#decedd;font-size:.71rem;margin:13px 0 0}
+.november-edition .gta-category-link{color:#6734a8!important;background:#eadffd}
+.november-edition .gta-category-link:hover{color:#191427!important}
+/* Fechas: señal editorial permanente y énfasis vivo según la fecha de Medellín. */
+.november-edition .event-date{display:inline-block;font-family:inherit!important;font-size:inherit!important;line-height:1.2;color:#5731a7;background:#efecfa;border-radius:7px;padding:4px 6px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:#8e63d8}
+.november-edition .world-event.event-special .event-date{color:#251630;background:#d7fa8a;text-decoration-color:#8e5fe8}
+.november-edition .birthday-date{display:block}
+.november-edition .birthday-date time{display:inline-block;padding:4px 7px;border-radius:7px;background:#f3e1eb;color:#7e2773;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:#bd72a5}
+.november-edition .world-event.is-today,.november-edition .birthday-card.is-today{outline:3px solid #ffae55;outline-offset:3px;box-shadow:0 0 0 8px #f9ba5a33,0 17px 28px #1b102023}
+.november-edition .world-event.is-today .event-date,.november-edition .birthday-card.is-today .birthday-date time,.november-edition .section-gta.is-today .gta-launch-date{color:#21172e!important;background:#c9ff75!important;text-decoration-color:#191126;animation:november-todayGlow 2.3s ease-in-out infinite}
+.november-edition .birthday-card.is-today{background:#fff4c8;border-color:#e68c6a;animation:november-birthdayFloat 2.6s ease-in-out infinite}
+.november-edition .date-today-badge{margin-left:auto;align-self:flex-end;display:inline-block;background:#c7fa79;color:#21182b;font-weight:950;letter-spacing:.09em;font-size:.62rem;line-height:1;padding:6px 8px;border-radius:99px}
+.november-edition .world-event>.date-today-badge{position:absolute;right:16px;bottom:16px}
+.november-edition .world-event.is-today .event-bottom{margin-right:87px}
+.november-edition .birthday-info .date-today-badge{align-self:flex-start;background:#26203e;color:#d8ff84}
+.november-edition .birthday-today-ribbon{display:flex;align-items:center;gap:11px;flex-wrap:wrap;background:#311b48;color:white;border:2px solid #ffd26c;border-radius:15px;padding:9px 14px;margin-bottom:14px;box-shadow:0 5px 0 #ec9ab6}
+.november-edition .birthday-today-ribbon>span{font-size:.7rem;color:#cbf66d;font-weight:950;letter-spacing:.12em;white-space:nowrap}
+.november-edition .birthday-today-ribbon strong{font-size:.93rem;line-height:1.2}
+.november-edition .birthday-today-ribbon button{margin-left:auto;border:0;border-radius:999px;background:#cbf66d;color:#20172c;padding:7px 12px;font-size:.7rem;font-weight:950}
+@keyframes november-todayGlow{50%{box-shadow:0 0 0 6px #ffd05e78}}
+@keyframes november-birthdayFloat{50%{transform:translateY(-3px)}}
+.november-edition .party-emoji{position:fixed;z-index:10002;bottom:-65px;left:var(--party-left,50vw);font-size:var(--party-size,2.5rem);filter:drop-shadow(0 3px 5px #0004);pointer-events:none;animation:november-partyRise var(--party-speed,4s) ease-out forwards}
+@keyframes november-partyRise{from{transform:translateY(0) rotate(-18deg);opacity:0}10%{opacity:1}80%{opacity:1}to{transform:translate3d(var(--party-drift,80px),-113vh,0) rotate(24deg);opacity:0}}
+.november-edition .party-spark{position:fixed;z-index:10002;left:var(--party-left,50vw);top:var(--party-top,55vh);font-size:var(--party-size,2rem);pointer-events:none;animation:november-partySpark var(--party-speed,1.7s) ease-out forwards}
+@keyframes november-partySpark{from{transform:translate(0,0) scale(.2);opacity:0}18%{opacity:1}to{transform:translate(var(--party-drift,80px),var(--party-rise,-150px)) scale(1.7) rotate(70deg);opacity:0}}
+/* El reloj está dentro del encabezado fijo en la web y dentro de los controles en la presentación. */
+.november-edition .live-clock{display:inline-flex;align-items:center;gap:7px;border:1px solid #cdc1d8;background:#fffdf9;color:#272036;padding:7px 9px;border-radius:12px;white-space:nowrap;font-style:normal;line-height:1.1;font-variant-numeric:tabular-nums;flex:none}
+.november-edition .clock-pulse{width:7px;height:7px;border-radius:50%;background:#27aa7d;box-shadow:0 0 0 3px #27aa7d23;flex:none}
+.november-edition .clock-detail{display:flex;flex-direction:column;gap:2px}
+.november-edition .clock-face{font:900 .84rem/1.1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.015em}
+.november-edition .clock-calendar{font-size:.56rem;letter-spacing:.04em;font-weight:900;color:#675f6e}
+.november-edition .presentation-clock{background:#ffffff11;color:#fff;border-color:#ffffff3a;padding:6px 10px}
+.november-edition .presentation-clock .clock-calendar{color:#cfc3e0}
+.november-edition .presentation-clock .clock-pulse{background:#c9fa77;box-shadow:0 0 0 3px #c9fa7726}
+/* Proyección: versión compacta y legible del especial GTA VI. */
+.november-edition.presentation-mode .section-gta{background:radial-gradient(ellipse at 90% 10%,#7c315d,#281b35 53%,#1a2133 100%)}
+.november-edition.presentation-mode .gta-heading{margin-bottom:clamp(12px,1.8vh,24px)}
+.november-edition.presentation-mode .gta-heading h2{font-size:clamp(2.5rem,4.15vw,5.3rem)}
+.november-edition.presentation-mode .gta-launch-box{min-width:0;padding:12px 15px;transform:none}
+.november-edition.presentation-mode .gta-launch-date{font-size:clamp(1.6rem,2.3vw,2.8rem)}
+.november-edition.presentation-mode .gta-layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(10px,1.3vw,19px)}
+.november-edition.presentation-mode .gta-poster{min-height:clamp(280px,46vh,520px)}
+.november-edition.presentation-mode .gta-factline{gap:7px}
+.november-edition.presentation-mode .gta-count-box,.november-edition.presentation-mode .gta-fact{min-height:clamp(100px,16vh,144px);padding:11px 12px}
+.november-edition.presentation-mode .gta-count-box strong{font-size:clamp(2.2rem,3.2vw,3.8rem)}
+.november-edition.presentation-mode .gta-fact strong{font-size:clamp(.85rem,1.25vw,1.35rem)}
+.november-edition.presentation-mode .gta-meme{padding:10px 10px 12px;gap:5px}
+.november-edition.presentation-mode .gta-meme-icon{font-size:1.4rem}
+.november-edition.presentation-mode .gta-meme strong{font-size:clamp(.76rem,.95vw,1.03rem)}
+.november-edition.presentation-mode .gta-meme>p:last-child{font-size:clamp(.67rem,.78vw,.85rem)}
+.november-edition.presentation-mode .gta-bottom p{font-size:clamp(.72rem,.82vw,.9rem)}
+.november-edition.presentation-mode .gta-disclaimer{margin-top:7px}
+.november-edition.presentation-mode .world-event .event-date{background:#ffffff2b;color:#fff;text-decoration-color:#d0fa81}
+.november-edition.presentation-mode .world-event.event-special .event-date{background:#2a203a;color:#d7fa8a}
+.november-edition.presentation-mode .birthday-card.is-today{color:#28192b}
+@media(max-width:1230px){.november-edition .web-clock{padding:6px 8px}.november-edition .web-clock .clock-calendar{display:none}.november-edition .site-header .edition-pill{display:none}}
+@media(max-width:980px){.november-edition .gta-factline{grid-template-columns:repeat(3,minmax(0,1fr))}.november-edition .gta-heading h2{font-size:clamp(2.3rem,5.4vw,5rem)}.november-edition .gta-meme-grid{gap:7px}.november-edition .gta-meme{padding:13px 9px}}
+@media(max-width:750px){.november-edition .gta-heading{align-items:flex-start;flex-direction:column;gap:15px}.november-edition .gta-launch-box{transform:none;min-width:0}.november-edition .gta-layout{grid-template-columns:1fr}.november-edition .gta-poster{min-height:365px;max-height:520px}.november-edition .gta-factline{grid-template-columns:repeat(3,minmax(0,1fr))}.november-edition .gta-side{gap:15px}.november-edition .gta-bottom{align-items:flex-start}.november-edition .gta-meme strong{font-size:1rem}.november-edition .gta-meme>p:last-child{font-size:.82rem}}
+@media(max-width:610px){.november-edition .gta-heading h2{font-size:clamp(2.65rem,9vw,4.1rem)}.november-edition .gta-launch-box{padding:10px 14px}.november-edition .gta-launch-date{font-size:2.05rem}.november-edition .gta-factline{grid-template-columns:1fr 1fr}.november-edition .gta-count-box{grid-row:span 2}.november-edition .gta-fact{min-height:95px}.november-edition .gta-count-box strong{font-size:3.6rem}.november-edition .gta-meme-grid{grid-template-columns:1fr}.november-edition .gta-meme{min-height:118px;display:grid;grid-template-columns:45px 1fr;align-items:center;gap:3px 10px;padding:12px 15px}.november-edition .gta-meme-icon{grid-row:1/4;font-size:2rem}.november-edition .gta-meme strong{font-size:1rem}.november-edition .gta-meme>p:last-child{margin:0}.november-edition .gta-bottom{flex-direction:column;gap:12px}.november-edition .gta-poster{min-height:335px}.november-edition .live-clock.web-clock{padding:6px 7px;gap:5px}.november-edition .web-clock .clock-face{font-size:.74rem}.november-edition .web-clock .clock-pulse{width:5px;height:5px}.november-edition .birthday-today-ribbon button{margin-left:0}}
+@media(max-width:375px){.november-edition .web-clock .clock-face{font-size:.71rem}}
+/* Responsive al proyectar: el contenido se desplaza solo en pantallas pequeñas. */
+@media(min-width:901px) and (max-height:820px){
+ .november-edition.presentation-mode .gta-heading{margin-bottom:11px}
+ .november-edition.presentation-mode .gta-heading h2{font-size:clamp(2.4rem,3.45vw,4rem)}
+ .november-edition.presentation-mode .gta-poster{min-height:clamp(240px,40vh,340px)}
+ .november-edition.presentation-mode .gta-count-box,.november-edition.presentation-mode .gta-fact{min-height:104px}
+ .november-edition.presentation-mode .gta-memes-header h3{font-size:1.25rem}
+ .november-edition.presentation-mode .gta-meme-icon{font-size:1.2rem}
+ .november-edition.presentation-mode .gta-meme{padding:9px 10px;gap:3px}
+ .november-edition.presentation-mode .gta-meme strong{font-size:clamp(.78rem,.86vw,.98rem)}
+ .november-edition.presentation-mode .gta-meme>p:last-child{font-size:clamp(.67rem,.75vw,.8rem)}
+ .november-edition.presentation-mode .gta-bottom a{padding:7px 10px;font-size:.6rem}
+}
+@media(max-width:900px){
+ .november-edition.presentation-mode .gta-heading{align-items:flex-start;flex-direction:column;gap:10px}
+ .november-edition.presentation-mode .gta-layout{grid-template-columns:1fr}
+ .november-edition.presentation-mode .gta-poster{min-height:270px;max-height:410px}
+ .november-edition.presentation-mode .gta-launch-box{align-self:flex-start}
+ .november-edition.presentation-mode .gta-factline{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .november-edition.presentation-mode .gta-meme-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:610px){
+ .november-edition.presentation-mode .gta-heading h2{font-size:2.4rem}
+ .november-edition.presentation-mode .gta-poster{min-height:240px}
+ .november-edition.presentation-mode .gta-factline{grid-template-columns:1fr 1fr}
+ .november-edition.presentation-mode .gta-meme-grid{grid-template-columns:1fr}
+ .november-edition.presentation-mode .gta-meme{min-height:120px}
+ .november-edition.presentation-mode .gta-bottom{flex-direction:column}
+ .november-edition .presentation-clock{padding:5px 5px;gap:5px}
+ .november-edition .presentation-clock .clock-face{font-size:.68rem}
+ .november-edition .presentation-clock .clock-calendar{display:none}
+ .november-edition .presentation-clock .clock-pulse{width:5px;height:5px;box-shadow:none}
+ .november-edition .deck-logo{font-size:.66rem}
+ .november-edition .deck-count{font-size:.63rem}
+}
+
+
+/* Reloj y controles de proyección: distribución sin superposiciones en teléfonos. */
+@media(max-width:610px){
+  .november-edition.presentation-mode .deck-row{justify-content:space-between;gap:4px;padding-inline:7px}
+  .november-edition.presentation-mode .deck-status{gap:5px;flex:0 0 auto}
+  .november-edition.presentation-mode .deck-status .deck-logo{font-size:.62rem}
+  .november-edition.presentation-mode .deck-status .deck-logo span{display:none}
+  .november-edition.presentation-mode .presentation-clock{padding:5px 4px;margin-inline:2px;gap:3px}
+  .november-edition.presentation-mode .presentation-clock .clock-face{font-size:.67rem;letter-spacing:-.05em}
+  .november-edition.presentation-mode .presentation-clock .clock-pulse{display:none}
+  .november-edition.presentation-mode .deck-buttons{gap:3px}
+  .november-edition.presentation-mode .deck-count{margin-right:2px;font-size:.6rem}
+  .november-edition.presentation-mode .deck-control{min-width:29px;height:33px}
+  .november-edition.presentation-mode .deck-exit{height:33px;padding:5px 8px}
+}
+
+
+/* ─── CONFETI CONTINUO: solo dentro de la escena de cumpleaños ─── */
+.november-edition .section-birthdays{isolation:isolate;overflow:hidden}
+.november-edition .birthday-confetti-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:0;transition:opacity .22s ease;contain:paint}
+.november-edition .birthday-confetti-layer.is-playing{opacity:1}
+.november-edition .birthday-confetti-piece{position:absolute;left:var(--confetti-left,50%);top:-30px;width:var(--confetti-width,9px);height:var(--confetti-height,15px);border-radius:var(--confetti-radius,2px);background:var(--confetti-color,#8054f8);opacity:0;will-change:transform;animation:november-birthdayConfettiRain var(--confetti-duration,8s) linear var(--confetti-delay,-3s) infinite;animation-play-state:paused}
+.november-edition .birthday-confetti-layer.is-playing .birthday-confetti-piece{animation-play-state:running}
+.november-edition .birthday-confetti-piece.is-star{width:auto;height:auto;background:transparent;font-weight:900;font-size:var(--confetti-width,17px);color:var(--confetti-color,#8054f8);line-height:1}
+@keyframes november-birthdayConfettiRain{
+  0%{transform:translate3d(0,-28px,0) rotate(0);opacity:0}
+  7%{opacity:.87}
+  89%{opacity:.87}
+  100%{transform:translate3d(var(--confetti-drift,50px),var(--birthday-travel,850px),0) rotate(var(--confetti-spin,720deg));opacity:0}
+}
+/* Los efectos lanzados por clic también permanecen en este panel. */
+.november-edition .section-birthdays .confetti{position:absolute;z-index:3}
+.november-edition .section-birthdays .party-emoji,.november-edition .section-birthdays .party-spark{position:absolute;z-index:3}
+@keyframes november-confettiFall{to{transform:translate3d(var(--x,40px),var(--confetti-fall,105vh),0) rotate(600deg);opacity:.65}}
+@keyframes november-partyRise{from{transform:translateY(0) rotate(-18deg);opacity:0}10%{opacity:1}80%{opacity:1}to{transform:translate3d(var(--party-drift,80px),var(--party-rise-total,-113vh),0) rotate(24deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.november-edition .birthday-confetti-layer{display:none}}
+
+/* ─── CONTENIDO NUEVO: flujo de monday, tercer meme y cumpleaños protagonistas ─── */
+/* monday: una historia editorial en tres rutas, no una tabla replicada. */
+.november-edition .section-monday{background:#f0eff9}
+.november-edition .section-monday .section-intro h2 em{color:#6353d8}
+.november-edition .monday-story{display:flex;flex-direction:column;gap:17px}
+.november-edition .monday-opening{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:148px;border-radius:26px;background:#241d3d;color:#fff;padding:clamp(22px,3vw,36px) clamp(24px,3.5vw,45px)}
+.november-edition .monday-opening::before{content:"";position:absolute;right:-10%;top:-115%;width:570px;aspect-ratio:1;border:1px solid #ffffff33;border-radius:50%;box-shadow:0 0 0 45px #ffffff08,0 0 0 105px #ffffff08;pointer-events:none}
+.november-edition .monday-opening-copy{position:relative;z-index:1;max-width:850px}
+.november-edition .monday-opening-label{display:inline-block;color:#cfff76;letter-spacing:.14em;font-size:.68rem;font-weight:950;margin-bottom:10px}
+.november-edition .monday-opening-copy p{font-size:clamp(1.37rem,2.65vw,2.8rem);font-weight:900;letter-spacing:-.065em;line-height:1.14;margin:0}
+.november-edition .monday-opening-copy p em{color:#ccfa83;font-family:Georgia,serif;font-weight:500;letter-spacing:-.04em}
+.november-edition .monday-opening-side{position:relative;z-index:1;display:flex;align-items:center;gap:14px;flex:none}
+.november-edition .monday-opening-dots{display:flex;gap:6px;align-items:center}
+.november-edition .monday-opening-dots span{display:block;width:17px;height:17px;border:3px solid #cfff76;border-radius:50%;background:#241d3d}
+.november-edition .monday-opening-dots span:nth-child(2){border-color:#ffae88}.november-edition .monday-opening-dots span:nth-child(3){border-color:#afa8ff}
+.november-edition .monday-opening-side strong{font-size:.72rem;line-height:1.28;letter-spacing:.1em;color:#e8e2f0;white-space:nowrap}
+.november-edition .monday-routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.november-edition .monday-route{--route-accent:#7448de;--route-light:#eee6ff;display:flex;flex-direction:column;min-width:0;position:relative;overflow:hidden;border:1px solid #d7d1dc;border-radius:25px;background:#fffdfa;padding:clamp(19px,2.1vw,30px);color:#241b31;box-shadow:0 10px 27px #2418320c}
+.november-edition .monday-route::before{content:"";position:absolute;inset:0 0 auto;height:7px;background:var(--route-accent)}
+.november-edition .monday-route--everyday{--route-accent:#c95e38;--route-light:#fff0df}
+.november-edition .monday-route--projects{--route-accent:#117e73;--route-light:#def4ed}
+.november-edition .monday-route-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.november-edition .monday-route-number{font-size:.71rem;letter-spacing:.13em;font-weight:950;color:var(--route-accent)}
+.november-edition .monday-route-symbol{display:grid;place-items:center;width:55px;height:55px;background:var(--route-light);color:var(--route-accent);border-radius:16px;font-family:Georgia,serif;font-size:2.5rem;line-height:1}
+.november-edition .monday-route-kicker{font-size:.69rem;letter-spacing:.12em;font-weight:950;color:#69606f;margin:0 0 6px}
+.november-edition .monday-route h3{font-size:clamp(1.65rem,2.4vw,2.55rem);line-height:1.04;letter-spacing:-.075em;font-weight:950;margin:0 0 12px}
+.november-edition .monday-route h3 em{color:var(--route-accent);font-family:Georgia,serif;font-weight:500;letter-spacing:-.055em}
+.november-edition .monday-route-examples{font-size:clamp(.85rem,1.03vw,1.01rem);line-height:1.4;color:#5b5461;margin:0 0 18px}
+.november-edition .monday-route-destination{margin-top:auto;background:var(--route-light);border-radius:17px;padding:16px 17px;display:flex;flex-direction:column;gap:4px}
+.november-edition .monday-route-destination>span:first-child{color:var(--route-accent);letter-spacing:.11em;font-size:.64rem;font-weight:950}
+.november-edition .monday-route-destination strong{font-size:clamp(.98rem,1.35vw,1.36rem);font-weight:950;letter-spacing:-.045em;line-height:1.18}
+.november-edition .monday-route-destination small{font-size:clamp(.74rem,.85vw,.83rem);line-height:1.27;color:#554d5c}
+.november-edition .monday-route-owner{display:flex;align-items:flex-start;gap:11px;margin-top:16px;padding-top:15px;border-top:1px dashed #d7cfda;color:#3f3845;font-size:clamp(.82rem,.97vw,.96rem);line-height:1.38}
+.november-edition .monday-route-owner .owner-glyph{flex:none;display:grid;place-items:center;width:27px;height:27px;background:var(--route-accent);color:white;font-size:.9rem;font-weight:950;border-radius:50%}
+.november-edition .monday-route-owner p{margin:1px 0 0}
+.november-edition .monday-rule{display:flex;align-items:center;gap:12px;padding:0 6px;color:#524969;font-weight:750;font-size:.85rem}
+.november-edition .monday-rule span{flex:none;color:#7356cd;font-size:1.5rem;line-height:1}
+/* Una imagen por integrante: ilustración local visible hasta incorporar la fotografía real. */
+.november-edition .section-hires .welcome-ornament{opacity:.075}
+.november-edition .new-hire{display:flex;align-items:center;gap:clamp(11px,1.5vw,18px);padding:13px;min-height:186px}
+.november-edition .new-hire-photo-slot{--avatar-bg:#c6b8ee;--avatar-clothes:#593fa8;position:relative;flex:0 0 clamp(101px,9vw,134px);height:160px;background:var(--avatar-bg);border-radius:15px;overflow:hidden;isolation:isolate;box-shadow:inset 0 0 0 1px #ffffff88}
+.november-edition .new-hire-photo-slot::before{content:"";position:absolute;z-index:0;left:-24%;top:-21%;width:140%;aspect-ratio:1;border:1px solid #ffffffa1;border-radius:50%;box-shadow:0 0 0 17px #ffffff18,0 0 0 40px #ffffff16}
+.november-edition .new-hire-photo-slot svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.november-edition .new-hire-photo-slot svg .avatar-shirt{fill:var(--avatar-clothes)}
+.november-edition .new-hire-photo-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;z-index:3}
+.november-edition .new-hire-photo-slot .new-hire-initials{position:absolute;z-index:2;top:8px;left:9px;padding:4px 6px;background:#22172b82;border-radius:7px;font-size:.66rem;font-weight:950;letter-spacing:.08em;color:#fff}
+.november-edition .new-hire-photo-slot .new-hire-photo-label{position:absolute;z-index:2;bottom:7px;left:7px;right:7px;padding:4px 5px;background:#21182dab;border-radius:6px;text-align:center;font-size:.51rem;line-height:1.2;font-weight:900;letter-spacing:.055em;color:#fff}
+.november-edition .new-hire-copy{display:flex;flex-direction:column;min-width:0;justify-content:center;gap:8px}
+.november-edition .new-hire-copy strong{font-size:clamp(1.04rem,1.38vw,1.35rem);line-height:1.13;overflow-wrap:anywhere}
+.november-edition .new-hire-copy small{font-size:clamp(.71rem,.86vw,.87rem);line-height:1.28;color:#e6f6e9}
+.november-edition .new-hire-copy .new-hire-hi{font-size:.75rem;letter-spacing:.1em;color:#cbf66d;font-weight:950}
+@media(max-width:1170px){.november-edition .new-hire{align-items:center}.november-edition .new-hire-photo-slot{flex-basis:102px;height:142px}.november-edition .new-hire-copy strong{font-size:1.07rem}}
+/* El tercer meme conserva la tarjeta editorial original y deja una imagen reemplazable. */
+.november-edition .memes-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.november-edition .custom-meme-art{background:linear-gradient(145deg,#dcd1ff,#b4e5ef);display:grid;place-items:center}
+.november-edition .custom-meme-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fcfafc}
+.november-edition .meme-placeholder{display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;text-align:center;color:#312345;transform:rotate(-3deg)}
+.november-edition .meme-placeholder>span{font-size:clamp(3rem,5vw,5.2rem);line-height:1}
+.november-edition .meme-placeholder strong{font-size:clamp(1.23rem,1.8vw,2rem);font-weight:950;letter-spacing:-.065em;line-height:1.06}
+.november-edition .meme-placeholder small{font-weight:750;font-size:.82rem;color:#514762}
+/* Hoy: los cumpleañeros se muestran antes y más grandes; sin cumpleaños, nada cambia. */
+.november-edition .birthday-grid.has-birthday-today{grid-template-columns:repeat(6,minmax(0,1fr))}
+.november-edition .birthday-grid.has-birthday-today .birthday-card{grid-column:span 2}
+.november-edition .birthday-grid.has-birthday-today .birthday-card.is-today{grid-column:1/-1;order:-1;gap:clamp(18px,3vw,40px);min-height:clamp(205px,18vw,270px);padding:clamp(15px,2vw,26px);border-width:2px;box-shadow:0 16px 36px #3d203333,0 0 0 8px #ffd56f55}
+.november-edition .birthday-grid.has-birthday-today .birthday-card.is-today .birthday-picture{flex-basis:clamp(160px,17vw,240px);min-height:clamp(180px,18vw,248px)}
+.november-edition .birthday-grid.has-birthday-today .birthday-card.is-today .birthday-initials{font-size:clamp(3rem,5vw,5.4rem)}
+.november-edition .birthday-grid.has-birthday-today .birthday-card.is-today .birthday-info h3{font-size:clamp(2rem,3.7vw,4.1rem);line-height:1.02}
+.november-edition .birthday-grid.has-birthday-today .birthday-card.is-today .birthday-date time{font-size:clamp(.78rem,1.15vw,1.06rem)}
+.november-edition .birthday-grid.has-birthday-today .birthday-card.is-today .birthday-action{font-size:clamp(.85rem,1.25vw,1.1rem)}
+.november-edition .birthday-grid.multiple-birthdays-today .birthday-card.is-today{grid-column:span 3;min-height:205px;gap:clamp(12px,1.6vw,24px)}
+.november-edition .birthday-grid.multiple-birthdays-today .birthday-card.is-today .birthday-picture{flex-basis:clamp(135px,12.5vw,180px);min-height:175px}
+.november-edition .birthday-grid.multiple-birthdays-today .birthday-card.is-today .birthday-info h3{font-size:clamp(1.58rem,2.2vw,2.45rem)}
+/* monday y cumpleaños también caben en una diapositiva de gerencia. */
+.november-edition.presentation-mode .section-monday{background:#24203e;color:#fff}
+.november-edition.presentation-mode .section-monday .section-intro h2 em{color:var(--lime)}
+.november-edition.presentation-mode .section-monday .intro-aside p{color:#e0daf0}
+.november-edition.presentation-mode .monday-story{gap:10px}
+.november-edition.presentation-mode .monday-opening{min-height:90px;padding:13px 23px;border:1px solid #ffffff22;border-radius:19px}
+.november-edition.presentation-mode .monday-opening-label{font-size:.57rem;margin-bottom:5px}
+.november-edition.presentation-mode .monday-opening-copy p{font-size:clamp(1.18rem,1.8vw,2.25rem)}
+.november-edition.presentation-mode .monday-opening-side strong{font-size:.64rem}
+.november-edition.presentation-mode .monday-routes{gap:11px}
+.november-edition.presentation-mode .monday-route{padding:clamp(13px,1.4vw,21px);border-radius:19px}
+.november-edition.presentation-mode .monday-route-top{margin-bottom:5px}
+.november-edition.presentation-mode .monday-route-number,.november-edition.presentation-mode .monday-route-kicker{font-size:.58rem}
+.november-edition.presentation-mode .monday-route-symbol{width:40px;height:40px;font-size:1.85rem;border-radius:12px}
+.november-edition.presentation-mode .monday-route h3{font-size:clamp(1.3rem,1.75vw,2.15rem);margin-bottom:8px}
+.november-edition.presentation-mode .monday-route-examples{font-size:clamp(.75rem,.88vw,.91rem);margin-bottom:12px}
+.november-edition.presentation-mode .monday-route-destination{padding:11px 13px;border-radius:13px}
+.november-edition.presentation-mode .monday-route-destination>span:first-child{font-size:.53rem}
+.november-edition.presentation-mode .monday-route-destination strong{font-size:clamp(.88rem,1.06vw,1.17rem)}
+.november-edition.presentation-mode .monday-route-destination small{font-size:clamp(.7rem,.76vw,.83rem)}
+.november-edition.presentation-mode .monday-route-owner{font-size:clamp(.71rem,.79vw,.85rem);margin-top:10px;padding-top:10px;gap:7px}
+.november-edition.presentation-mode .monday-route-owner .owner-glyph{width:22px;height:22px;font-size:.74rem}
+.november-edition.presentation-mode .monday-rule{font-size:.75rem;color:#e6dff0}
+.november-edition.presentation-mode .welcome-panel{padding:clamp(19px,2.3vw,34px)}
+.november-edition.presentation-mode .new-hire{min-height:158px;padding:10px;gap:10px}
+.november-edition.presentation-mode .new-hire-photo-slot{height:135px;flex-basis:clamp(82px,7.4vw,114px)}
+.november-edition.presentation-mode .new-hire-copy strong{font-size:clamp(.99rem,1.17vw,1.23rem)}
+.november-edition.presentation-mode .new-hire-copy small{font-size:clamp(.67rem,.75vw,.84rem)}
+.november-edition.presentation-mode .birthday-grid.has-birthday-today{grid-template-columns:repeat(6,minmax(0,1fr))}
+.november-edition.presentation-mode .birthday-grid.has-birthday-today .birthday-card.is-today{min-height:clamp(167px,25vh,215px);padding:clamp(10px,1.2vw,16px)}
+.november-edition.presentation-mode .birthday-grid.has-birthday-today .birthday-card.is-today .birthday-picture{min-height:145px;flex-basis:clamp(140px,12vw,195px)}
+.november-edition.presentation-mode .birthday-grid.has-birthday-today .birthday-card.is-today .birthday-info h3{font-size:clamp(1.85rem,2.9vw,3.1rem)}
+.november-edition.presentation-mode .birthday-grid.multiple-birthdays-today .birthday-card.is-today .birthday-picture{flex-basis:clamp(110px,10.5vw,170px)}
+.november-edition.presentation-mode .birthday-grid.multiple-birthdays-today .birthday-card.is-today .birthday-info h3{font-size:clamp(1.5rem,2vw,2.25rem)}
+@media(max-width:1100px){.november-edition .memes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.november-edition .memes-grid .meme-card:last-child{grid-column:1/-1}}
+@media(max-width:1000px){
+  .november-edition .monday-routes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .november-edition .monday-route:last-child{grid-column:1/-1}
+  .november-edition .monday-opening-side{display:none}
+  .november-edition .new-hires{grid-template-columns:1fr}
+  .november-edition .new-hire{min-height:162px}
+  .november-edition .new-hire-photo-slot{flex-basis:123px;height:145px}
+}
+@media(max-width:900px){
+  .november-edition.presentation-mode .monday-routes{grid-template-columns:1fr}
+  .november-edition.presentation-mode .monday-route:last-child{grid-column:auto}
+  .november-edition .birthday-grid.has-birthday-today,.november-edition.presentation-mode .birthday-grid.has-birthday-today{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .november-edition .birthday-grid.has-birthday-today .birthday-card{grid-column:auto}
+  .november-edition .birthday-grid.has-birthday-today .birthday-card.is-today,.november-edition .birthday-grid.multiple-birthdays-today .birthday-card.is-today{grid-column:1/-1}
+}
+@media(max-width:710px){
+  .november-edition .monday-routes{grid-template-columns:1fr;gap:12px}
+  .november-edition .monday-route:last-child{grid-column:auto}
+  .november-edition .monday-opening{min-height:0;padding:22px 20px;border-radius:20px}
+  .november-edition .monday-opening-copy p{font-size:clamp(1.43rem,6.3vw,2.1rem)}
+  .november-edition .monday-route{padding:23px}
+  .november-edition .monday-route h3{font-size:clamp(2.05rem,7.5vw,2.6rem)}
+  .november-edition .monday-route-examples{font-size:.95rem}
+  .november-edition .monday-route-destination strong{font-size:1.16rem}
+  .november-edition .monday-rule{font-size:.79rem;line-height:1.35}
+  .november-edition .new-hire{padding:11px;min-height:148px}
+  .november-edition .new-hire-photo-slot{height:132px;flex-basis:102px}
+  .november-edition .new-hire-copy strong{font-size:clamp(1.03rem,4.2vw,1.31rem)}
+  .november-edition .new-hire-copy small{font-size:.78rem}
+  .november-edition.presentation-mode .new-hire-photo-slot{height:114px;flex-basis:84px}
+  .november-edition.presentation-mode .new-hire{min-height:128px}
+  .november-edition.presentation-mode .monday-route{padding:15px}
+  .november-edition.presentation-mode .monday-route h3{font-size:1.5rem}
+  .november-edition.presentation-mode .monday-opening-copy p{font-size:1.3rem}
+  .november-edition .memes-grid,.november-edition.presentation-mode .memes-grid{grid-template-columns:1fr}
+  .november-edition .memes-grid .meme-card:last-child{grid-column:auto}
+  .november-edition .birthday-grid.has-birthday-today,.november-edition.presentation-mode .birthday-grid.has-birthday-today{grid-template-columns:1fr}
+  .november-edition .birthday-grid.has-birthday-today .birthday-card.is-today{gap:13px;min-height:188px;padding:13px}
+  .november-edition .birthday-grid.has-birthday-today .birthday-card.is-today .birthday-picture{flex-basis:clamp(105px,29vw,155px);min-height:164px}
+  .november-edition .birthday-grid.has-birthday-today .birthday-card.is-today .birthday-initials{font-size:2.8rem}
+  .november-edition .birthday-grid.has-birthday-today .birthday-card.is-today .birthday-info h3{font-size:clamp(1.35rem,5vw,1.95rem)}
+  .november-edition .birthday-grid.multiple-birthdays-today .birthday-card.is-today .birthday-picture{flex-basis:clamp(105px,29vw,155px)}
+  .november-edition .birthday-grid.multiple-birthdays-today .birthday-card.is-today .birthday-info h3{font-size:clamp(1.25rem,4.75vw,1.85rem)}
+  .november-edition.presentation-mode .birthday-grid.has-birthday-today .birthday-card.is-today{min-height:145px;padding:10px}
+  .november-edition.presentation-mode .birthday-grid.has-birthday-today .birthday-card.is-today .birthday-picture{min-height:122px;flex-basis:clamp(90px,25vw,135px)}
+  .november-edition.presentation-mode .birthday-grid.has-birthday-today .birthday-card.is-today .birthday-info h3{font-size:clamp(1.27rem,5vw,1.85rem)}
+}
+/* Videos locales: controles nativos y espacio reservado desde la primera carga. */
+.november-edition .local-video-frame{position:relative;overflow:hidden;background:radial-gradient(ellipse at 25% 10%,#49375f,#191427 75%);isolation:isolate}
+.november-edition .local-video-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#15111e}
+.november-edition .local-video-frame video:focus-visible{outline:3px solid var(--lime);outline-offset:-4px}
+.november-edition .meme-video-art{padding:0}
+.november-edition .video-notice{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px;text-align:center;color:#f7f0ff;font-size:clamp(.86rem,1.1vw,1.05rem);line-height:1.5;background:radial-gradient(ellipse at 80% 0%,#62417b77,transparent 65%);pointer-events:none}
+.november-edition .video-notice::before{content:'▶';display:grid;place-items:center;width:64px;height:64px;border:1px solid #ffffff50;border-radius:50%;color:var(--lime);font-size:1.25rem;padding-left:4px}
+.november-edition .local-video-frame.is-unavailable video{visibility:hidden}
+.november-edition .video-play-button{position:absolute;left:50%;bottom:66px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:15px;max-width:calc(100% - 24px);padding:12px 18px;border:1px solid var(--lime);border-radius:999px;background:var(--lime);color:var(--night);font-size:.85rem;font-weight:900;white-space:nowrap;box-shadow:0 9px 30px #0005}
+.november-edition .video-play-button:hover{background:#e2ffa6}
+.november-edition .section-video{background:#e5efec}
+.november-edition .section-video .section-intro h2 em{color:#236d60}
+.november-edition .feature-video-panel{width:min(100%,1100px);margin-inline:auto;border:1px solid #363043;border-radius:27px;overflow:hidden;background:var(--night);box-shadow:var(--shadow)}
+.november-edition .feature-video-bar{display:flex;justify-content:space-between;gap:16px;padding:14px 22px;border-bottom:1px solid #ffffff26;color:#e5dcf2;font-size:.65rem;font-weight:900;letter-spacing:.12em}
+.november-edition .feature-video-bar>span:last-child{color:var(--lime);letter-spacing:.3em}
+.november-edition .feature-video-frame{aspect-ratio:16/9}
+.november-edition .feature-video-caption{display:flex;justify-content:space-between;gap:15px;margin:0;padding:14px 22px;border-top:1px solid #ffffff26;color:#f8f3ff;font-size:.8rem;font-weight:750}
+.november-edition .video-seek-controls{display:flex;align-items:center;gap:14px;padding:12px 22px;border-top:1px solid #ffffff26;color:#f8f3ff}
+.november-edition .video-seek-controls label{flex:none;font-size:.76rem;font-weight:800}
+.november-edition .video-seek-controls input{flex:1;min-width:0;min-height:32px;margin:0;cursor:pointer;accent-color:var(--lime)}
+.november-edition .video-seek-controls input:disabled{cursor:wait;opacity:.5}
+.november-edition .video-seek-controls input:focus-visible{outline:3px solid var(--lime);outline-offset:4px;border-radius:4px}
+.november-edition .video-seek-controls output{flex:none;font:700 .72rem ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;color:#e1d8ed}
+/* Misión navideña: la fotografía acompaña una instrucción clara en tres pasos. */
+.november-edition .section-christmas{background:#f4eee3}
+.november-edition .section-christmas .section-intro h2 em{color:#9b314b}
+.november-edition .christmas-panel{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);border:1px solid #264a3c;border-radius:30px;overflow:hidden;background:#193d34;color:#fff8ec;box-shadow:var(--shadow)}
+.november-edition .christmas-photo{position:relative;margin:0;min-height:540px;background:#b48e73;overflow:hidden}
+.november-edition .christmas-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center}
+.november-edition .christmas-photo::after{content:'';position:absolute;inset:65% 0 0;background:linear-gradient(transparent,#241a15b5);pointer-events:none}
+.november-edition .christmas-photo figcaption{position:absolute;bottom:22px;left:24px;right:24px;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:15px;color:#fff7e7;font-size:.64rem;line-height:1.5;font-weight:900;letter-spacing:.1em;text-shadow:0 1px 8px #000}
+.november-edition .christmas-photo figcaption span{font-size:2rem;color:#ffdda0;line-height:1}
+.november-edition .christmas-mission{position:relative;padding:clamp(25px,3.5vw,52px)}
+.november-edition .christmas-label{display:inline-block;margin-bottom:20px;border:1px solid #e8c99b65;border-radius:999px;padding:6px 11px;color:#f5d4a3;font-size:.65rem;font-weight:900;letter-spacing:.1em}
+.november-edition .christmas-mission h3{margin:0 0 27px;font-size:clamp(1.8rem,2.65vw,3rem);line-height:1.08;font-weight:900;letter-spacing:-.06em;text-wrap:balance}
+.november-edition .christmas-mission h3 em{font-family:Georgia,serif;font-weight:500;color:#d3f18b;letter-spacing:-.04em}
+.november-edition .mission-deadline{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 25px;padding:15px 17px;border:1px solid #e8c99b65;border-radius:17px;background:#ffffff0b}
+.november-edition .mission-deadline-copy{min-width:0}
+.november-edition .mission-deadline-copy>span{display:block;margin-bottom:5px;color:#f5d4a3;font-size:.6rem;font-weight:900;letter-spacing:.1em}
+.november-edition .mission-deadline time{display:block;font-size:clamp(1.05rem,1.5vw,1.5rem);line-height:1.15;font-weight:900;letter-spacing:-.04em;color:#fff8ec}
+.november-edition .mission-deadline-status{margin:6px 0 0;color:#dce8d9;font-size:.72rem;line-height:1.35}
+.november-edition .mission-countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;flex:none;width:clamp(205px,21vw,310px);font-variant-numeric:tabular-nums;text-align:center}
+.november-edition .mission-countdown>span{min-width:0;padding:7px 4px;background:#081e1a42;border-radius:9px}
+.november-edition .mission-countdown strong{display:block;font:900 clamp(1.3rem,2vw,2.1rem)/1.1 ui-monospace,Consolas,monospace;letter-spacing:-.06em;color:#d3f18b}
+.november-edition .mission-countdown small{display:block;margin-top:4px;font-size:.54rem;letter-spacing:.05em;text-transform:uppercase;color:#e1e9de}
+.november-edition .mission-deadline.is-last-day{border-color:#ffcf85;background:#f5c57c16}
+.november-edition .mission-deadline.is-last-day .mission-deadline-status{color:#ffdda0}
+.november-edition .mission-deadline.is-closed .mission-countdown strong{color:#dce8d9}
+.november-edition .christmas-steps{display:flex;flex-direction:column;gap:19px;list-style:none;margin:0;padding:0}
+.november-edition .christmas-steps li{display:flex;align-items:flex-start;gap:15px}
+.november-edition .christmas-step-number{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#ffffff0f;border:1px solid #ffffff38;color:#f6d5a9;font:800 .75rem ui-monospace,Consolas,monospace}
+.november-edition .christmas-steps strong{display:block;margin:1px 0 4px;font-size:clamp(1rem,1.3vw,1.3rem);letter-spacing:-.025em;line-height:1.25}
+.november-edition .christmas-steps p{margin:0;color:#e1e9de;font-size:clamp(.88rem,1.05vw,1rem);line-height:1.5;max-width:570px}
+.november-edition .christmas-steps b{color:#e2f6b5}
+.november-edition .christmas-reminder{display:flex;align-items:center;gap:11px;border-top:1px solid #ffffff32;padding-top:18px;margin:24px 0 0;font-size:.8rem;line-height:1.4;color:#f5d4a3}
+.november-edition .christmas-reminder span{flex:none;font-size:1.4rem;color:#d3f18b}
+.november-edition.presentation-mode .section-christmas{background:#152c29;color:#fff8ec}
+.november-edition.presentation-mode .section-christmas .section-intro h2 em{color:#d3f18b}
+.november-edition.presentation-mode .section-christmas .intro-aside p{color:#dfebdf}
+.november-edition.presentation-mode .christmas-panel{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);border-color:#ffffff36}
+.november-edition.presentation-mode .christmas-photo{min-height:0}
+.november-edition.presentation-mode .christmas-mission{padding:clamp(18px,2.4vh,30px) clamp(22px,2.5vw,40px)}
+.november-edition.presentation-mode .christmas-label{margin-bottom:12px;font-size:.57rem}
+.november-edition.presentation-mode .christmas-mission h3{font-size:clamp(1.5rem,2.1vw,2.6rem);margin-bottom:18px}
+.november-edition.presentation-mode .mission-deadline{padding:11px 13px;margin-bottom:16px;gap:12px}
+.november-edition.presentation-mode .mission-countdown{width:clamp(205px,20vw,290px)}
+.november-edition.presentation-mode .mission-countdown strong{font-size:clamp(1.3rem,1.7vw,1.9rem)}
+.november-edition.presentation-mode .christmas-steps{gap:13px}
+.november-edition.presentation-mode .christmas-steps strong{font-size:clamp(.92rem,1.12vw,1.2rem)}
+.november-edition.presentation-mode .christmas-steps p{font-size:clamp(.8rem,.95vw,.98rem);line-height:1.4}
+.november-edition.presentation-mode .christmas-reminder{margin-top:16px;padding-top:13px;font-size:.75rem}
+/* En presentación, soluciones ocupa toda la escena sin recortar el video. */
+.november-edition.presentation-mode main>.section-video{padding:0;overflow:hidden;background:#000}
+.november-edition.presentation-mode .section-video>.container{width:100%;max-width:none;height:100%;margin:0}
+.november-edition.presentation-mode .section-video .section-intro,
+.november-edition.presentation-mode .section-video .feature-video-bar,
+.november-edition.presentation-mode .section-video .video-seek-controls,
+.november-edition.presentation-mode .section-video .feature-video-caption{display:none}
+.november-edition.presentation-mode .section-video .feature-video-panel{width:100%;max-width:none;height:100%;margin:0;border:0;border-radius:0;box-shadow:none;background:#000}
+.november-edition.presentation-mode .section-video .feature-video-frame{width:100%;height:100%;aspect-ratio:auto;background:#000}
+.november-edition.presentation-mode .section-video video{background:#000}
+/* Los controles del boletín reaparecen con el cursor, un toque o el foco. */
+.november-edition.presentation-mode.video-immersive .deck-ui,
+.november-edition.presentation-mode.video-immersive .slide-dots{transition:opacity .2s ease}
+.november-edition.presentation-mode.video-immersive:not(.video-controls-visible) .deck-ui:not(:focus-within),
+.november-edition.presentation-mode.video-immersive:not(.video-controls-visible) .slide-dots:not(:focus-within){opacity:0;pointer-events:none}
+@media(max-width:1230px) and (min-width:981px){.november-edition .site-nav{gap:9px}.november-edition .site-nav a{font-size:.67rem}.november-edition .header-inner{gap:12px}}
+@media(max-width:710px){
+  .november-edition .christmas-panel,.november-edition.presentation-mode .christmas-panel{grid-template-columns:1fr}
+  .november-edition .christmas-photo{min-height:310px;height:clamp(310px,83vw,470px)}
+  .november-edition .christmas-photo img{object-position:center 56%}
+  .november-edition .christmas-mission{padding:27px 23px}
+  .november-edition .christmas-mission h3{font-size:clamp(1.7rem,6.5vw,2.5rem)}
+  .november-edition .christmas-label{font-size:.58rem}
+  .november-edition .mission-deadline{flex-direction:column;align-items:stretch;gap:14px;padding:16px}
+  .november-edition .mission-countdown,.november-edition.presentation-mode .mission-countdown{width:100%}
+  .november-edition .mission-countdown strong{font-size:1.65rem}
+  .november-edition .christmas-steps{gap:20px}
+  .november-edition .christmas-steps li{gap:12px}
+  .november-edition .christmas-steps p{font-size:.9rem}
+  .november-edition.presentation-mode .christmas-photo{min-height:200px;height:225px}
+  .november-edition .feature-video-caption{display:block;font-size:.76rem;padding:13px 17px}
+  .november-edition .video-seek-controls{gap:9px;padding:10px 17px;flex-wrap:wrap}
+  .november-edition .video-seek-controls label{font-size:.71rem}
+  .november-edition .video-seek-controls input{flex-basis:100%;order:1}
+  .november-edition .video-seek-controls output{margin-left:auto;font-size:.68rem}
+  .november-edition .feature-video-bar{font-size:.56rem;padding:13px 17px}
+  .november-edition .feature-video-panel{border-radius:20px}
+}
+
+/* Navegación al catálogo: pertenece exclusivamente a esta edición. */
+.november-edition { min-height: 100dvh; box-sizing: border-box; color-scheme: light; overflow: visible; }
+.november-edition h1, .november-edition h2, .november-edition h3 { font-weight: 900; }
+.november-edition figure { margin: 0; }
+.november-edition .edition-backbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 2.75rem; padding: .65rem clamp(1rem, 3vw, 3rem); background: var(--night); color: #fff9ef; font-size: .875rem; }
+.november-edition .edition-back-link { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font-weight: 700; }
+.november-edition .edition-back-link:hover { color: var(--lime); }
+.november-edition .edition-backbar > span { color: #c4bcd1; }
+.november-edition.presentation-mode .edition-backbar { display: none; }
+.november-edition .close-foot { flex-wrap: wrap; }
+.november-edition .new-hire-photo-slot .avatar-shirt { fill: var(--avatar-clothes); }
+@media (prefers-reduced-motion: reduce) { .november-edition { scroll-behavior: auto; } }
+@media (min-width: 1600px) {
+  .november-edition.presentation-mode .hero-copy h1 { font-size: clamp(3.6rem, 5vw, 6.5rem); }
+}

@@ -1,0 +1,94 @@
+{
+  "consultedAt": "2026-11-30",
+  "images": [
+    {
+      "name": "alumbrados",
+      "url": "https://www.epm.com.co/content/epm/institucional/alumbrados-epm-2026/_jcr_content/root/container/container_1953656908/container_copy/container_copy_copy/image.coreimg.png/1795637827305/img-alumbrados.png",
+      "file": "noticias/alumbrados.webp"
+    },
+    {
+      "name": "cultura",
+      "url": "https://www.medellin.gov.co/es/wp-content/uploads/2026/11/Imagen-de-desfile-de-Mitos-y-Leyendas.jpg",
+      "file": "noticias/cultura.webp"
+    },
+    {
+      "name": "centro",
+      "url": "https://cdnwordpresstest-f0ekdgevcngegudb.z01.azurefd.net/es/wp-content/uploads/2026/11/Imagen-de-personas-con-velitas-en-la-Plazoleta-de-Botero.jpg",
+      "file": "noticias/centro.webp"
+    },
+    {
+      "name": "cafe-cliche",
+      "url": "https://img02.restaurantguru.com/c37e-Restaurant-Cafe-Cliche-interior-2.jpg",
+      "file": "lugares/cafe-cliche.webp"
+    },
+    {
+      "name": "la-pascasia",
+      "url": "https://images.ctfassets.net/931sfxmpdzfo/QgroZe1u4AkSMt4UKr2rR/1551ca256176df58a71fa43b66fc2be2/pascasia-1.jpg",
+      "file": "lugares/la-pascasia.webp"
+    },
+    {
+      "name": "el-acontista",
+      "url": "https://d2r9epyceweg5n.cloudfront.net/stores/002/351/319/rte/Dise%C3%B1o%20sin%20t%C3%ADtulo.png",
+      "file": "lugares/el-acontista.webp"
+    },
+    {
+      "name": "metropole",
+      "url": "https://medellin.com/wp-content/uploads/2024/09/Metropole-Beer-Lab-1024x1024.jpg",
+      "file": "lugares/metropole.webp"
+    },
+    {
+      "name": "mad-radio",
+      "url": "https://i.ytimg.com/vi/U1hMfiF0jZ4/maxresdefault.jpg",
+      "source": "https://www.youtube.com/watch?v=U1hMfiF0jZ4",
+      "credit": "Mad Radio Medellín / YouTube",
+      "file": "lugares/mad-radio.webp"
+    },
+    {
+      "name": "la-gatoria",
+      "url": "https://laurelesmedellin.com/img/places/la-gatoria.webp",
+      "file": "lugares/la-gatoria.webp"
+    },
+    {
+      "name": "pony",
+      "file": "musica/pony.webp",
+      "url": "https://i.ytimg.com/vi/lbnoG2dsUk0/maxresdefault.jpg",
+      "source": "https://www.youtube.com/watch?v=lbnoG2dsUk0",
+      "credit": "Video oficial / YouTube"
+    },
+    {
+      "name": "dont-speak",
+      "file": "musica/dont-speak.webp",
+      "url": "https://i.ytimg.com/vi/TR3Vdo5etCQ/maxresdefault.jpg",
+      "source": "https://www.youtube.com/watch?v=TR3Vdo5etCQ",
+      "credit": "Video oficial / YouTube"
+    },
+    {
+      "name": "como-antes",
+      "file": "musica/como-antes.webp",
+      "url": "https://i.ytimg.com/vi/t1xTr4R7gqQ/maxresdefault.jpg",
+      "source": "https://www.youtube.com/watch?v=t1xTr4R7gqQ",
+      "credit": "Video oficial / YouTube"
+    },
+    {
+      "name": "blue",
+      "file": "musica/blue.webp",
+      "url": "https://i.ytimg.com/vi/68ugkg9RePc/hqdefault.jpg",
+      "source": "https://www.youtube.com/watch?v=68ugkg9RePc",
+      "credit": "Video oficial / YouTube"
+    },
+    {
+      "name": "the-one-that-got-away",
+      "file": "musica/the-one-that-got-away.webp",
+      "url": "https://i.ytimg.com/vi/Ahha3Cqe_fk/maxresdefault.jpg",
+      "source": "https://www.youtube.com/watch?v=Ahha3Cqe_fk",
+      "credit": "Video oficial / YouTube"
+    },
+    {
+      "name": "quedate-esta-noche",
+      "file": "musica/quedate-esta-noche.webp",
+      "url": "https://i.ytimg.com/vi/4rdyrt4UZ1w/maxresdefault.jpg",
+      "source": "https://www.youtube.com/watch?v=4rdyrt4UZ1w",
+      "credit": "Video oficial / YouTube"
+    }
+  ]
+}

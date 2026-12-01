@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" fill="none">
+<defs><linearGradient id="sky" x1="500" y1="0" x2="500" y2="1000" gradientUnits="userSpaceOnUse"><stop stop-color="#ecf0df"/><stop offset="1" stop-color="#dce5d5"/></linearGradient><linearGradient id="tree" x1="300" y1="250" x2="700" y2="800" gradientUnits="userSpaceOnUse"><stop stop-color="#30614b"/><stop offset="1" stop-color="#123c30"/></linearGradient><pattern id="grain" width="29" height="31" patternUnits="userSpaceOnUse"><circle cx="3" cy="7" r=".7" fill="#143e32" opacity=".1"/><circle cx="19" cy="24" r=".8" fill="#fff" opacity=".4"/></pattern></defs>
+<rect width="1000" height="1000" rx="12" fill="url(#sky)"/><rect x="29" y="29" width="942" height="942" rx="4" stroke="#ac9160" stroke-opacity=".7"/>
+<circle cx="500" cy="456" r="312" stroke="#b39a65" stroke-opacity=".3"/><circle cx="500" cy="456" r="335" stroke="#b39a65" stroke-opacity=".15"/>
+<g fill="#a68b51"><path d="m185 209 7 20 21 7-21 7-7 21-7-21-21-7 21-7ZM797 329l6 17 18 6-18 6-6 18-6-18-18-6 18-6ZM780 123l4 12 13 4-13 4-4 13-4-13-13-4 13-4ZM246 480l4 12 13 4-13 4-4 13-4-13-13-4 13-4Z"/><circle cx="288" cy="127" r="3"/><circle cx="715" cy="232" r="4"/><circle cx="834" cy="520" r="3"/><circle cx="170" cy="620" r="4"/></g>
+<g fill="#fff" opacity=".7"><circle cx="124" cy="375" r="4"/><circle cx="327" cy="240" r="5"/><circle cx="678" cy="106" r="4"/><circle cx="847" cy="682" r="5"/><circle cx="235" cy="735" r="4"/><circle cx="732" cy="580" r="4"/><circle cx="366" cy="548" r="3"/></g>
+<path d="M0 861c186-88 302-38 497-37 215 1 330-47 503 0v176H0Z" fill="#f9f9ed"/><path d="M0 918c233-69 495-16 654-13 169 3 254-12 346-40v135H0Z" fill="#f2f4e8"/>
+<ellipse cx="507" cy="849" rx="274" ry="26" fill="#173e2f" opacity=".09"/>
+<path d="M483 731h35v119h-35Z" fill="#926e49"/>
+<path d="m500 176 111 192-54-7 113 173-68-11 143 227c-167 36-321 36-489 0l143-227-68 11 113-173-54 7Z" fill="url(#tree)"/>
+<path d="m500 176 4 562c-84 11-166 15-248 12l143-227-68 11 113-173-54 7Z" fill="#234f3b" opacity=".5"/>
+<path d="m395 359 104 23 111-14M338 531l159 28 169-25M277 736l226 36 222-25" stroke="#708363" stroke-width="2"/>
+<path d="M432 332c85 46 166 48 156 84-12 46-184 10-180 66 5 64 253 39 236 94-16 52-275 3-271 75 2 39 163 63 301 60" stroke="#c6ad73" stroke-width="4" stroke-linecap="round"/>
+<path d="m500 126 10 27 29 1-23 19 8 28-24-16-24 16 8-28-23-19 29-1Z" fill="#c3a365"/><path d="m500 139 1 41 27 12-23-25 22-9-25 2Z" fill="#e9d293"/>
+<g stroke="#a98d58" stroke-width="2"><path d="M470 285v33M545 384v37M433 488v37M565 568v30M375 628v26M622 657v26"/></g>
+<g><circle cx="470" cy="330" r="19" fill="#eee9c9"/><circle cx="545" cy="436" r="23" fill="#ab4650"/><circle cx="433" cy="541" r="24" fill="#c4a66c"/><circle cx="565" cy="615" r="21" fill="#eee9c9"/><circle cx="375" cy="669" r="21" fill="#ab4650"/><circle cx="622" cy="698" r="22" fill="#c4a66c"/><circle cx="510" cy="704" r="17" fill="#ab4650"/></g>
+<g fill="#fff" opacity=".25"><circle cx="464" cy="323" r="5"/><circle cx="537" cy="429" r="6"/><circle cx="426" cy="533" r="6"/><circle cx="558" cy="607" r="5"/><circle cx="368" cy="662" r="5"/><circle cx="615" cy="690" r="5"/></g>
+<g fill="#d2bd88"><circle cx="486" cy="405" r="4"/><circle cx="519" cy="517" r="5"/><circle cx="387" cy="570" r="4"/><circle cx="659" cy="734" r="4"/><circle cx="471" cy="628" r="4"/></g>
+<g><path d="M246 783h133v91H246Z" fill="#963c46"/><path d="M239 773h147v20H239Z" fill="#b14a53"/><path d="M303 773h18v101h-18Z" fill="#dcc58e"/><path d="M312 772c-44-24-54-49-34-48 18 0 29 30 34 48Zm0 0c44-24 54-49 34-48-18 0-29 30-34 48Z" stroke="#b99a60" stroke-width="6"/>
+<path d="M619 788h117v76H619Z" fill="#c3a565"/><path d="M612 779h131v18H612Z" fill="#d2b77e"/><path d="M667 779h17v85h-17Z" fill="#f3eed7"/><path d="M675 779c-33-20-39-39-23-40 13 0 20 27 23 40Zm0 0c33-20 39-39 23-40-13 0-20 27-23 40Z" stroke="#f3eed7" stroke-width="5"/>
+<path d="M558 839h92v55h-92Z" fill="#315744"/><path d="M552 830h104v16H552Z" fill="#426b53"/><path d="M595 830h16v64h-16Z" fill="#bda168"/></g>
+<rect width="1000" height="1000" fill="url(#grain)"/>
+<text x="500" y="938" text-anchor="middle" fill="#54705a" font-family="Georgia,serif" font-size="24" font-style="italic" letter-spacing="3">Diciembre para compartir</text>
+</svg>

@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+@theme inline {
+  --font-sans: "Inter", "Avenir Next", "Segoe UI", Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: #fafafa;
+  color: #202124;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #e1e4e8;
+  color: #141518;
+}
+
+.catalogue {
+  --background: #fafafa;
+  --foreground: #202124;
+  --surface: #fff;
+  --surface-secondary: #fff;
+  --accent: #202124;
+  --accent-foreground: #fff;
+  --muted: #62656b;
+  color-scheme: light;
+}
+
+.catalogue a:focus-visible {
+  outline: 2px solid #202124;
+  outline-offset: 6px;
+}
+
+.catalogue-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #f8f9fb;
+}
+
+.catalogue-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#8793a221 0.7px, transparent 0.7px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(transparent, #000 30%, #000 75%, transparent);
+  opacity: 0.4;
+}
+
+.catalogue-glow {
+  position: absolute;
+  width: clamp(22rem, 54vw, 52rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(70px);
+  will-change: transform;
+}
+
+.catalogue-glow-one {
+  top: -28%;
+  right: -12%;
+  background: radial-gradient(circle, #c1c6e680, #d4dcf126 55%, transparent 72%);
+  animation: catalogue-drift-one 28s ease-in-out infinite alternate;
+}
+
+.catalogue-glow-two {
+  bottom: -32%;
+  left: -15%;
+  background: radial-gradient(circle, #bad6d66b, #dce9e926 55%, transparent 72%);
+  animation: catalogue-drift-two 34s ease-in-out infinite alternate;
+}
+
+.catalogue-glow-three {
+  top: 18%;
+  left: 28%;
+  width: clamp(18rem, 40vw, 40rem);
+  background: radial-gradient(circle, #d6d3e552, transparent 68%);
+  animation: catalogue-drift-three 24s ease-in-out infinite alternate;
+}
+
+@keyframes catalogue-drift-one {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-14vw, 10vh, 0) scale(1.12); }
+}
+
+@keyframes catalogue-drift-two {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(14vw, -12vh, 0) scale(1.08); }
+}
+
+@keyframes catalogue-drift-three {
+  from { transform: translate3d(-4vw, 3vh, 0); opacity: 0.5; }
+  to { transform: translate3d(5vw, -5vh, 0); opacity: 0.85; }
+}
+
+.catalogue-enter {
+  animation: catalogue-enter 550ms ease-out both;
+}
+
+@keyframes catalogue-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .catalogue *, .catalogue *::before, .catalogue *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .catalogue-glow { will-change: auto; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .catalogue > header { background: #f8f9fb; backdrop-filter: none; }
+}
+
+@media (prefers-contrast: more) {
+  .catalogue > header, .catalogue > footer { border-color: #62656b; }
+  .catalogue-background { background: #fafafa; }
+  .catalogue-glow, .catalogue-background::after { display: none; }
+}

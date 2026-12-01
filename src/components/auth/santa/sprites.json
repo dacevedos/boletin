@@ -1,0 +1,24 @@
+{
+  "generator": "Built-in image_gen",
+  "source": "exec-d33b1af4-4162-4f85-814f-31f125e513aa.png",
+  "sheet": "santa-flight-sheet.png",
+  "runtimeSheet": "santa-flight-sheet.webp",
+  "columns": 2,
+  "rows": 4,
+  "frameCount": 8,
+  "frameWidth": 600,
+  "frameHeight": 300,
+  "framesPerSecond": 8,
+  "order": "row-major",
+  "frames": [
+    "frames/frame-01.png",
+    "frames/frame-02.png",
+    "frames/frame-03.png",
+    "frames/frame-04.png",
+    "frames/frame-05.png",
+    "frames/frame-06.png",
+    "frames/frame-07.png",
+    "frames/frame-08.png"
+  ],
+  "prompt": "Use case: illustration-story. Asset type: a production 8-frame looping sprite atlas for a Christmas website. Create EXACTLY 8 animation frames in a strict 2-column by 4-row uniform grid on a square 2048 by 2048 transparent canvas. Each cell is exactly 1024 pixels wide and 512 pixels high. Each cell contains the SAME full side-view team: a friendly Santa Claus in a red-and-gold sleigh with a green gift sack, pulled through the air toward the RIGHT by THREE brown reindeer with golden harnesses and bells. Santa and sleigh are on the left of every cell and the reindeer lead toward the right. Compact readable storybook style, tasteful warm reds, pine greens and antique gold, crisp clean cutout edges, not pixel art. Make the team well defined and recognizable when displayed 280px wide. Every frame must have identical framing, team scale, body positions, bounding box, and baseline with a generous clear margin around all antlers, hooves and sleigh runners. Animate only the deer's galloping leg poses, a gentle up-and-down leg/body cycle, Santa's small waving hand and the scarf motion. Frames proceed row-major from top left to bottom right through one seamless eight-pose flying gallop cycle; last transitions naturally to first. Keep Santa's face, clothing, sleigh, three deer, colors, ornaments, and harnesses consistent in all eight cells. Do not duplicate whole composite scenes outside the eight cells. ACTUAL fully transparent background throughout and between cells, no backdrop, no color gradient, no glow, no shadows outside the silhouettes, no ground, no snow, no border, no grid lines, no labels, no frame numbers, no words, no watermark, no website mockup. All eight complete teams face right; no reflected or cropped characters."
+}
