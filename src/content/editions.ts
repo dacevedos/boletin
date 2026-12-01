@@ -25,7 +25,7 @@ export const editions: readonly Edition[] = [
     description: "Luces, historias y planes para encontrarnos. Una edición navideña con recomendaciones del equipo y la agenda de Medellín.",
     cover: "/assets/2026/12-diciembre/portada.svg",
     coverAlt: "Árbol de Navidad ilustrado con adornos dorados, regalos y nieve: Diciembre para compartir.",
-    sectionCount: 13,
+    sectionCount: 14,
     themeColor: "#113e32",
     published: true,
   },

@@ -127,7 +127,7 @@ try {
     const publicFiles = await readdir(staticRoot, { recursive: true });
     for (const file of publicFiles.filter((file) => file.endsWith(".js"))) {
       const content = await readFile(join(staticRoot, file), "utf8");
-      assert.ok(!["Wilder Hernando Chaverra", "Christian Manuel Arcila", "Diana Cristina Cardona", "alejandro-acevedo.jpg", "Sara Maria Chavez Herrera", "Paulina Garcia Aristizabal", "Yeison Leonidas Mesa Guisao", "Cristian David Rojas Ceballos", "Damarys Gallo Mesa", "Humberto Restrepo Velez", "Mary Luz Perez Perez"].some((value) => content.includes(value)), "Los datos personales no deben formar parte de los bundles públicos.");
+      assert.ok(!["Wilder Hernando Chaverra", "Christian Manuel Arcila", "Diana Cristina Cardona", "alejandro-acevedo.jpg", "Sara Maria Chavez Herrera", "Paulina Garcia Aristizabal", "Yeison Leonidas Mesa Guisao", "Cristian David Rojas Ceballos", "Damarys Gallo Mesa", "Humberto Restrepo Velez", "Mary Luz Perez Perez", "Paneles Solares Amagá", "Contingencia Data Credito"].some((value) => content.includes(value)), "Los datos personales no deben formar parte de los bundles públicos.");
     }
     console.log("Sin sesión: páginas, APIs, RSC, imágenes y videos bloqueados.");
 
@@ -153,7 +153,11 @@ try {
       const html = await response.text();
       assert.match(html, path === "/" ? /Un mes, una nueva mirada/ : path === paths.december ? /Lo bonito/ : /Hay ideas/);
       if (path === paths.december) {
-        assert.equal((html.match(/data-december-slide="true"/g) ?? []).length, 13);
+        assert.equal((html.match(/data-december-slide="true"/g) ?? []).length, 14);
+        assert.match(html, /Cierre de Proyectos 2026/);
+        assert.equal((html.match(/data-project-group="true"/g) ?? []).length, 4);
+        assert.equal((html.match(/data-project-status="completed"/g) ?? []).length, 6);
+        assert.equal((html.match(/data-project-status="pending"/g) ?? []).length, 5);
         assert.match(html, /Sara Maria Chavez Herrera/);
         assert.match(html, /diciembre-cumpleanos/);
         assert.match(html, /Damarys Gallo Mesa/);

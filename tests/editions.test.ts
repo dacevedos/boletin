@@ -5,7 +5,7 @@ import { editions, getEdition, getEditionHref, getPublishedEditions } from "../s
 test("el catálogo publica diciembre antes de noviembre y genera sus enlaces directos", () => {
   assert.deepEqual(getPublishedEditions().map((edition) => edition.id), ["2026-diciembre", "2026-noviembre"]);
   assert.equal(getEditionHref(getPublishedEditions()[0]), "/boletines/2026/diciembre");
-  assert.equal(getEdition("2026", "diciembre")?.sectionCount, 13);
+  assert.equal(getEdition("2026", "diciembre")?.sectionCount, 14);
   assert.equal(getEdition("2026", "noviembre")?.id, "2026-noviembre");
 });
 

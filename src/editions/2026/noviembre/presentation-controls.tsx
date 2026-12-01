@@ -1,4 +1,4 @@
-
+import { VelezMark } from "@/components/brand/velez-mark";
 export function PresentationControls() {
   return (
     <>
@@ -29,7 +29,7 @@ export function PresentationControls() {
 
           </span>
           <span className="deck-logo">
-            {"GTD "}
+            <VelezMark />
             <span>
               {"/ NOV.26"}
             </span>

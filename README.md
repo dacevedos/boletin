@@ -244,7 +244,7 @@ en `src/components/auth/santa/`, junto al componente y el generador de trayector
 ### Boletín
 
 La edición de diciembre tiene su propio diseño en verde pino, vino y dorado,
-una portada SVG original y trece diapositivas: portada, noticias, agenda,
+una portada SVG original y catorce diapositivas: portada, noticias, cierre de proyectos, agenda,
 adviento, libros, dos selecciones musicales, dos selecciones de lugares,
 películas, cumpleaños, memes y cierre.
 Las noticias, las canciones y los lugares incluyen imágenes locales optimizadas
@@ -321,3 +321,15 @@ rangos de video y traversal/symlinks de archivos.
 con configuración y sesiones de prueba locales, sin contactar a Microsoft ni
 utilizar tus secretos. Comprueba páginas, APIs, RSC, imágenes, videos, cookies
 inválidas, sesiones expiradas, cierre de sesión con CSRF y ausencia de configuración.
+
+## Identidad y cierre de proyectos
+
+El monograma VZ de Vélez sustituye el símbolo anterior en el login, el catálogo,
+las cabeceras de las ediciones, los controles de presentación y el icono de la app.
+El trazado proviene de la web oficial y conserva su geometría.
+
+Diciembre incluye «Cierre de Proyectos 2026», agrupado en cuatro gerencias: once
+proyectos, seis terminados y cinco pendientes de finalizar este año. Los estados
+se muestran mediante iconos, texto y color, y la sección forma parte de la
+navegación y de las catorce diapositivas de presentación. Los datos se mantienen
+en el renderizado del servidor, protegidos por la sesión.

@@ -5,13 +5,14 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProp
 import { decemberConfig, decemberSlides } from "./config";
 import { triggerBuffer } from "./calendar-model";
 import { ShootingStar } from "./shooting-star";
+import { VelezMark } from "@/components/brand/velez-mark";
 
 const flakes = Array.from({ length: 36 }, (_, index) => ({
   left: `${(index * 43 + 7) % 100}%`, size: `${7 + (index * 7) % 17}px`,
   duration: `${15 + (index * 11) % 22}s`, delay: `-${((index * 3.7) % 36).toFixed(1)}s`,
   drift: `${(index % 2 ? -1 : 1) * (20 + (index * 13) % 90)}px`, opacity: `${0.2 + (index % 4) * 0.12}`,
 }));
-const nav = [{ id: "diciembre-noticias", label: "Navidad" }, { id: "diciembre-agenda", label: "Agenda" }, { id: "diciembre-adviento", label: "Adviento" }, { id: "diciembre-libros", label: "Libros" }, { id: "diciembre-musica", label: "Música" }, { id: "diciembre-lugares", label: "Lugares" }, { id: "diciembre-peliculas", label: "Películas" }, { id: "diciembre-cumpleanos", label: "Cumpleaños" }, { id: "diciembre-memes", label: "Memes" }];
+const nav = [{ id: "diciembre-noticias", label: "Navidad" }, { id: "diciembre-proyectos", label: "Proyectos" }, { id: "diciembre-agenda", label: "Agenda" }, { id: "diciembre-adviento", label: "Adviento" }, { id: "diciembre-libros", label: "Libros" }, { id: "diciembre-musica", label: "Música" }, { id: "diciembre-lugares", label: "Lugares" }, { id: "diciembre-peliculas", label: "Películas" }, { id: "diciembre-cumpleanos", label: "Cumpleaños" }, { id: "diciembre-memes", label: "Memes" }];
 
 export function DecemberShell({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
@@ -189,7 +190,7 @@ export function DecemberShell({ children }: { children: ReactNode }) {
         {flakes.map((flake, index) => <span key={index} className="dec-flake" style={{ left: flake.left, "--dec-size": flake.size, "--dec-duration": flake.duration, "--dec-delay": flake.delay, "--dec-drift": flake.drift, "--dec-opacity": flake.opacity } as CSSProperties}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"><path d="M12 2v20M3.34 7l17.32 10M3.34 17l17.32-10M9 5l3 3 3-3M9 19l3-3 3 3M4.6 10.3l4.1-1.1-1.1-4.1m11.8 8.6-4.1 1.1 1.1 4.1M7.6 18.9l1.1-4.1-4.1-1.1m11.8-8.6-1.1 4.1 4.1 1.1" /></svg></span>)}
       </div>
       <header className="dec-header" hidden={presenting}>
-        <div className="dec-header-inner"><Link href="/" className="dec-brand" aria-label="Volver al catálogo de boletines"><span>gtd.</span><span>Boletín<span className="dec-brand-month">Diciembre / 2026</span></span></Link>
+        <div className="dec-header-inner"><Link href="/" className="dec-brand" aria-label="Vélez, volver al catálogo de boletines"><span><VelezMark /></span><span>Boletín<span className="dec-brand-month">Diciembre / 2026</span></span></Link>
           <nav aria-label="Secciones de diciembre">{nav.map((item) => <a href={`#${item.id}`} key={item.id} aria-current={readingSection === item.id || readingSection === `${item.id}-b` ? "location" : undefined}>{item.label}</a>)}</nav>
           <button className="dec-snow-toggle" type="button" aria-pressed={snow} onClick={toggleSnow} aria-label={snow ? "Desactivar nieve" : "Activar nieve"}><span aria-hidden="true">❄</span><span>Nieve {snow ? "activada" : "desactivada"}</span></button>
         </div>
@@ -198,7 +199,7 @@ export function DecemberShell({ children }: { children: ReactNode }) {
       <footer className="dec-footer" hidden={presenting}><Link href="/">Todas las ediciones</Link><p>Gerencia de Transformación Digital</p><span>Diciembre 2026 · Hecho para compartir</span></footer>
       {unlocked && !presenting && <button type="button" ref={launch} className="dec-launch" onClick={start}><span aria-hidden="true">▷</span> Iniciar presentación</button>}
       {presenting && <div className="dec-deck" role="region" aria-label="Controles de presentación">
-        <div className="dec-deck-top"><span className="dec-deck-brand">gtd. <span>DIC / 26</span></span><p aria-live="polite" aria-atomic="true">{decemberSlides[active].title}<span className="dec-sr-only">. Diapositiva {active + 1} de {decemberSlides.length}.</span></p><button ref={exit} type="button" onClick={finish} className="dec-deck-exit">Salir <span aria-hidden="true">×</span></button></div>
+        <div className="dec-deck-top"><span className="dec-deck-brand"><VelezMark /><span>DIC / 26</span></span><p aria-live="polite" aria-atomic="true">{decemberSlides[active].title}<span className="dec-sr-only">. Diapositiva {active + 1} de {decemberSlides.length}.</span></p><button ref={exit} type="button" onClick={finish} className="dec-deck-exit">Salir <span aria-hidden="true">×</span></button></div>
         <div className="dec-deck-bottom"><div className="dec-deck-dots" role="group" aria-label="Seleccionar diapositiva">{decemberSlides.map((slide, index) => <button key={slide.id} type="button" aria-label={`Diapositiva ${index + 1}: ${slide.title}`} aria-pressed={active === index} onClick={() => { elapsed.current = 0; setActive(index); }} />)}</div><div className="dec-deck-controls"><span className="dec-deck-count">{String(active + 1).padStart(2, "0")} <span>/ {String(decemberSlides.length).padStart(2, "0")}</span></span>
           <button type="button" onClick={() => move(-1)} disabled={active === 0} aria-label="Diapositiva anterior" title="Anterior: flecha izquierda">‹</button>
           <button type="button" onClick={togglePaused} aria-label={paused ? "Reanudar avance automático" : "Pausar avance automático"} title="Pausar o reanudar"><span aria-hidden="true">{paused ? "▷" : "Ⅱ"}</span></button>

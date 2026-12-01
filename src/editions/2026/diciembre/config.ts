@@ -10,6 +10,7 @@ export const decemberConfig = {
 export const decemberSlides = [
   { id: "diciembre-inicio", title: "Diciembre para compartir" },
   { id: "diciembre-noticias", title: "La ciudad se enciende" },
+  { id: "diciembre-proyectos", title: "Cierre de Proyectos 2026" },
   { id: "diciembre-agenda", title: "Un diciembre lleno de planes" },
   { id: "diciembre-adviento", title: "Nuestro calendario de adviento" },
   { id: "diciembre-libros", title: "Historias para regalarte" },

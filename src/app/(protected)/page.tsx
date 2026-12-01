@@ -4,6 +4,7 @@ import { SeasonalSnow } from "@/components/catalogue/seasonal-snow";
 import { getPublishedEditions } from "@/content/editions";
 import { requireSession } from "@/lib/session";
 import { SignOutButton } from "@/components/auth/sign-out-button";
+import { VelezMark } from "@/components/brand/velez-mark";
 
 export default async function HomePage() {
   await requireSession("/");
@@ -21,8 +22,8 @@ export default async function HomePage() {
       <a href="#ediciones" className="fixed top-4 left-4 z-50 -translate-y-24 rounded-lg bg-[#202124] px-4 py-3 text-white focus:translate-y-0">Ir a las ediciones</a>
       <header className="border-b border-[#2021240a] bg-white/45 backdrop-blur-xl">
         <div className="mx-auto flex min-h-20 max-w-6xl items-center justify-between gap-5 px-6 sm:px-10">
-          <Link href="/" aria-label="Boletín GTD, inicio" className="flex items-center gap-3.5 no-underline">
-            <span aria-hidden="true" className="grid size-10 place-items-center rounded-[11px] bg-[#202124] text-[0.8rem] font-semibold tracking-[-0.07em] text-white">gtd.</span>
+          <Link href="/" aria-label="Boletines Vélez, inicio" className="flex items-center gap-3.5 no-underline">
+            <span aria-hidden="true" className="grid size-10 place-items-center rounded-[11px] bg-[#202124] text-white"><VelezMark /></span>
             <span className="text-base font-medium tracking-[-0.025em] text-[#202124]">Boletín</span>
           </Link>
           <div className="flex items-center gap-3 sm:gap-5">

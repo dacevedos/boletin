@@ -1,16 +1,12 @@
 import Link from "next/link";
+import { VelezMark } from "@/components/brand/velez-mark";
 
 export function EditionHeader() {
   return (
     <header className="site-header" id="siteHeader">
       <div className="container header-inner">
-        <Link className="site-brand" href="/" aria-label="Boletines GTD, todas las ediciones">
-          <span className="brand-symbol">
-            {"g"}
-            <span>
-              {"."}
-            </span>
-          </span>
+        <Link className="site-brand" href="/" aria-label="Vélez, todas las ediciones">
+          <span className="brand-symbol"><VelezMark /></span>
           <span className="brand-name">
             {"boletín"}
             <span>

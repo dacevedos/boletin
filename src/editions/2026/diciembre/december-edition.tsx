@@ -7,6 +7,7 @@ import { ChristmasCountdown } from "./christmas-countdown";
 import { DecemberCalendar } from "./december-calendar";
 import { DecemberIcon } from "./december-icon";
 import { DecemberShell } from "./december-shell";
+import { ClosingProjects } from "./closing-projects";
 import { MemeVideo } from "./meme-video";
 import { AdventCalendar } from "./advent-calendar";
 import { adventActivities } from "./advent-data";
@@ -50,6 +51,8 @@ export default function DecemberEdition({ datePreview = null }: EditionRenderPro
           <p className="dec-source-note">Noticias y programación consultadas en fuentes oficiales el 30 de noviembre de 2026.</p>
         </div>
       </section>
+
+      <ClosingProjects />
 
       <section className="dec-section dec-agenda-section dec-slide" id="diciembre-agenda" data-december-slide>
         <div className="dec-container"><SectionHeading eyebrow="HAZLE ESPACIO A LO BUENO" title="Un diciembre lleno de planes." description="Guarda una fecha para salir, celebrar o simplemente encontrarte con los tuyos." /><DecemberCalendar events={decemberEvents} today={today} /></div>

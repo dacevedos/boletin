@@ -225,8 +225,8 @@
 .december-edition[data-presenting="true"] .dec-closing-link, .december-edition[data-presenting="true"] .dec-closing-signature { margin-top: 20px; }
 .december-edition .dec-deck { position: absolute; inset: 0; z-index: 60; pointer-events: none; color: #f2eddf; }
 .december-edition .dec-deck-top { position: absolute; inset: 0 0 auto; height: 68px; display: flex; align-items: center; gap: 25px; padding: 0 32px; background: #0b3028; pointer-events: auto; border-bottom: 1px solid #c8cda425; }
-.december-edition .dec-deck-brand { font: 400 1.6rem/1 Georgia, serif; white-space: nowrap; }
-.december-edition .dec-deck-brand > span { font: 400 .65rem/1.4 "Avenir Next", sans-serif; letter-spacing: .08em; color: #cfbd93; margin-left: 15px; }
+.december-edition .dec-deck-brand { display: inline-flex; align-items: center; gap: 12px; color: #e8cf98; white-space: nowrap; }
+.december-edition .dec-deck-brand > span { font: 400 .65rem/1.4 "Avenir Next", sans-serif; letter-spacing: .08em; color: #cfbd93; }
 .december-edition .dec-deck-top > p { font-size: .85rem; color: #d3dccb; }
 .december-edition .dec-deck-exit { margin-left: auto; color: #e7e8d7; background: transparent; border: 1px solid #b1bf9e5c; padding: 6px 14px; border-radius: 5px; font-size: .85rem; display: flex; gap: 16px; align-items: center; }
 .december-edition .dec-deck-bottom { position: absolute; inset: auto 0 30px; height: 78px; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; background: #0b3028; pointer-events: auto; }
@@ -597,4 +597,57 @@
 @media (max-width: 720px) {
   .december-edition[data-presenting="true"] .dec-meme-card-video { grid-template-columns: 1fr; }
   .december-edition[data-presenting="true"] .dec-meme-video { height: 360px; }
+}
+
+/* Cierre del año: estados reportados por cada gerencia. */
+.december-edition .dec-projects-section { background: radial-gradient(ellipse at 90% 5%, #dcc18a21, transparent 45%), #f5f4ec; border-block: 1px solid #203d3314; }
+.december-edition .dec-project-totals { display: flex; flex-wrap: wrap; gap: 24px 48px; margin: 0 0 30px; padding: 0 0 24px; border-bottom: 1px solid #203d3321; }
+.december-edition .dec-project-totals > div { display: flex; align-items: center; gap: 12px; }
+.december-edition .dec-project-totals dt { max-width: 160px; color: #536359; font-size: .8rem; line-height: 1.4; }
+.december-edition .dec-project-totals dd { order: -1; margin: 0; color: #203d33; font: 400 2.4rem/1 Georgia, serif; font-variant-numeric: tabular-nums; }
+.december-edition .dec-project-total-completed dd { color: #2d6b47; }
+.december-edition .dec-project-total-pending dd { color: #93661f; }
+.december-edition .dec-project-groups { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); grid-template-areas: "general marketing" "finance marketing" "digital marketing"; gap: 18px; align-items: start; }
+.december-edition .dec-project-group { min-width: 0; overflow: hidden; background: #fffefa; border: 1px solid #cbd2c3; border-radius: 9px; padding: 20px 22px 10px; }
+.december-edition .dec-project-group-general { grid-area: general; }
+.december-edition .dec-project-group-marketing { grid-area: marketing; }
+.december-edition .dec-project-group-finance { grid-area: finance; }
+.december-edition .dec-project-group-digital { grid-area: digital; }
+.december-edition .dec-project-group > header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 13px; border-bottom: 1px solid #d7ddcf; }
+.december-edition .dec-project-group h3 { font-size: .9rem; font-weight: 600; line-height: 1.4; }
+.december-edition .dec-project-group > header > span { color: #8b7851; font: 400 1.35rem/1 Georgia, serif; }
+.december-edition .dec-project-group ul { list-style: none; padding: 0; margin: 0; }
+.december-edition .dec-project-group li { display: grid; grid-template-columns: 21px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 14px 0; border-bottom: 1px solid #e4e7df; }
+.december-edition .dec-project-group li:last-child { border-bottom: 0; }
+.december-edition .dec-project-indicator { display: flex; color: #37754f; }
+.december-edition .dec-project-indicator svg { width: 21px; height: 21px; }
+.december-edition .dec-project-copy h4 { color: #234737; font-size: .9rem; font-weight: 600; line-height: 1.45; overflow-wrap: break-word; }
+.december-edition .dec-project-copy p { margin-top: 3px; color: #657267; font-size: .8rem; line-height: 1.5; }
+.december-edition .dec-project-status { padding: 4px 8px; border: 1px solid #c6dbc6; border-radius: 4px; background: #edf4e9; color: #2c623e; font-size: .65rem; font-weight: 600; white-space: nowrap; }
+.december-edition [data-project-status="pending"] .dec-project-indicator { color: #9a6b23; }
+.december-edition [data-project-status="pending"] .dec-project-status { border-color: #e5d7b3; background: #faf2df; color: #87601f; }
+.december-edition[data-presenting="true"] .dec-projects-section .dec-section-heading { margin-bottom: 14px; }
+.december-edition[data-presenting="true"] .dec-projects-section .dec-section-heading h2 { max-width: none; font-size: clamp(1.7rem, 3vw, 2.4rem); }
+.december-edition[data-presenting="true"] .dec-projects-section .dec-section-description { display: none; }
+.december-edition[data-presenting="true"] .dec-project-totals { gap: 32px; margin-bottom: 14px; padding-bottom: 12px; }
+.december-edition[data-presenting="true"] .dec-project-totals dd { font-size: 1.8rem; }
+.december-edition[data-presenting="true"] .dec-project-totals dt { font-size: .75rem; }
+.december-edition[data-presenting="true"] .dec-project-groups { gap: 10px; }
+.december-edition[data-presenting="true"] .dec-project-group { padding: 10px 15px 3px; }
+.december-edition[data-presenting="true"] .dec-project-group > header { padding-bottom: 7px; }
+.december-edition[data-presenting="true"] .dec-project-group h3 { font-size: .8rem; }
+.december-edition[data-presenting="true"] .dec-project-group li { gap: 8px; padding-block: 8px; }
+.december-edition[data-presenting="true"] .dec-project-copy h4 { font-size: .8rem; line-height: 1.3; }
+.december-edition[data-presenting="true"] .dec-project-copy p { font-size: .75rem; line-height: 1.3; margin-top: 2px; }
+.december-edition[data-presenting="true"] .dec-project-status { font-size: .6rem; padding: 3px 6px; }
+@media (max-width: 720px) {
+  .december-edition .dec-project-totals { gap: 20px; }
+  .december-edition .dec-project-totals dt { font-size: .75rem; max-width: 105px; }
+  .december-edition .dec-project-totals dd { font-size: 2rem; }
+  .december-edition .dec-project-groups { grid-template-columns: minmax(0, 1fr); grid-template-areas: "general" "marketing" "finance" "digital"; }
+  .december-edition .dec-project-group { padding-inline: 17px; }
+  .december-edition .dec-project-group li { gap: 8px; }
+  .december-edition .dec-project-status { font-size: .6rem; padding: 3px 6px; }
+  .december-edition[data-presenting="true"] .dec-project-groups { grid-template-columns: minmax(0, 1fr); }
+  .december-edition[data-presenting="true"] .dec-project-totals { gap: 14px; }
 }
