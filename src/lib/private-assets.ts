@@ -8,10 +8,17 @@ const mediaTypes: Record<string, string> = {
   ".webp": "image/webp", ".mp4": "video/mp4", ".webm": "video/webm",
 };
 
-export async function openPrivateAsset(segments: string[], root = resolve(process.cwd(), "private/assets")) {
+/** La misma clave relativa se utiliza en el disco local y en el bucket privado. */
+export function privateAssetPath(segments: string[]) {
   if (!segments.length || segments.some((part) => !part || part.startsWith(".") || /[\\/%\u0000-\u001f\u007f]/.test(part))) return null;
   const mime = mediaTypes[extname(segments[segments.length - 1]).toLowerCase()];
   if (!mime) return null;
+  return { key: segments.join("/"), mime, name: segments[segments.length - 1] };
+}
+
+export async function openPrivateAsset(segments: string[], root = resolve(process.cwd(), "private/assets")) {
+  const assetPath = privateAssetPath(segments);
+  if (!assetPath) return null;
   try {
     const rootPath = await realpath(root);
     const path = await realpath(resolve(rootPath, ...segments));
@@ -20,7 +27,7 @@ export async function openPrivateAsset(segments: string[], root = resolve(proces
     try {
       const stat = await handle.stat();
       if (!stat.isFile()) { await handle.close(); return null; }
-      return { handle, size: stat.size, mime, name: segments[segments.length - 1] };
+      return { handle, size: stat.size, mime: assetPath.mime, name: assetPath.name };
     } catch (error) {
       await handle.close();
       throw error;
