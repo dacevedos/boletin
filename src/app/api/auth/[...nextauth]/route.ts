@@ -8,7 +8,12 @@ function unavailable() {
 }
 
 export async function GET(request: NextRequest) {
-  return getAuthSettings() ? handlers.GET(request) : unavailable();
+  if (!getAuthSettings()) return unavailable();
+  const response = await handlers.GET(request);
+  // Consultar la sesión (foco, otras pestañas) no debe reponer una cookie
+  // después de que otra petición haya completado el cierre de sesión.
+  if (request.nextUrl.pathname === "/api/auth/session") response.headers.delete("set-cookie");
+  return response;
 }
 
 export async function POST(request: NextRequest) {

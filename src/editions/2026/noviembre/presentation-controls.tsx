@@ -1,4 +1,4 @@
-import { VelezMark } from "@/components/brand/velez-mark";
+import { GtdMark } from "@/components/brand/gtd-mark";
 export function PresentationControls() {
   return (
     <>
@@ -29,7 +29,7 @@ export function PresentationControls() {
 
           </span>
           <span className="deck-logo">
-            <VelezMark />
+            <GtdMark />
             <span>
               {"/ NOV.26"}
             </span>
@@ -37,6 +37,7 @@ export function PresentationControls() {
           <strong id="slideName">
             {"Hola, noviembre"}
           </strong>
+          <select id="slideSelect" className="deck-sections" aria-label="Ir a una sección" defaultValue="0" />
         </div>
         <time className="live-clock presentation-clock" id="deckClock" aria-label="Hora actual de Medellín">
           <span className="clock-pulse">

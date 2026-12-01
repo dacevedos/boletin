@@ -33,11 +33,17 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
   try {
     // Auth.js puede inicializar este wrapper de forma asíncrona con configuración lazy.
     const handler = await authenticatedProxy;
-    return await handler(request, event);
+    const response = await handler(request, event);
+    if (!response) return denied(request, true);
+    // La comprobación es de solo lectura. Renovar aquí la cookie puede restaurar
+    // la sesión que una Server Action o una petición concurrente acaba de cerrar.
+    response.headers.delete("set-cookie");
+    response.headers.delete("x-middleware-set-cookie");
+    return response;
   } catch {
     return denied(request, true);
   }
 }
 
 // Incluye rutas con extensiones, APIs, recursos y peticiones RSC/prefetch.
-export const config = { matcher: ["/((?!_next/static/|_next/webpack-hmr$).*)"] };
+export const config = { matcher: ["/:path*"] };

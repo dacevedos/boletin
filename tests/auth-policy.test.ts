@@ -54,7 +54,7 @@ test("las redirecciones de retorno no permiten salir de la aplicación ni crear 
 
 test("las excepciones públicas no incluyen APIs de negocio, datos ni archivos multimedia", () => {
   for (const path of ["/login", "/api/auth/session", "/api/auth/callback/microsoft-entra-id", "/icon.svg"]) assert.equal(isPublicAuthPath(path), true);
-  for (const path of ["/", "/boletines/2026/noviembre", "/assets/photo.jpg", "/api/authentication", "/api/users", "/report.pdf", "/_next/data/build/home.json", "/_next/image"]) {
+  for (const path of ["/", "/boletines/2026/noviembre", "/assets/photo.jpg", "/api/authentication", "/api/auth/private", "/api/auth/callback/other-provider", "/api/users", "/report.pdf", "/_next/data/build/home.json", "/_next/image"]) {
     assert.equal(isPublicAuthPath(path), false, path);
     assert.equal(isFrameworkAsset(path), false, path);
   }

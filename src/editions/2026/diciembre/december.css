@@ -29,14 +29,18 @@
 .december-edition .dec-container { width: min(100% - 96px, 1200px); margin-inline: auto; }
 .december-edition .dec-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid #ffffff1c; background: #113e32f5; color: #fff; backdrop-filter: blur(16px); }
 .december-edition .dec-header-inner { width: min(100% - 96px, 1320px); min-height: 86px; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
-.december-edition .dec-brand { display: flex; align-items: center; gap: 13px; line-height: 1.25; }
+.december-edition .dec-brand { display: flex; align-items: center; gap: 13px; line-height: 1.25; flex-shrink: 0; }
 .december-edition .dec-brand > span:first-child { display: grid; place-items: center; width: 45px; height: 45px; border: 1px solid #e0c79366; border-radius: 50%; font-size: 1.35rem; font-weight: 600; letter-spacing: -.09em; color: #f0ddae; }
 .december-edition .dec-brand > span:last-child { font-size: .95rem; font-weight: 600; }
 .december-edition .dec-brand-month { display: block; margin-top: 5px; color: #c4d0bd; font-size: .75rem; font-weight: 400; letter-spacing: .02em; }
-.december-edition .dec-header nav { display: flex; gap: 25px; align-items: center; }
+.december-edition .dec-header nav { display: flex; gap: 20px; align-items: center; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.december-edition .dec-header nav a { flex-shrink: 0; }
+.december-edition .dec-sign-out { position: relative; flex-shrink: 0; }
+.december-edition .dec-sign-out button { display: grid; place-items: center; width: 39px; height: 39px; padding: 0; border: 1px solid #e7d8b340; border-radius: 50%; color: #e8eedf; background: transparent; }
+.december-edition .dec-sign-out p { position: absolute; top: 100%; right: 0; min-width: 220px; padding: 12px; border-radius: 6px; color: #822f43; background: #fff; font-size: .8rem; }
 .december-edition .dec-header nav a { font-size: .875rem; color: #e1e7db; padding-block: 10px; transition: color .2s; }
 .december-edition .dec-header nav a:hover { color: #f0cf8d; }
-.december-edition .dec-snow-toggle { display: flex; align-items: center; gap: 8px; border: 1px solid #e7d8b340; border-radius: 30px; background: transparent; color: #e8eedf; padding: 8px 13px; font-size: .875rem; }
+.december-edition .dec-snow-toggle { display: flex; flex-shrink: 0; align-items: center; gap: 8px; border: 1px solid #e7d8b340; border-radius: 30px; background: transparent; color: #e8eedf; padding: 8px 13px; font-size: .875rem; }
 .december-edition .dec-snow-toggle > span:first-child { font-size: 1.1rem; line-height: 1; }
 .december-edition .dec-slide { scroll-margin-top: 85px; }
 .december-edition .dec-hero { position: relative; overflow: hidden; background: var(--dec-pine); color: #f6f4e8; }
@@ -228,6 +232,8 @@
 .december-edition .dec-deck-brand { display: inline-flex; align-items: center; gap: 12px; color: #e8cf98; white-space: nowrap; }
 .december-edition .dec-deck-brand > span { font: 400 .65rem/1.4 "Avenir Next", sans-serif; letter-spacing: .08em; color: #cfbd93; }
 .december-edition .dec-deck-top > p { font-size: .85rem; color: #d3dccb; }
+.december-edition .dec-deck-sections { min-width: 0; max-width: min(55vw, 440px); padding: 7px 10px; color: #e4e8dc; background: #173e32; border: 1px solid #b1bf9e5c; border-radius: 5px; font: inherit; font-size: .85rem; }
+.december-edition .dec-deck-sections:focus-visible { outline: 2px solid #e1c78d; outline-offset: 3px; }
 .december-edition .dec-deck-exit { margin-left: auto; color: #e7e8d7; background: transparent; border: 1px solid #b1bf9e5c; padding: 6px 14px; border-radius: 5px; font-size: .85rem; display: flex; gap: 16px; align-items: center; }
 .december-edition .dec-deck-bottom { position: absolute; inset: auto 0 30px; height: 78px; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; background: #0b3028; pointer-events: auto; }
 .december-edition .dec-deck-dots { display: flex; gap: 3px; }
@@ -275,6 +281,7 @@
   .december-edition .dec-header nav::-webkit-scrollbar { display: none; }
   .december-edition .dec-header nav a { font-size: .8rem; white-space: nowrap; }
   .december-edition .dec-snow-toggle { margin-left: auto; }
+  .december-edition .dec-sign-out { margin-left: 10px; }
   .december-edition .dec-slide { scroll-margin-top: 118px; }
   .december-edition .dec-hero-inner { grid-template-columns: 1fr; padding-top: 42px; gap: 40px; }
   .december-edition .dec-hero h1 { margin-top: 20px; font-size: clamp(3.5rem, 11.5vw, 5rem); }

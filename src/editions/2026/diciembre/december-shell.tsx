@@ -5,7 +5,9 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProp
 import { decemberConfig, decemberSlides } from "./config";
 import { triggerBuffer } from "./calendar-model";
 import { ShootingStar } from "./shooting-star";
-import { VelezMark } from "@/components/brand/velez-mark";
+import { GtdMark } from "@/components/brand/gtd-mark";
+import { SignOutButton } from "@/components/auth/sign-out-button";
+import { enterFullscreen, exitFullscreen, fullscreenElement } from "@/lib/fullscreen";
 
 const flakes = Array.from({ length: 36 }, (_, index) => ({
   left: `${(index * 43 + 7) % 100}%`, size: `${7 + (index * 7) % 17}px`,
@@ -21,6 +23,7 @@ export function DecemberShell({ children }: { children: ReactNode }) {
   const elapsed = useRef(0);
   const previousScroll = useRef(0);
   const previousFocus = useRef<HTMLElement | null>(null);
+  const touch = useRef<{ x: number; y: number } | null>(null);
   const wasFullscreen = useRef(false);
   const intentionalFullscreenExit = useRef(false);
   const [snow, setSnow] = useState(true);
@@ -53,7 +56,7 @@ export function DecemberShell({ children }: { children: ReactNode }) {
     try { setSnow(localStorage.getItem("december-snow") !== "off"); } catch { /* La nieve funciona sin almacenamiento. */ }
     const visibility = () => setVisible(!document.hidden);
     const full = () => {
-      const current = document.fullscreenElement === root.current;
+      const current = fullscreenElement() === root.current;
       setFullscreen(current);
       if (wasFullscreen.current && !current && !intentionalFullscreenExit.current) setPresenting(false);
       wasFullscreen.current = current;
@@ -62,7 +65,8 @@ export function DecemberShell({ children }: { children: ReactNode }) {
     visibility();
     document.addEventListener("visibilitychange", visibility);
     document.addEventListener("fullscreenchange", full);
-    return () => { document.removeEventListener("visibilitychange", visibility); document.removeEventListener("fullscreenchange", full); };
+    document.addEventListener("webkitfullscreenchange", full);
+    return () => { document.removeEventListener("visibilitychange", visibility); document.removeEventListener("fullscreenchange", full); document.removeEventListener("webkitfullscreenchange", full); };
   }, []);
 
   const move = useCallback((offset: number) => {
@@ -72,12 +76,11 @@ export function DecemberShell({ children }: { children: ReactNode }) {
 
   const toggleFullscreen = useCallback(async () => {
     try {
-      if (document.fullscreenElement) {
+      if (fullscreenElement()) {
         intentionalFullscreenExit.current = true;
-        await document.exitFullscreen();
+        await exitFullscreen();
       }
-      else if (root.current?.requestFullscreen) await root.current.requestFullscreen();
-      else setNotice("La presentación ocupa la ventana. La pantalla completa no está disponible en este navegador.");
+      else if (!root.current || !await enterFullscreen(root.current)) setNotice("La presentación ocupa la ventana. La pantalla completa no está disponible en este navegador.");
     } catch { setNotice("Puedes continuar la presentación en esta ventana."); }
   }, []);
 
@@ -85,7 +88,7 @@ export function DecemberShell({ children }: { children: ReactNode }) {
     setPresenting(false);
     setNotice("");
     intentionalFullscreenExit.current = true;
-    if (document.fullscreenElement === root.current) void document.exitFullscreen().catch(() => {});
+    if (fullscreenElement() === root.current) void exitFullscreen().catch(() => {});
   }, []);
 
   const togglePaused = useCallback(() => {
@@ -106,6 +109,8 @@ export function DecemberShell({ children }: { children: ReactNode }) {
       if (presenting) {
         if (["ArrowRight", "ArrowDown", "PageDown"].includes(event.key)) { event.preventDefault(); move(1); }
         if (["ArrowLeft", "ArrowUp", "PageUp"].includes(event.key)) { event.preventDefault(); move(-1); }
+        if (event.key === "Home") { event.preventDefault(); elapsed.current = 0; setActive(0); }
+        if (event.key === "End") { event.preventDefault(); elapsed.current = 0; setActive(decemberSlides.length - 1); }
         if (event.key === " " && !(target instanceof Element && target.closest("button, a, summary"))) { event.preventDefault(); togglePaused(); }
         if (event.key.toLowerCase() === "f") { event.preventDefault(); void toggleFullscreen(); }
         if (event.key === "Escape") { event.preventDefault(); finish(); }
@@ -122,8 +127,12 @@ export function DecemberShell({ children }: { children: ReactNode }) {
 
   useLayoutEffect(() => {
     const sections = root.current?.querySelectorAll<HTMLElement>("[data-december-slide]");
-    sections?.forEach((section, index) => { section.hidden = presenting && index !== active; });
-    return () => { sections?.forEach((section) => { section.hidden = false; }); };
+    sections?.forEach((section, index) => {
+      section.hidden = presenting && index !== active;
+      section.inert = presenting && index !== active;
+      if (presenting && index === active) section.scrollTop = 0;
+    });
+    return () => { sections?.forEach((section) => { section.hidden = false; section.inert = false; }); };
   }, [presenting, active]);
 
   useEffect(() => {
@@ -148,11 +157,11 @@ export function DecemberShell({ children }: { children: ReactNode }) {
       root.current?.style.setProperty("--dec-progress", String(elapsed.current / decemberConfig.slideDuration));
       if (elapsed.current >= decemberConfig.slideDuration) {
         if (active === decemberSlides.length - 1) setPaused(true);
-        else { elapsed.current = 0; setActive(active + 1); }
+        else move(1);
       }
     }, 100);
     return () => window.clearInterval(timer);
-  }, [presenting, paused, active, visible]);
+  }, [presenting, paused, active, visible, move]);
 
   useEffect(() => { elapsed.current = 0; root.current?.style.setProperty("--dec-progress", "0"); }, [active, presenting]);
 
@@ -164,6 +173,10 @@ export function DecemberShell({ children }: { children: ReactNode }) {
     setPaused(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     setNotice("");
     setPresenting(true);
+    // La solicitud sale del mismo clic que inicia la presentación.
+    if (root.current) void enterFullscreen(root.current).then((enabled) => {
+      if (!enabled) setNotice("La presentación ocupa la ventana. Puedes usar las flechas para avanzar.");
+    }).catch(() => setNotice("El navegador no permitió pantalla completa. Puedes continuar en esta ventana o pulsar ⛶."));
   }
 
   function toggleSnow() {
@@ -175,6 +188,19 @@ export function DecemberShell({ children }: { children: ReactNode }) {
 
   return (
     <div ref={root} className="december-edition" data-edition="2026-diciembre" data-presenting={presenting} data-page-visible={visible}
+      onTouchStart={(event) => {
+        touch.current = null;
+        if (!presenting || event.touches.length !== 1 || (event.target instanceof Element && event.target.closest("button, a, input, select, video"))) return;
+        touch.current = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+      }}
+      onTouchEnd={(event) => {
+        const start = touch.current;
+        touch.current = null;
+        if (!presenting || !start || !event.changedTouches.length) return;
+        const dx = event.changedTouches[0].clientX - start.x;
+        const dy = event.changedTouches[0].clientY - start.y;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) move(dx < 0 ? 1 : -1);
+      }}
       onClickCapture={(event) => {
         if (!presenting || !(event.target instanceof Element)) return;
         const anchor = event.target.closest<HTMLAnchorElement>('a[href^="#diciembre-"]');
@@ -190,16 +216,17 @@ export function DecemberShell({ children }: { children: ReactNode }) {
         {flakes.map((flake, index) => <span key={index} className="dec-flake" style={{ left: flake.left, "--dec-size": flake.size, "--dec-duration": flake.duration, "--dec-delay": flake.delay, "--dec-drift": flake.drift, "--dec-opacity": flake.opacity } as CSSProperties}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"><path d="M12 2v20M3.34 7l17.32 10M3.34 17l17.32-10M9 5l3 3 3-3M9 19l3-3 3 3M4.6 10.3l4.1-1.1-1.1-4.1m11.8 8.6-4.1 1.1 1.1 4.1M7.6 18.9l1.1-4.1-4.1-1.1m11.8-8.6-1.1 4.1 4.1 1.1" /></svg></span>)}
       </div>
       <header className="dec-header" hidden={presenting}>
-        <div className="dec-header-inner"><Link href="/" className="dec-brand" aria-label="Vélez, volver al catálogo de boletines"><span><VelezMark /></span><span>Boletín<span className="dec-brand-month">Diciembre / 2026</span></span></Link>
+        <div className="dec-header-inner"><Link href="/" className="dec-brand" aria-label="GTD, volver al catálogo de boletines"><span><GtdMark /></span><span>Boletín<span className="dec-brand-month">Diciembre / 2026</span></span></Link>
           <nav aria-label="Secciones de diciembre">{nav.map((item) => <a href={`#${item.id}`} key={item.id} aria-current={readingSection === item.id || readingSection === `${item.id}-b` ? "location" : undefined}>{item.label}</a>)}</nav>
           <button className="dec-snow-toggle" type="button" aria-pressed={snow} onClick={toggleSnow} aria-label={snow ? "Desactivar nieve" : "Activar nieve"}><span aria-hidden="true">❄</span><span>Nieve {snow ? "activada" : "desactivada"}</span></button>
+          <SignOutButton compact className="dec-sign-out" />
         </div>
       </header>
       <main className="dec-main" aria-label={presenting ? "Diapositivas del boletín de diciembre" : "Boletín de diciembre de 2026"}>{children}</main>
       <footer className="dec-footer" hidden={presenting}><Link href="/">Todas las ediciones</Link><p>Gerencia de Transformación Digital</p><span>Diciembre 2026 · Hecho para compartir</span></footer>
       {unlocked && !presenting && <button type="button" ref={launch} className="dec-launch" onClick={start}><span aria-hidden="true">▷</span> Iniciar presentación</button>}
       {presenting && <div className="dec-deck" role="region" aria-label="Controles de presentación">
-        <div className="dec-deck-top"><span className="dec-deck-brand"><VelezMark /><span>DIC / 26</span></span><p aria-live="polite" aria-atomic="true">{decemberSlides[active].title}<span className="dec-sr-only">. Diapositiva {active + 1} de {decemberSlides.length}.</span></p><button ref={exit} type="button" onClick={finish} className="dec-deck-exit">Salir <span aria-hidden="true">×</span></button></div>
+        <div className="dec-deck-top"><span className="dec-deck-brand"><GtdMark /><span>DIC / 26</span></span><select className="dec-deck-sections" aria-label="Ir a una sección" value={active} onChange={(event) => { elapsed.current = 0; setActive(Number(event.target.value)); }}>{decemberSlides.map((slide, index) => <option key={slide.id} value={index}>{index + 1}. {slide.title}</option>)}</select><p className="dec-sr-only" aria-live="polite" aria-atomic="true">{decemberSlides[active].title}. Diapositiva {active + 1} de {decemberSlides.length}.</p><button ref={exit} type="button" onClick={finish} className="dec-deck-exit">Salir <span aria-hidden="true">×</span></button></div>
         <div className="dec-deck-bottom"><div className="dec-deck-dots" role="group" aria-label="Seleccionar diapositiva">{decemberSlides.map((slide, index) => <button key={slide.id} type="button" aria-label={`Diapositiva ${index + 1}: ${slide.title}`} aria-pressed={active === index} onClick={() => { elapsed.current = 0; setActive(index); }} />)}</div><div className="dec-deck-controls"><span className="dec-deck-count">{String(active + 1).padStart(2, "0")} <span>/ {String(decemberSlides.length).padStart(2, "0")}</span></span>
           <button type="button" onClick={() => move(-1)} disabled={active === 0} aria-label="Diapositiva anterior" title="Anterior: flecha izquierda">‹</button>
           <button type="button" onClick={togglePaused} aria-label={paused ? "Reanudar avance automático" : "Pausar avance automático"} title="Pausar o reanudar"><span aria-hidden="true">{paused ? "▷" : "Ⅱ"}</span></button>

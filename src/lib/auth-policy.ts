@@ -1,6 +1,13 @@
-/** Solo las rutas necesarias para establecer una sesión son públicas. */
+const publicAuthPaths = new Set([
+  "/login", "/icon.svg", "/favicon.ico",
+  "/api/auth/providers", "/api/auth/session", "/api/auth/csrf",
+  "/api/auth/signin", "/api/auth/signout", "/api/auth/error",
+  "/api/auth/signin/microsoft-entra-id", "/api/auth/callback/microsoft-entra-id",
+]);
+
+/** Lista cerrada: cualquier página, API o archivo nuevo exige sesión por defecto. */
 export function isPublicAuthPath(pathname: string) {
-  return pathname === "/login" || pathname === "/api/auth" || pathname.startsWith("/api/auth/") || pathname === "/icon.svg" || pathname === "/favicon.ico";
+  return publicAuthPaths.has(pathname);
 }
 
 export function isFrameworkAsset(pathname: string) {
@@ -25,7 +32,7 @@ export function safeCallbackPath(value: unknown): string {
     }
     const url = new URL(value, "https://internal.invalid");
     const decodedPath = new URL(decoded, "https://internal.invalid");
-    if (url.origin !== "https://internal.invalid" || decodedPath.origin !== url.origin || isPublicAuthPath(decodedPath.pathname)) return "/";
+    if (url.origin !== "https://internal.invalid" || decodedPath.origin !== url.origin || isPublicAuthPath(decodedPath.pathname) || decodedPath.pathname === "/api/auth" || decodedPath.pathname.startsWith("/api/auth/")) return "/";
     return `${url.pathname}${url.search}${url.hash}`;
   } catch {
     return "/";

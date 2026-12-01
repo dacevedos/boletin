@@ -7,8 +7,12 @@ import { isAllowedSession, safeCallbackPath } from "@/lib/auth-policy";
 export const getAppSession = cache(async () => {
   const settings = getAuthSettings();
   if (!settings) return null;
-  const session = await auth();
-  return isAllowedSession(session, settings.tenantId) ? session : null;
+  try {
+    const session = await auth();
+    return isAllowedSession(session, settings.tenantId) ? session : null;
+  } catch {
+    return null;
+  }
 });
 
 export async function requireSession(callbackPath = "/") {

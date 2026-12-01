@@ -29,6 +29,8 @@
 .november-edition .brand-symbol svg{width:30px;height:30px;transform:rotate(5deg)}
 .november-edition .deck-logo{display:inline-flex;align-items:center;gap:10px}
 .november-edition .deck-logo svg{width:28px;height:28px}
+.november-edition .deck-sections{max-width:220px;min-width:0;background:#241832;border:1px solid #70677e;color:white;border-radius:5px;padding:6px;font:inherit;font-size:.75rem}
+.november-edition .deck-status:has(.deck-sections) #slideName{display:none}
 .november-edition .brand-name{display:flex;flex-direction:column;line-height:1.02;font-size:1.1rem;font-weight:900;letter-spacing:-.07em}
 .november-edition .brand-name>span{display:inline;color:var(--violet);font-style:italic}
 .november-edition .brand-name small{font-size:.55rem;color:var(--muted);font-weight:700;letter-spacing:.015em;padding-top:5px}
@@ -930,6 +932,11 @@
 .november-edition .edition-back-link { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font-weight: 700; }
 .november-edition .edition-back-link:hover { color: var(--lime); }
 .november-edition .edition-backbar > span { color: #c4bcd1; }
+.november-edition .edition-account { display: flex; align-items: center; gap: 1rem; }
+.november-edition .edition-account > span { color: #c4bcd1; }
+.november-edition .edition-sign-out button { color: inherit; background: transparent; border: 1px solid #ffffff45; border-radius: 6px; padding: 5px 10px; font: inherit; cursor: pointer; }
+.november-edition .edition-sign-out button:disabled { opacity: .5; }
+.november-edition .edition-sign-out p { font-size: .75rem; }
 .november-edition.presentation-mode .edition-backbar { display: none; }
 .november-edition .close-foot { flex-wrap: wrap; }
 .november-edition .new-hire-photo-slot .avatar-shirt { fill: var(--avatar-clothes); }

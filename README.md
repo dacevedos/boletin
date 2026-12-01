@@ -97,6 +97,8 @@ defina el administrador.
   detalles del proveedor ni valores de configuración.
 - `src/proxy.ts` exige una sesión válida para páginas, APIs, recursos, rutas con
   extensiones y peticiones RSC/prefetch. No basta con que exista una cookie.
+  La lista de excepciones de autenticación es explícita: las rutas nuevas quedan
+  protegidas por defecto, incluso dentro de `/api/auth`.
 - El layout y las páginas protegidas vuelven a comprobar la sesión en servidor.
   Los endpoints nuevos deben reutilizar `getAppSession()` o `requireSession()`.
 - Las fotos y videos se guardan fuera de `public`, en `private/assets`. El build de
@@ -113,6 +115,11 @@ defina el administrador.
 - La sesión tiene un límite absoluto de ocho horas. **Cerrar sesión** elimina
   la cookie de esta aplicación; la sesión corporativa de Microsoft se administra
   por separado. No se guardan access tokens ni refresh tokens en el navegador.
+  La verificación del proxy y las consultas de sesión no renuevan cookies, para
+  no restaurarlas después de la salida. El formulario funciona también sin JavaScript;
+  con JavaScript se comprueba la eliminación y se hace una navegación completa.
+  Las pestañas se sincronizan y una página restaurada con Atrás vuelve a consultar
+  al servidor antes de mostrar contenido. Hay salida en catálogo y ambas ediciones.
 - Sin variables completas o con valores inválidos, las páginas van al login y
   los recursos/APIs quedan cerrados. No existe modo de acceso anónimo o bypass.
 
@@ -275,8 +282,10 @@ con encuadre por CSS, incluida Damarys; Brayan y Mary Luz tienen los emojis soli
   La casita es interactiva y no muestra la fotografía original. Las actividades
   se revelan desde medianoche de Colombia, solo para el presente y el pasado;
   las futuras no se serializan al cliente. El calendario solicita una actualización
-  al detectar un cambio de día. Horario: 7:30–8:00 a. m.; AgradeSer el 4 y el 21
-  por confirmar. Los días sin actividad enviada muestran una pausa sin inventar
+  al detectar un cambio de día. Horario: 7:30–8:00 a. m.; actividades actualizadas
+  con la programación del equipo, incluidos Premios navideños GTD el 21 y Santa
+  Secreto GTD el 23. Los días 14 y 15 quedan sin actividad asignada por ahora.
+  Los días sin actividad enviada muestran una pausa sin inventar
   programación.
 - Una estrella fugaz cruza rápidamente a intervalos aleatorios. Al atraparla
   aparece uno de seis deseos navideños originales. El teclado pausa la estrella
@@ -289,6 +298,10 @@ regresa a la lectura. También hay controles visibles. El avance automático usa
 20 segundos por diapositiva y se detiene al terminar; con movimiento reducido
 empieza pausado. Se pausa el tiempo mientras la pestaña está oculta.
 Al salir se restauran el desplazamiento y el foco anteriores.
+Ambas ediciones incluyen un selector para ir directamente a una sección. Diciembre
+también admite Inicio/Fin y deslizamiento horizontal en móviles. El botón de inicio
+solicita pantalla completa desde el clic del usuario, con compatibilidad WebKit;
+si el navegador la impide, los controles siguen funcionando dentro de la ventana.
 
 Durante `npm run dev`, prueba adviento con
 `/boletines/2026/diciembre?fecha=2026-12-24#diciembre-adviento`.
@@ -320,13 +333,16 @@ rangos de video y traversal/symlinks de archivos.
 `npm run test:auth` requiere una compilación previa. Inicia servidores temporales
 con configuración y sesiones de prueba locales, sin contactar a Microsoft ni
 utilizar tus secretos. Comprueba páginas, APIs, RSC, imágenes, videos, cookies
-inválidas, sesiones expiradas, cierre de sesión con CSRF y ausencia de configuración.
+inválidas, sesiones expiradas, salida desde el formulario real, cierre con CSRF,
+rechazo sin CSRF, cookies HTTPS fragmentadas y ausencia de configuración. Tras salir
+se vuelven a comprobar catálogo, ediciones, RSC, APIs, fotografías y videos.
 
 ## Identidad y cierre de proyectos
 
-El monograma VZ de Vélez sustituye el símbolo anterior en el login, el catálogo,
-las cabeceras de las ediciones, los controles de presentación y el icono de la app.
-El trazado proviene de la web oficial y conserva su geometría.
+El monograma propio GTD, inspirado en el contraste de serifas y las letras
+entrelazadas de VZ, aparece en login, catálogo, cabeceras, presentación e icono.
+El SVG contiene trazados y no necesita fuentes del dispositivo. Los PNG exportados
+están en `output/brand/`. El VZ original permanece como referencia de identidad.
 
 Diciembre incluye «Cierre de Proyectos 2026», agrupado en cuatro gerencias: once
 proyectos, seis terminados y cinco pendientes de finalizar este año. Los estados

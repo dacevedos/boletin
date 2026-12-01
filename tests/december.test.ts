@@ -47,10 +47,10 @@ test("adviento se abre a medianoche de Colombia y nunca permite casillas futuras
   assert.equal(canOpenAdventDay(1, "2026-12-99"), false);
 });
 
-test("el servidor solo revela actividades disponibles y conserva AgradeSer y el pendiente del 21", () => {
+test("el servidor solo revela actividades disponibles y mantiene el 14 y el 15 sin asignar", () => {
   assert.deepEqual(revealedAdventActivities(adventActivities, "2026-11-30"), []);
-  assert.deepEqual(revealedAdventActivities(adventActivities, "2026-12-04").map((activity) => activity.day), [1, 2, 3, 4]);
-  assert.match(adventActivities.find((activity) => activity.day === 4)!.title, /AgradeSer/);
-  assert.equal(adventActivities.find((activity) => activity.day === 21)!.pending, true);
-  assert.equal(adventActivities.filter((activity) => activity.prize).length, 8);
+  assert.deepEqual(revealedAdventActivities(adventActivities, "2026-12-04").map((activity) => activity.day), [1, 2, 3]);
+  assert.equal(adventActivities.find((activity) => activity.day === 14), undefined);
+  assert.equal(adventActivities.find((activity) => activity.day === 15), undefined);
+  assert.equal(adventActivities.find((activity) => activity.day === 21)!.title, "Premios navideños GTD");
 });

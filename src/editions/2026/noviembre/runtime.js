@@ -1,5 +1,6 @@
 import { editionCalendar, localVideos } from "./config";
 import { getCalendarDate, getCountdown, getDatePreview, isEditionBirthday } from "@/lib/calendar";
+import { enterFullscreen, exitFullscreen, fullscreenElement } from "@/lib/fullscreen";
 
 /**
  * Comportamiento de la edición original, limitado al contenedor de noviembre.
@@ -356,6 +357,7 @@ export function mountNovemberEdition(root) {
   const counterEl = $('#slideCount');
   const progressEl = $('#deckProgressFill');
   const pauseButton = $('#slidePause');
+  const sectionSelect = $('#slideSelect');
   const timeSettings = { slideDuration: SLIDE_DURATION };
   let secretBuffer = '';
   let isPresenting = false;
@@ -553,7 +555,15 @@ export function mountNovemberEdition(root) {
     dotsRoot.append(button);
   });
   const dots = $$('.slide-dots button');
+  for (const [index, scene] of scenes.entries()) {
+    const option = document.createElement('option');
+    option.value = String(index);
+    option.textContent = `${index + 1}. ${scene.dataset.slideTitle || 'Sección'}`;
+    sectionSelect.append(option);
+  }
+  on(sectionSelect, 'change', () => showSlide(Number(sectionSelect.value)));
   function updateCounter() {
+    sectionSelect.value = String(slideIndex);
     titleEl.textContent = scenes[slideIndex].dataset.slideTitle || 'Boletín';
     counterEl.textContent = `${String(slideIndex + 1).padStart(2, '0')} / ${String(scenes.length).padStart(2, '0')}`;
     dots.forEach((dot, index) => {
@@ -620,15 +630,16 @@ export function mountNovemberEdition(root) {
     // La pantalla completa necesita un clic real y puede estar deshabilitada en iframes.
     // Aun si el navegador la bloquea, la presentación funciona en la ventana.
     try {
-      if (document.fullscreenEnabled && !document.fullscreenElement) {
-        await root.requestFullscreen();
+      if (!fullscreenElement()) {
+        const enabled = await enterFullscreen(root);
+        if (!enabled) notify('La presentación ocupa la ventana. Usa las flechas para avanzar.');
         if (disposed) {
-          if (document.fullscreenElement === root) document.exitFullscreen().catch(() => {});
+          if (fullscreenElement() === root) exitFullscreen().catch(() => {});
           return;
         }
-        hadFullscreen = true;
+        hadFullscreen = enabled;
       }
-    } catch { hadFullscreen = false; }
+    } catch { hadFullscreen = false; notify('El navegador no permitió pantalla completa. Puedes continuar en esta ventana o pulsar ⛶.'); }
   }
   function exitPresentation(options = {}) {
     if (!isPresenting) return;
@@ -643,8 +654,8 @@ export function mountNovemberEdition(root) {
       scene.removeAttribute('aria-hidden');
       scene.inert = false;
     });
-    if (!options.keepFullscreen && document.fullscreenElement) {
-      document.exitFullscreen().catch(() => {});
+    if (!options.keepFullscreen && fullscreenElement()) {
+      exitFullscreen().catch(() => {});
     }
     hadFullscreen = false;
     updateReadingProgress();
@@ -659,26 +670,28 @@ export function mountNovemberEdition(root) {
   on(pauseButton, 'click', () => setPlaying(!isPlaying));
   on($('#slideFullscreen'), 'click', async () => {
     try {
-      if (document.fullscreenElement) {
+      if (fullscreenElement()) {
         fullscreenSwitchIntent = true;
-        await document.exitFullscreen();
-      } else if (document.fullscreenEnabled) {
+        await exitFullscreen();
+      } else {
         fullscreenSwitchIntent = false;
-        await root.requestFullscreen();
+        if (!await enterFullscreen(root)) notify('La pantalla completa no está disponible en este navegador.');
       }
     } catch { notify('La pantalla completa no está disponible aquí.'); }
   });
-  on(document, 'fullscreenchange', () => {
+  const syncFullscreen = () => {
     // Escape para salir de pantalla completa devuelve al boletín normal.
-    if (!document.fullscreenElement && hadFullscreen && isPresenting) {
+    if (!fullscreenElement() && hadFullscreen && isPresenting) {
       if (fullscreenSwitchIntent) {
         fullscreenSwitchIntent = false;
         hadFullscreen = false;
       } else {
         exitPresentation({ keepFullscreen: true });
       }
-    } else if (document.fullscreenElement && isPresenting) hadFullscreen = true;
-  });
+    } else if (fullscreenElement() && isPresenting) hadFullscreen = true;
+  };
+  on(document, 'fullscreenchange', syncFullscreen);
+  on(document, 'webkitfullscreenchange', syncFullscreen);
   function handleKeyboard(event) {
     const tag = event.target && event.target.tagName;
     if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
@@ -787,7 +800,7 @@ export function mountNovemberEdition(root) {
       record.playAttempt++;
       record.video.pause();
     });
-    if (document.fullscreenElement === root) document.exitFullscreen().catch(() => {});
+    if (fullscreenElement() === root) exitFullscreen().catch(() => {});
     root.classList.remove('presentation-mode', 'video-immersive', 'video-controls-visible');
     scenes.forEach((scene) => {
       scene.classList.remove('is-active');
@@ -796,6 +809,7 @@ export function mountNovemberEdition(root) {
     });
     $('.birthday-confetti-layer').replaceChildren();
     $('#slideDots').replaceChildren();
+    sectionSelect.replaceChildren();
     $$('.confetti, .party-emoji, .party-spark, .date-today-badge').forEach((node) => node.remove());
     deck.hidden = true;
     dotsRoot.hidden = true;

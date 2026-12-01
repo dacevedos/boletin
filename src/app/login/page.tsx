@@ -6,7 +6,7 @@ import { safeCallbackPath } from "@/lib/auth-policy";
 import { signInWithMicrosoft } from "@/app/auth-actions";
 import { SeasonalSnow } from "@/components/catalogue/seasonal-snow";
 import { ChristmasDecorations, ChristmasSprig, ChristmasStory } from "@/components/auth/christmas-login";
-import { VelezMark } from "@/components/brand/velez-mark";
+import { GtdMark } from "@/components/brand/gtd-mark";
 import styles from "@/components/auth/christmas-login.module.css";
 
 export const metadata: Metadata = { title: "Iniciar sesión", robots: { index: false, follow: false } };
@@ -27,7 +27,7 @@ export default async function LoginPage({ searchParams }: {
     <main className={styles.page} aria-labelledby="login-title" data-santa-host>
       <ChristmasDecorations />
       <div className={styles.snowfall}><SeasonalSnow variant="festive" /></div>
-      <header className={styles.header}><div className={styles.brand}><span className={styles.brandMark} aria-hidden="true"><VelezMark /></span><span className={styles.brandName}>Boletín<span>Transformación Digital</span></span></div><span className={styles.edition}><span aria-hidden="true">✦</span> DICIEMBRE / 2026</span></header>
+      <header className={styles.header}><div className={styles.brand}><span className={styles.brandMark} aria-hidden="true"><GtdMark /></span><span className={styles.brandName}>Boletín<span>Transformación Digital</span></span></div><span className={styles.edition}><span aria-hidden="true">✦</span> DICIEMBRE / 2026</span></header>
       <div className={styles.content}>
       <ChristmasStory />
       <div className={styles.cardWrap}>

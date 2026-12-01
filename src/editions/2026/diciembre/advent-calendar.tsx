@@ -42,8 +42,10 @@ export function AdventCalendar({ today, activities, preview = false }: { today: 
     <div className="dec-advent-detail" id="dec-advent-detail" role="region" aria-live="polite" aria-atomic="true" aria-label="Actividad del calendario de adviento">
       {day === null ? <><p className="dec-card-eyebrow">UNA SORPRESA CADA DÍA</p><h3>La ilusión también tiene calendario.</h3><p>La primera casilla abre el 1 de diciembre. Después podrás descubrir el día actual y volver a los anteriores.</p></> : <>
         <div className="dec-advent-detail-meta"><p className="dec-card-eyebrow">{day} DE DICIEMBRE{today === `2026-12-${String(day).padStart(2, "0")}` ? " · HOY" : ""}</p>{activity?.prize && <span className="dec-advent-prize">✦ Con premio</span>}</div>
-        <h3>{activity?.title ?? (day === 24 ? "¡Que llegue la Navidad!" : "Una pausa para compartir")}</h3>
-        <p>{activity?.description ?? "Este día no tiene una actividad programada. Puedes volver a las casillas anteriores y revivir los momentos del equipo."}</p>
+        {!activity && (day === 14 || day === 15) ? <p>Sin actividad asignada por ahora.</p> : <>
+          <h3>{activity?.title ?? (day === 24 ? "¡Que llegue la Navidad!" : "Una pausa para compartir")}</h3>
+          <p>{activity?.description ?? "Este día no tiene una actividad programada. Puedes volver a las casillas anteriores y revivir los momentos del equipo."}</p>
+        </>}
         {activity && <p className="dec-advent-time"><span aria-hidden="true">◷</span> 7:30 a. m. – 8:00 a. m. · Colombia{activity.pending ? " · Por confirmar" : ""}</p>}
       </>}
     </div>
