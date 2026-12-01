@@ -54,8 +54,10 @@ al campo Secret de Cloudflare:
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
-Para `AUTH_URL`, el despliegue actual usa `https://boletingtd.fbaquero.workers.dev`.
-Si usas un dominio propio, conéctalo al Worker y usa ese dominio. No subas `.env` a GitHub.
+Para `AUTH_URL`, usa el dominio de producción `https://boletingtd.velez.global`.
+La dirección `https://boletingtd.fbaquero.workers.dev` es la dirección técnica del Worker.
+Mantén el mismo dominio de producción en `AUTH_URL` y en la URI de retorno de Microsoft.
+No subas `.env` a GitHub.
 
 En el panel selecciona **Workers & Pages → boletingtd → Settings**, con el entorno
 **Production** si aparece un selector. El nombre no lleva guion. Si aparece el aviso
@@ -80,7 +82,7 @@ https://TU-DOMINIO/api/auth/callback/microsoft-entra-id
 Para la URL del despliegue actual, registra:
 
 ```text
-https://boletingtd.fbaquero.workers.dev/api/auth/callback/microsoft-entra-id
+https://boletingtd.velez.global/api/auth/callback/microsoft-entra-id
 ```
 
 Guarda. Conserva la URI de localhost si seguirás desarrollando en tu Mac. Cada vez
