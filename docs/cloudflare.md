@@ -15,7 +15,7 @@ En **Workers & Pages**, crea una aplicación **Workers** e importa el repositori
 
 | Campo | Valor |
 | --- | --- |
-| Nombre del Worker | `boletin-gtd` |
+| Nombre del Worker | `boletingtd` |
 | Rama de producción | `main` |
 | Directorio raíz | Raíz del repositorio (`/` o campo vacío) |
 | Build command | `npm run build:cloudflare` |
@@ -54,9 +54,14 @@ al campo Secret de Cloudflare:
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
-Para `AUTH_URL`, copia la dirección real del Worker. Tendrá un formato parecido a
-`https://boletin-gtd.TU-SUBDOMINIO.workers.dev`. Si usas un dominio propio, conéctalo
-al Worker y usa ese dominio. No subas `.env` a GitHub.
+Para `AUTH_URL`, el despliegue actual usa `https://boletingtd.fbaquero.workers.dev`.
+Si usas un dominio propio, conéctalo al Worker y usa ese dominio. No subas `.env` a GitHub.
+
+En el panel selecciona **Workers & Pages → boletingtd → Settings**, con el entorno
+**Production** si aparece un selector. El nombre no lleva guion. Si aparece el aviso
+de que el Worker solo tiene archivos estáticos, comprueba que estás en `boletingtd`,
+que el último despliegue de `main` esté activo y recarga la página. Los logs de un
+despliegue completo muestran `Worker Startup Time`, los bindings y `Deployed boletingtd`.
 
 Los secretos reales no son necesarios en la compilación. El paquete se comprueba
 antes del despliegue para excluir archivos `.env` y valores de autenticación locales.
@@ -72,10 +77,10 @@ Las variables de texto del panel se conservan mediante `keep_vars`.
 https://TU-DOMINIO/api/auth/callback/microsoft-entra-id
 ```
 
-Por ejemplo, si tu URL es `https://boletin-gtd.mi-equipo.workers.dev`, registra:
+Para la URL del despliegue actual, registra:
 
 ```text
-https://boletin-gtd.mi-equipo.workers.dev/api/auth/callback/microsoft-entra-id
+https://boletingtd.fbaquero.workers.dev/api/auth/callback/microsoft-entra-id
 ```
 
 Guarda. Conserva la URI de localhost si seguirás desarrollando en tu Mac. Cada vez
